@@ -1,0 +1,44 @@
+{
+  "name": "about",
+  "author": "Machisté N. Quintana <mnquintana@users.noreply.github.com>",
+  "main": "./lib/main",
+  "version": "1.9.1",
+  "description": "View useful information about your Atomium installation.",
+  "keywords": [],
+  "repository": "https://github.com/atom/atom",
+  "license": "MIT",
+  "scripts": {
+    "lint": "standard"
+  },
+  "engines": {
+    "atom": ">=1.7 <2.0.0"
+  },
+  "dependencies": {
+    "etch": "0.14.1",
+    "semver": "7.8.6"
+  },
+  "devDependencies": {
+    "standard": "^17.1.2"
+  },
+  "consumedServices": {
+    "status-bar": {
+      "versions": {
+        "^1.0.0": "consumeStatusBar"
+      }
+    }
+  },
+  "deserializers": {
+    "AboutView": "deserializeAboutView"
+  },
+  "standard": {
+    "env": [
+      "browser",
+      "node",
+      "atomtest",
+      "jasmine"
+    ],
+    "globals": [
+      "atom"
+    ]
+  }
+}
