@@ -1,6 +1,6 @@
 name: Release
 
-# Push a tag such as v1.65.0 to build installers for all platforms and attach
+# Push a tag such as v1.0.0 to build installers for all platforms and attach
 # them to a GitHub Release. Code signing / notarization is NOT enabled yet: it
 # needs an Apple Developer ID and a Windows certificate stored as secrets.
 on:
