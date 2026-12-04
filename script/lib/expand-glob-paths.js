@@ -9,13 +9,6 @@ module.exports = function(globPaths) {
 };
 
 function expandGlobPath(globPath) {
-  return new Promise((resolve, reject) => {
-    glob(globPath, (error, paths) => {
-      if (error) {
-        reject(error);
-      } else {
-        resolve(paths);
-      }
-    });
-  });
+  // glob >= 9 is promise based (no callback form)
+  return glob.glob(globPath);
 }

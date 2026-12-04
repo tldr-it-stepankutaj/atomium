@@ -19,15 +19,15 @@ const yargs = require('yargs')
 const argv = yargs
   .usage('Usage: $0 [options]')
   .help('help')
-  .describe('existing-binaries', 'Use existing Atom binaries (skip clean/transpile/cache)')
+  .describe('existing-binaries', 'Use existing Atomium binaries (skip clean/transpile/cache)')
   .describe('code-sign', 'Code-sign executables (macOS and Windows only)')
   .describe('test-sign', 'Test-sign executables (macOS only)')
   .describe('create-windows-installer', 'Create installer (Windows only)')
   .describe('create-debian-package', 'Create .deb package (Linux only)')
   .describe('create-rpm-package', 'Create .rpm package (Linux only)')
-  .describe('compress-artifacts', 'Compress Atom binaries (and symbols on macOS)')
+  .describe('compress-artifacts', 'Compress Atomium binaries (and symbols on macOS)')
   .describe('generate-api-docs', 'Only build the API documentation')
-  .describe('install', 'Install Atom')
+  .describe('install', 'Install Atomium')
   .string('install')
   .describe('ci', 'Install dependencies quickly (package-lock.json files must be up to date)')
   .wrap(yargs.terminalWidth())
@@ -115,7 +115,7 @@ if (!argv.generateApiDocs) {
           if (argv.codeSign) {
             const executablesToSign = [ path.join(packagedAppPath, CONFIG.executableName) ]
             if (argv.createWindowsInstaller) {
-              executablesToSign.push(path.join(__dirname, 'node_modules', '@atom', 'electron-winstaller', 'vendor', 'Squirrel.exe'))
+              executablesToSign.push(path.join(__dirname, 'node_modules', '@atomium', 'electron-winstaller', 'vendor', 'Squirrel.exe'))
             }
             codeSignOnWindows(executablesToSign)
           } else {
@@ -153,13 +153,13 @@ if (!argv.generateApiDocs) {
       if (argv.compressArtifacts) {
         compressArtifacts(packagedAppPath)
       } else {
-        console.log('Skipping artifacts compression. Specify the --compress-artifacts option to compress Atom binaries (and symbols on macOS)'.gray)
+        console.log('Skipping artifacts compression. Specify the --compress-artifacts option to compress Atomium binaries (and symbols on macOS)'.gray)
       }
 
       if (argv.install != null) {
         installApplication(packagedAppPath, argv.install)
       } else {
-        console.log('Skipping installation. Specify the --install option to install Atom'.gray)
+        console.log('Skipping installation. Specify the --install option to install Atomium'.gray)
       }
     })
 }

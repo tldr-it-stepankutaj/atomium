@@ -226,16 +226,17 @@ function setAtomiumHelperVersion(packagedAppPath) {
     'Info.plist'
   );
   console.log(`Setting Atomium Helper Version for ${helperPListPath}`);
-  spawnSync('/usr/libexec/PlistBuddy', [
-    '-c',
-    `Add CFBundleVersion string ${CONFIG.appMetadata.version}`,
-    helperPListPath
-  ]);
-  spawnSync('/usr/libexec/PlistBuddy', [
-    '-c',
-    `Add CFBundleShortVersionString string ${CONFIG.appMetadata.version}`,
-    helperPListPath
-  ]);
+  // Electron's helper plists already contain these keys, so `Set` first and
+  // fall back to `Add` (PlistBuddy exits non-zero when Add hits an existing key).
+  const setPlistString = (key, value) => {
+    const run = command =>
+      childProcess.spawnSync('/usr/libexec/PlistBuddy', ['-c', command, helperPListPath], {
+        stdio: 'ignore'
+      }).status === 0;
+    if (!run(`Set :${key} ${value}`)) run(`Add :${key} string ${value}`);
+  };
+  setPlistString('CFBundleVersion', CONFIG.appMetadata.version);
+  setPlistString('CFBundleShortVersionString', CONFIG.appMetadata.version);
 }
 
 function chmodNodeFiles(packagedAppPath) {

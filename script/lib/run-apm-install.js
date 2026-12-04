@@ -6,6 +6,8 @@
 // own `runtime`/`target`/`disturl` settings do the same job.
 
 const childProcess = require('child_process');
+const fs = require('fs');
+const path = require('path');
 
 const CONFIG = require('../config');
 const patchNativeAddons = require('./patch-native-addons');
@@ -19,6 +21,7 @@ module.exports = function(packagePath, ci, stdioOptions, options = {}) {
     npm_config_disturl: 'https://electronjs.org/headers',
     npm_config_arch: process.arch,
     npm_config_target_arch: process.arch,
+    npm_config_legacy_peer_deps: 'true',
     npm_config_audit: 'false',
     npm_config_fund: 'false'
   });
@@ -42,5 +45,28 @@ module.exports = function(packagePath, ci, stdioOptions, options = {}) {
   // Electron refuses non context-aware addons, so patch their sources between
   // the (script-less) install and the native build.
   patchNativeAddons(packagePath);
-  run(['rebuild']);
+
+  // Our N-API libs ship `prebuilds/` (ABI stable, loaded via node-gyp-build), so
+  // only addons without prebuilds are compiled against the Electron headers.
+  const toRebuild = nativeModulesWithoutPrebuilds(path.join(packagePath, 'node_modules'));
+  if (toRebuild.length > 0) run(['rebuild', ...toRebuild]);
 };
+
+function nativeModulesWithoutPrebuilds(nodeModulesPath) {
+  const names = [];
+  if (!fs.existsSync(nodeModulesPath)) return names;
+  const candidates = [];
+  for (const entry of fs.readdirSync(nodeModulesPath)) {
+    if (entry.startsWith('.')) continue;
+    if (entry.startsWith('@')) {
+      for (const scoped of fs.readdirSync(path.join(nodeModulesPath, entry))) candidates.push(`${entry}/${scoped}`);
+    } else {
+      candidates.push(entry);
+    }
+  }
+  for (const name of candidates) {
+    const dir = path.join(nodeModulesPath, name);
+    if (fs.existsSync(path.join(dir, 'binding.gyp')) && !fs.existsSync(path.join(dir, 'prebuilds'))) names.push(name);
+  }
+  return names;
+}

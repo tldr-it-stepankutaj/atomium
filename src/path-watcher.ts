@@ -597,15 +597,21 @@ class PathWatcherManager {
   // Private: Access the currently active manager instance, creating one if necessary.
   static active() {
     if (!this.activeManager) {
+      // The main process (e.g. watching config.cson) has no `atomium` global
+      // (it only exists in renderer windows): fall back to native watchers.
+      const config =
+        typeof atomium !== 'undefined' && atomium.config ? atomium.config : null;
       this.activeManager = new PathWatcherManager(
-        atomium.config.get('core.fileSystemWatcher')
+        config ? config.get('core.fileSystemWatcher') : 'native'
       );
-      this.sub = atomium.config.onDidChange(
-        'core.fileSystemWatcher',
-        ({ newValue }) => {
-          this.transitionTo(newValue);
-        }
-      );
+      if (config) {
+        this.sub = config.onDidChange(
+          'core.fileSystemWatcher',
+          ({ newValue }) => {
+            this.transitionTo(newValue);
+          }
+        );
+      }
     }
     return this.activeManager;
   }

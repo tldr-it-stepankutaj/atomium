@@ -10,6 +10,7 @@ module.exports = function(packagedAppPath) {
   const coreModules = new Set([
     'electron',
     'atomium',
+    'atom', // legacy alias, still required by third-party deps (atom-select-list)
     'shell',
     'WNdb',
     'lapack',
@@ -52,6 +53,9 @@ module.exports = function(packagedAppPath) {
         requiredModuleRelativePath.includes(
           path.join('node_modules', 'tree-view', 'node_modules', 'minimatch')
         ) ||
+        // winattr >= 4 is ESM-only (unresolvable by the CommonJS resolver);
+        // text-buffer requires it lazily and only on Windows.
+        /(^|[\\/])winattr([\\/]|$)/.test(requiredModuleRelativePath) ||
         requiringModuleRelativePath.endsWith(
           path.join('node_modules/xregexp/xregexp-all.js')
         ) ||
@@ -59,6 +63,10 @@ module.exports = function(packagedAppPath) {
           requiredModuleRelativePath.endsWith('-element.js')) ||
         requiredModuleRelativePath.startsWith(
           path.join('..', 'node_modules', 'dugite')
+        ) ||
+        // nested copy inside a package's own node_modules (e.g. github): modern syntax
+        requiredModuleRelativePath.includes(
+          path.join('node_modules', 'dugite') + path.sep
         ) ||
         requiredModuleRelativePath.startsWith(
           path.join(
@@ -118,7 +126,7 @@ module.exports = function(packagedAppPath) {
           path.join('node_modules', 'request', 'request.js')
         ) ||
         requiredModuleRelativePath.endsWith(
-          path.join('node_modules', 'superstring', 'index.js')
+          path.join('node_modules', 'superstring', 'lib', 'main.js')
         ) ||
         requiredModuleRelativePath.endsWith(
           path.join('node_modules', 'temp', 'lib', 'temp.js')
@@ -142,7 +150,7 @@ module.exports = function(packagedAppPath) {
         requiredModuleRelativePath ===
           path.join('..', 'node_modules', 'debug', 'node.js') ||
         requiredModuleRelativePath ===
-          path.join('..', 'node_modules', 'git-utils', 'src', 'git.js') ||
+          path.join('..', 'node_modules', 'git-utils', 'lib', 'git.js') ||
         requiredModuleRelativePath ===
           path.join('..', 'node_modules', 'glob', 'glob.js') ||
         requiredModuleRelativePath ===
