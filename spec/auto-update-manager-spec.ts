@@ -10,7 +10,7 @@ describe('AutoUpdateManager (renderer)', () => {
 
   beforeEach(() => {
     autoUpdateManager = new AutoUpdateManager({
-      applicationDelegate: atom.applicationDelegate
+      applicationDelegate: atomium.applicationDelegate
     });
     autoUpdateManager.initialize();
   });
@@ -82,7 +82,7 @@ describe('AutoUpdateManager (renderer)', () => {
     let state, releaseChannel;
     it('returns true on macOS and Windows when in stable', () => {
       spyOn(autoUpdateManager, 'getState').andCallFake(() => state);
-      spyOn(atom, 'getReleaseChannel').andCallFake(() => releaseChannel);
+      spyOn(atomium, 'getReleaseChannel').andCallFake(() => releaseChannel);
 
       state = 'idle';
       releaseChannel = 'stable';
@@ -106,7 +106,7 @@ describe('AutoUpdateManager (renderer)', () => {
     it('unsubscribes from all events', () => {
       const spy = jasmine.createSpy('spy');
       const doneIndicator = jasmine.createSpy('spy');
-      atom.applicationDelegate.onUpdateNotAvailable(doneIndicator);
+      atomium.applicationDelegate.onUpdateNotAvailable(doneIndicator);
       autoUpdateManager.onDidBeginCheckingForUpdate(spy);
       autoUpdateManager.onDidBeginDownloadingUpdate(spy);
       autoUpdateManager.onDidCompleteDownloadingUpdate(spy);

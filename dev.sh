@@ -10,7 +10,7 @@
 #   ./dev.sh typecheck    tsc --noEmit
 #
 # Environment:
-#   ATOM_HOME   user data dir used for the test run (default: ~/.atomium-dev)
+#   ATOMIUM_HOME   user data dir used for the test run (default: ~/.atomium-dev)
 #   RUN_ARGS    extra arguments passed to the app, e.g. RUN_ARGS="/path/to/project"
 set -euo pipefail
 
@@ -47,8 +47,8 @@ do_run() {
   local bin
   bin="$(app_binary || true)"
   if [ -z "$bin" ]; then echo "No built app in out/. Run: ./dev.sh build"; exit 1; fi
-  export ATOM_HOME="${ATOM_HOME:-$HOME/.atomium-dev}"
-  mkdir -p "$ATOM_HOME"
+  export ATOMIUM_HOME="${ATOMIUM_HOME:-$HOME/.atomium-dev}"
+  mkdir -p "$ATOMIUM_HOME"
   # The bundled dugite has no arm64 macOS git; use the system git. The github
   # package needs a directory containing bin/git and libexec/git-core, which is
   # not /usr for Homebrew (or Xcode) installs, so derive it from the git itself.
@@ -57,7 +57,7 @@ do_run() {
     LOCAL_GIT_DIRECTORY="${LOCAL_GIT_DIRECTORY:-/usr}"
   fi
   export LOCAL_GIT_DIRECTORY
-  echo "Launching $bin (ATOM_HOME=$ATOM_HOME)"
+  echo "Launching $bin (ATOMIUM_HOME=$ATOMIUM_HOME)"
   # shellcheck disable=SC2086
   exec "$bin" --foreground ${RUN_ARGS:-}
 }

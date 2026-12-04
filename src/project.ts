@@ -11,9 +11,9 @@ const DefaultDirectoryProvider = require('./default-directory-provider');
 const Model = require('./model');
 const GitRepositoryProvider = require('./git-repository-provider');
 
-// Extended: Represents a project that's opened in Atom.
+// Extended: Represents a project that's opened in Atomium.
 //
-// An instance of this class is always available as the `atom.project` global.
+// An instance of this class is always available as the `atomium.project` global.
 module.exports = class Project extends Model {
   /*
   Section: Construction and Destruction
@@ -91,7 +91,7 @@ module.exports = class Project extends Model {
   // on top of the current global config.
   replace(projectSpecification) {
     if (projectSpecification == null) {
-      atom.config.clearProjectSettings();
+      atomium.config.clearProjectSettings();
       this.setPaths([]);
     } else {
       if (projectSpecification.originPath == null) {
@@ -104,7 +104,7 @@ module.exports = class Project extends Model {
           path.dirname(projectSpecification.originPath)
         ];
       }
-      atom.config.resetProjectSettings(
+      atomium.config.resetProjectSettings(
         projectSpecification.config,
         projectSpecification.originPath
       );
@@ -128,7 +128,7 @@ module.exports = class Project extends Model {
     const handleBufferState = bufferState => {
       if (bufferState.shouldDestroyOnFileDelete == null) {
         bufferState.shouldDestroyOnFileDelete = () =>
-          atom.config.get('core.closeDeletedFileTabs');
+          atomium.config.get('core.closeDeletedFileTabs');
       }
 
       // Use a little guilty knowledge of the way TextBuffers are serialized.
@@ -219,7 +219,7 @@ module.exports = class Project extends Model {
   // project path.
   //
   // ```js
-  // const disposable = atom.project.onDidChangeFiles(events => {
+  // const disposable = atomium.project.onDidChangeFiles(events => {
   //   for (const event of events) {
   //     // "created", "modified", "deleted", or "renamed"
   //     console.log(`Event action: ${event.action}`)
@@ -300,8 +300,8 @@ module.exports = class Project extends Model {
   // Prefer the following, which evaluates to a {Promise} that resolves to an
   // {Array} of {GitRepository} objects:
   // ```
-  // Promise.all(atom.project.getDirectories().map(
-  //     atom.project.repositoryForDirectory.bind(atom.project)))
+  // Promise.all(atomium.project.getDirectories().map(
+  //     atomium.project.repositoryForDirectory.bind(atomium.project)))
   // ```
   getRepositories() {
     return this.repositories;
@@ -354,8 +354,8 @@ module.exports = class Project extends Model {
     try {
       return this.rootDirectories.map(rootDirectory => rootDirectory.getPath());
     } catch (e) {
-      atom.notifications.addError(
-        "Please clear Atomium's window state with: atom --clear-window-state"
+      atomium.notifications.addError(
+        "Please clear Atomium's window state with: atomium --clear-window-state"
       );
     }
   }
@@ -651,7 +651,7 @@ module.exports = class Project extends Model {
   */
 
   consumeServices({ serviceHub }) {
-    serviceHub.consume('atom.directory-provider', '^0.1.0', provider => {
+    serviceHub.consume('atomium.directory-provider', '^0.1.0', provider => {
       this.directoryProviders.unshift(provider);
       return new Disposable(() => {
         return this.directoryProviders.splice(
@@ -662,7 +662,7 @@ module.exports = class Project extends Model {
     });
 
     return serviceHub.consume(
-      'atom.repository-provider',
+      'atomium.repository-provider',
       '^0.1.0',
       provider => {
         this.repositoryProviders.unshift(provider);
@@ -751,7 +751,7 @@ module.exports = class Project extends Model {
   }
 
   shouldDestroyBufferOnFileDelete() {
-    return atom.config.get('core.closeDeletedFileTabs');
+    return atomium.config.get('core.closeDeletedFileTabs');
   }
 
   // Still needed when deserializing a tokenized buffer

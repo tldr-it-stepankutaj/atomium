@@ -11,7 +11,7 @@ describe('StylesElement', function() {
 
   beforeEach(function() {
     element = createStylesElement();
-    element.initialize(atom.styles);
+    element.initialize(atomium.styles);
     document.querySelector('#jasmine-content').appendChild(element);
     addedStyleElements = [];
     removedStyleElements = [];
@@ -28,14 +28,14 @@ describe('StylesElement', function() {
   it('renders a style tag for all currently active stylesheets in the style manager', function() {
     const initialChildCount = element.children.length;
 
-    const disposable1 = atom.styles.addStyleSheet('a {color: red;}');
+    const disposable1 = atomium.styles.addStyleSheet('a {color: red;}');
     expect(element.children.length).toBe(initialChildCount + 1);
     expect(element.children[initialChildCount].textContent).toBe(
       'a {color: red;}'
     );
     expect(addedStyleElements).toEqual([element.children[initialChildCount]]);
 
-    atom.styles.addStyleSheet('a {color: blue;}');
+    atomium.styles.addStyleSheet('a {color: blue;}');
     expect(element.children.length).toBe(initialChildCount + 2);
     expect(element.children[initialChildCount + 1].textContent).toBe(
       'a {color: blue;}'
@@ -56,10 +56,10 @@ describe('StylesElement', function() {
   it('orders style elements by priority', function() {
     const initialChildCount = element.children.length;
 
-    atom.styles.addStyleSheet('a {color: red}', { priority: 1 });
-    atom.styles.addStyleSheet('a {color: blue}', { priority: 0 });
-    atom.styles.addStyleSheet('a {color: green}', { priority: 2 });
-    atom.styles.addStyleSheet('a {color: yellow}', { priority: 1 });
+    atomium.styles.addStyleSheet('a {color: red}', { priority: 1 });
+    atomium.styles.addStyleSheet('a {color: blue}', { priority: 0 });
+    atomium.styles.addStyleSheet('a {color: green}', { priority: 2 });
+    atomium.styles.addStyleSheet('a {color: yellow}', { priority: 1 });
 
     expect(element.children[initialChildCount].textContent).toBe(
       'a {color: blue}'
@@ -78,8 +78,8 @@ describe('StylesElement', function() {
   it('updates existing style nodes when style elements are updated', function() {
     const initialChildCount = element.children.length;
 
-    atom.styles.addStyleSheet('a {color: red;}', { sourcePath: '/foo/bar' });
-    atom.styles.addStyleSheet('a {color: blue;}', { sourcePath: '/foo/bar' });
+    atomium.styles.addStyleSheet('a {color: red;}', { sourcePath: '/foo/bar' });
+    atomium.styles.addStyleSheet('a {color: blue;}', { sourcePath: '/foo/bar' });
 
     expect(element.children.length).toBe(initialChildCount + 1);
     expect(element.children[initialChildCount].textContent).toBe(
@@ -91,8 +91,8 @@ describe('StylesElement', function() {
   it("only includes style elements matching the 'context' attribute", function() {
     const initialChildCount = element.children.length;
 
-    atom.styles.addStyleSheet('a {color: red;}', { context: 'test-context' });
-    atom.styles.addStyleSheet('a {color: green;}');
+    atomium.styles.addStyleSheet('a {color: red;}', { context: 'test-context' });
+    atomium.styles.addStyleSheet('a {color: green;}');
 
     expect(element.children.length).toBe(initialChildCount + 2);
     expect(element.children[initialChildCount].textContent).toBe(
@@ -107,8 +107,8 @@ describe('StylesElement', function() {
     expect(element.children.length).toBe(1);
     expect(element.children[0].textContent).toBe('a {color: red;}');
 
-    atom.styles.addStyleSheet('a {color: blue;}', { context: 'test-context' });
-    atom.styles.addStyleSheet('a {color: yellow;}');
+    atomium.styles.addStyleSheet('a {color: blue;}', { context: 'test-context' });
+    atomium.styles.addStyleSheet('a {color: yellow;}');
 
     expect(element.children.length).toBe(2);
     expect(element.children[0].textContent).toBe('a {color: red;}');

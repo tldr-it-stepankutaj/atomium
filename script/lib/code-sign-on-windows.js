@@ -6,21 +6,21 @@ const { spawnSync } = require('child_process');
 
 module.exports = function(filesToSign) {
   if (
-    !process.env.ATOM_WIN_CODE_SIGNING_CERT_DOWNLOAD_URL &&
-    !process.env.ATOM_WIN_CODE_SIGNING_CERT_PATH
+    !process.env.ATOMIUM_WIN_CODE_SIGNING_CERT_DOWNLOAD_URL &&
+    !process.env.ATOMIUM_WIN_CODE_SIGNING_CERT_PATH
   ) {
     console.log(
-      'Skipping code signing because the ATOM_WIN_CODE_SIGNING_CERT_DOWNLOAD_URL environment variable is not defined'
+      'Skipping code signing because the ATOMIUM_WIN_CODE_SIGNING_CERT_DOWNLOAD_URL environment variable is not defined'
         .gray
     );
     return;
   }
 
-  let certPath = process.env.ATOM_WIN_CODE_SIGNING_CERT_PATH;
+  let certPath = process.env.ATOMIUM_WIN_CODE_SIGNING_CERT_PATH;
   if (!certPath) {
     certPath = path.join(os.tmpdir(), 'win.p12');
     downloadFileFromGithub(
-      process.env.ATOM_WIN_CODE_SIGNING_CERT_DOWNLOAD_URL,
+      process.env.ATOMIUM_WIN_CODE_SIGNING_CERT_DOWNLOAD_URL,
       certPath
     );
   }
@@ -30,7 +30,7 @@ module.exports = function(filesToSign) {
       signFile(fileToSign);
     }
   } finally {
-    if (!process.env.ATOM_WIN_CODE_SIGNING_CERT_PATH) {
+    if (!process.env.ATOMIUM_WIN_CODE_SIGNING_CERT_PATH) {
       fs.removeSync(certPath);
     }
   }
@@ -40,7 +40,7 @@ module.exports = function(filesToSign) {
       __dirname,
       '..',
       'node_modules',
-      '@atom',
+      '@atomium',
       'electron-winstaller',
       'vendor',
       'signtool.exe'
@@ -48,7 +48,7 @@ module.exports = function(filesToSign) {
     const args = [
       'sign',
       `/f ${certPath}`, // Signing cert file
-      `/p ${process.env.ATOM_WIN_CODE_SIGNING_CERT_PASSWORD}`, // Signing cert password
+      `/p ${process.env.ATOMIUM_WIN_CODE_SIGNING_CERT_PASSWORD}`, // Signing cert password
       '/fd sha256', // File digest algorithm
       '/tr http://timestamp.digicert.com', // Time stamp server
       '/td sha256', // Times stamp algorithm
@@ -63,7 +63,7 @@ module.exports = function(filesToSign) {
       throw new Error(
         `Command ${signCommand} ${args
           .map(a =>
-            a.replace(process.env.ATOM_WIN_CODE_SIGNING_CERT_PASSWORD, '******')
+            a.replace(process.env.ATOMIUM_WIN_CODE_SIGNING_CERT_PASSWORD, '******')
           )
           .join(' ')} exited with code ${result.status}`
       );

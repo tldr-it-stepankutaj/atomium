@@ -11,9 +11,9 @@ describe('GitRepositoryProvider', () => {
 
   beforeEach(() => {
     provider = new GitRepositoryProvider(
-      atom.project,
-      atom.config,
-      atom.confirm
+      atomium.project,
+      atomium.config,
+      atomium.confirm
     );
   });
 

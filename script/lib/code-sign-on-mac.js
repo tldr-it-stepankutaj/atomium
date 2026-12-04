@@ -14,37 +14,37 @@ const macEntitlementsPath = path.join(
 
 module.exports = async function(packagedAppPath) {
   if (
-    !process.env.ATOM_MAC_CODE_SIGNING_CERT_DOWNLOAD_URL &&
-    !process.env.ATOM_MAC_CODE_SIGNING_CERT_PATH
+    !process.env.ATOMIUM_MAC_CODE_SIGNING_CERT_DOWNLOAD_URL &&
+    !process.env.ATOMIUM_MAC_CODE_SIGNING_CERT_PATH
   ) {
     console.log(
-      'Skipping code signing because the ATOM_MAC_CODE_SIGNING_CERT_DOWNLOAD_URL environment variable is not defined'
+      'Skipping code signing because the ATOMIUM_MAC_CODE_SIGNING_CERT_DOWNLOAD_URL environment variable is not defined'
         .gray
     );
     return;
   }
 
-  let certPath = process.env.ATOM_MAC_CODE_SIGNING_CERT_PATH;
+  let certPath = process.env.ATOMIUM_MAC_CODE_SIGNING_CERT_PATH;
   if (!certPath) {
     certPath = path.join(os.tmpdir(), 'mac.p12');
     downloadFileFromGithub(
-      process.env.ATOM_MAC_CODE_SIGNING_CERT_DOWNLOAD_URL,
+      process.env.ATOMIUM_MAC_CODE_SIGNING_CERT_DOWNLOAD_URL,
       certPath
     );
   }
   try {
     console.log(
-      `Ensuring keychain ${process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN} exists`
+      `Ensuring keychain ${process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN} exists`
     );
     try {
       spawnSync(
         'security',
-        ['show-keychain-info', process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN],
+        ['show-keychain-info', process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN],
         { stdio: 'inherit' }
       );
     } catch (err) {
       console.log(
-        `Creating keychain ${process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN}`
+        `Creating keychain ${process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN}`
       );
       // The keychain doesn't exist, try to create it
       spawnSync(
@@ -52,8 +52,8 @@ module.exports = async function(packagedAppPath) {
         [
           'create-keychain',
           '-p',
-          process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN_PASSWORD,
-          process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN
+          process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN_PASSWORD,
+          process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN
         ],
         { stdio: 'inherit' }
       );
@@ -62,7 +62,7 @@ module.exports = async function(packagedAppPath) {
       // to be needed otherwise the signing operation fails
       spawnSync(
         'security',
-        ['list-keychains', '-s', process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN],
+        ['list-keychains', '-s', process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN],
         { stdio: 'inherit' }
       );
 
@@ -74,38 +74,38 @@ module.exports = async function(packagedAppPath) {
           '-t',
           '3600',
           '-u',
-          process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN
+          process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN
         ],
         { stdio: 'inherit' }
       );
     }
 
     console.log(
-      `Unlocking keychain ${process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN}`
+      `Unlocking keychain ${process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN}`
     );
     const unlockArgs = ['unlock-keychain'];
     // For signing on local workstations, password could be entered interactively
-    if (process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN_PASSWORD) {
+    if (process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN_PASSWORD) {
       unlockArgs.push(
         '-p',
-        process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN_PASSWORD
+        process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN_PASSWORD
       );
     }
-    unlockArgs.push(process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN);
+    unlockArgs.push(process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN);
     spawnSync('security', unlockArgs, { stdio: 'inherit' });
 
     console.log(
       `Importing certificate at ${certPath} into ${
-        process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN
+        process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN
       } keychain`
     );
     spawnSync('security', [
       'import',
       certPath,
       '-P',
-      process.env.ATOM_MAC_CODE_SIGNING_CERT_PASSWORD,
+      process.env.ATOMIUM_MAC_CODE_SIGNING_CERT_PASSWORD,
       '-k',
-      process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN,
+      process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN,
       '-T',
       '/usr/bin/codesign'
     ]);
@@ -120,8 +120,8 @@ module.exports = async function(packagedAppPath) {
         'apple-tool:,apple:',
         '-s',
         '-k',
-        process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN_PASSWORD,
-        process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN
+        process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN_PASSWORD,
+        process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN
       ]);
     } catch (e) {
       console.log("Incantation failed... maybe this isn't Sierra?");
@@ -135,7 +135,7 @@ module.exports = async function(packagedAppPath) {
         entitlements: macEntitlementsPath,
         'entitlements-inherit': macEntitlementsPath,
         identity: 'Developer ID Application: GitHub',
-        keychain: process.env.ATOM_MAC_CODE_SIGNING_KEYCHAIN,
+        keychain: process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN,
         platform: 'darwin',
         hardenedRuntime: true
       });
@@ -145,7 +145,7 @@ module.exports = async function(packagedAppPath) {
       console.error(err);
     }
   } finally {
-    if (!process.env.ATOM_MAC_CODE_SIGNING_CERT_PATH) {
+    if (!process.env.ATOMIUM_MAC_CODE_SIGNING_CERT_PATH) {
       console.log(`Deleting certificate at ${certPath}`);
       fs.removeSync(certPath);
     }

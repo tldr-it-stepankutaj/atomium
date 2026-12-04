@@ -14,25 +14,25 @@ const ScopeDescriptor = require('./scope-descriptor');
 
 const schemaEnforcers = {};
 
-// Essential: Used to access all of Atom's configuration details.
+// Essential: Used to access all of Atomium's configuration details.
 //
-// An instance of this class is always available as the `atom.config` global.
+// An instance of this class is always available as the `atomium.config` global.
 //
 // ## Getting and setting config settings.
 //
 // ```coffee
 // # Note that with no value set, ::get returns the setting's default value.
-// atom.config.get('my-package.myKey') # -> 'defaultValue'
+// atomium.config.get('my-package.myKey') # -> 'defaultValue'
 //
-// atom.config.set('my-package.myKey', 'value')
-// atom.config.get('my-package.myKey') # -> 'value'
+// atomium.config.set('my-package.myKey', 'value')
+// atomium.config.get('my-package.myKey') # -> 'value'
 // ```
 //
 // You may want to watch for changes. Use {::observe} to catch changes to the setting.
 //
 // ```coffee
-// atom.config.set('my-package.myKey', 'value')
-// atom.config.observe 'my-package.myKey', (newValue) ->
+// atomium.config.set('my-package.myKey', 'value')
+// atomium.config.observe 'my-package.myKey', (newValue) ->
 //   # `observe` calls immediately and every time the value is changed
 //   console.log 'My configuration changed:', newValue
 // ```
@@ -40,7 +40,7 @@ const schemaEnforcers = {};
 // If you want a notification only when the value changes, use {::onDidChange}.
 //
 // ```coffee
-// atom.config.onDidChange 'my-package.myKey', ({newValue, oldValue}) ->
+// atomium.config.onDidChange 'my-package.myKey', ({newValue, oldValue}) ->
 //   console.log 'My configuration changed:', newValue, oldValue
 // ```
 //
@@ -52,15 +52,15 @@ const schemaEnforcers = {};
 //
 // ```coffee
 // # When no value has been set, `::get` returns the setting's default value
-// atom.config.get('my-package.anInt') # -> 12
+// atomium.config.get('my-package.anInt') # -> 12
 //
 // # The string will be coerced to the integer 123
-// atom.config.set('my-package.anInt', '123')
-// atom.config.get('my-package.anInt') # -> 123
+// atomium.config.set('my-package.anInt', '123')
+// atomium.config.get('my-package.anInt') # -> 123
 //
 // # The string will be coerced to an integer, but it must be greater than 0, so is set to 1
-// atom.config.set('my-package.anInt', '-20')
-// atom.config.get('my-package.anInt') # -> 1
+// atomium.config.set('my-package.anInt', '-20')
+// atomium.config.get('my-package.anInt') # -> 1
 // ```
 //
 // ## Defining settings for your package
@@ -80,7 +80,7 @@ const schemaEnforcers = {};
 //   # ...
 // ```
 //
-// See [package docs](http://flight-manual.atomium.app/hacking-atom/sections/package-word-count/) for
+// See [package docs](http://flight-manual.atomium.app/hacking-atomium/sections/package-word-count/) for
 // more info.
 //
 // ## Config Schemas
@@ -105,16 +105,16 @@ const schemaEnforcers = {};
 // set to a string `'10'`, it will be coerced into an integer.
 //
 // ```coffee
-// atom.config.set('my-package.thingVolume', '10')
-// atom.config.get('my-package.thingVolume') # -> 10
+// atomium.config.set('my-package.thingVolume', '10')
+// atomium.config.get('my-package.thingVolume') # -> 10
 //
 // # It respects the min / max
-// atom.config.set('my-package.thingVolume', '400')
-// atom.config.get('my-package.thingVolume') # -> 11
+// atomium.config.set('my-package.thingVolume', '400')
+// atomium.config.get('my-package.thingVolume') # -> 11
 //
 // # If it cannot be coerced, the value will not be set
-// atom.config.set('my-package.thingVolume', 'cats')
-// atom.config.get('my-package.thingVolume') # -> 11
+// atomium.config.set('my-package.thingVolume', 'cats')
+// atomium.config.get('my-package.thingVolume') # -> 11
 // ```
 //
 // ### Supported Types
@@ -129,11 +129,11 @@ const schemaEnforcers = {};
 //     default: 5
 //
 // # Then
-// atom.config.set('my-package.someSetting', 'true')
-// atom.config.get('my-package.someSetting') # -> true
+// atomium.config.set('my-package.someSetting', 'true')
+// atomium.config.get('my-package.someSetting') # -> true
 //
-// atom.config.set('my-package.someSetting', '12')
-// atom.config.get('my-package.someSetting') # -> 12
+// atomium.config.set('my-package.someSetting', '12')
+// atomium.config.get('my-package.someSetting') # -> 12
 // ```
 //
 // #### string
@@ -288,16 +288,16 @@ const schemaEnforcers = {};
 // Usage:
 //
 // ```coffee
-// atom.config.set('my-package.someSetting', '2')
-// atom.config.get('my-package.someSetting') # -> 2
+// atomium.config.set('my-package.someSetting', '2')
+// atomium.config.get('my-package.someSetting') # -> 2
 //
 // # will not set values outside of the enum values
-// atom.config.set('my-package.someSetting', '3')
-// atom.config.get('my-package.someSetting') # -> 2
+// atomium.config.set('my-package.someSetting', '3')
+// atomium.config.get('my-package.someSetting') # -> 2
 //
 // # If it cannot be coerced, the value will not be set
-// atom.config.set('my-package.someSetting', '4')
-// atom.config.get('my-package.someSetting') # -> 4
+// atomium.config.set('my-package.someSetting', '4')
+// atomium.config.get('my-package.someSetting') # -> 4
 // ```
 //
 // #### title and description
@@ -368,8 +368,8 @@ const schemaEnforcers = {};
 // You can still do the following
 //
 // ```coffee
-// let otherSetting  = atom.config.get('some-package.otherSetting')
-// atom.config.set('some-package.stillAnotherSetting', otherSetting * 5)
+// let otherSetting  = atomium.config.get('some-package.otherSetting')
+// atomium.config.set('some-package.stillAnotherSetting', otherSetting * 5)
 // ```
 //
 // In other words, if a function asks for a `key-path`, that path doesn't have to
@@ -427,7 +427,7 @@ class Config {
     return value;
   }
 
-  // Created during initialization, available as `atom.config`
+  // Created during initialization, available as `atomium.config`
   constructor(params = {}) {
     this.clear();
     this.initialize(params);
@@ -479,7 +479,7 @@ class Config {
   // `core.themes` for changes
   //
   // ```coffee
-  // atom.config.observe 'core.themes', (value) ->
+  // atomium.config.observe 'core.themes', (value) ->
   //   # do stuff with value
   // ```
   //
@@ -488,7 +488,7 @@ class Config {
   //   * `scope` (optional) {ScopeDescriptor} describing a path from
   //     the root of the syntax tree to a token. Get one by calling
   //     {editor.getLastCursor().getScopeDescriptor()}. See {::get} for examples.
-  //     See [the scopes docs](http://flight-manual.atomium.app/behind-atom/sections/scoped-settings-scopes-and-scope-descriptors/)
+  //     See [the scopes docs](http://flight-manual.atomium.app/behind-atomium/sections/scoped-settings-scopes-and-scope-descriptors/)
   //     for more information.
   // * `callback` {Function} to call when the value of the key changes.
   //   * `value` the new value of the key
@@ -532,7 +532,7 @@ class Config {
   //   * `scope` (optional) {ScopeDescriptor} describing a path from
   //     the root of the syntax tree to a token. Get one by calling
   //     {editor.getLastCursor().getScopeDescriptor()}. See {::get} for examples.
-  //     See [the scopes docs](http://flight-manual.atomium.app/behind-atom/sections/scoped-settings-scopes-and-scope-descriptors/)
+  //     See [the scopes docs](http://flight-manual.atomium.app/behind-atomium/sections/scoped-settings-scopes-and-scope-descriptors/)
   //     for more information.
   // * `callback` {Function} to call when the value of the key changes.
   //   * `event` {Object}
@@ -571,7 +571,7 @@ class Config {
   // You might want to know what themes are enabled, so check `core.themes`
   //
   // ```coffee
-  // atom.config.get('core.themes')
+  // atomium.config.get('core.themes')
   // ```
   //
   // With scope descriptors you can get settings within a specific editor
@@ -579,14 +579,14 @@ class Config {
   // files.
   //
   // ```coffee
-  // atom.config.get('editor.tabLength', scope: ['source.ruby']) # => 2
+  // atomium.config.get('editor.tabLength', scope: ['source.ruby']) # => 2
   // ```
   //
   // This setting in ruby files might be different than the global tabLength setting
   //
   // ```coffee
-  // atom.config.get('editor.tabLength') # => 4
-  // atom.config.get('editor.tabLength', scope: ['source.ruby']) # => 2
+  // atomium.config.get('editor.tabLength') # => 4
+  // atomium.config.get('editor.tabLength', scope: ['source.ruby']) # => 2
   // ```
   //
   // You can get the language scope descriptor via
@@ -594,14 +594,14 @@ class Config {
   // for the editor's language.
   //
   // ```coffee
-  // atom.config.get('editor.tabLength', scope: @editor.getRootScopeDescriptor()) # => 2
+  // atomium.config.get('editor.tabLength', scope: @editor.getRootScopeDescriptor()) # => 2
   // ```
   //
   // Additionally, you can get the setting at the specific cursor position.
   //
   // ```coffee
   // scopeDescriptor = @editor.getLastCursor().getScopeDescriptor()
-  // atom.config.get('editor.tabLength', scope: scopeDescriptor) # => 2
+  // atomium.config.get('editor.tabLength', scope: scopeDescriptor) # => 2
   // ```
   //
   // * `keyPath` The {String} name of the key to retrieve.
@@ -614,10 +614,10 @@ class Config {
   //   * `scope` (optional) {ScopeDescriptor} describing a path from
   //     the root of the syntax tree to a token. Get one by calling
   //     {editor.getLastCursor().getScopeDescriptor()}
-  //     See [the scopes docs](http://flight-manual.atomium.app/behind-atom/sections/scoped-settings-scopes-and-scope-descriptors/)
+  //     See [the scopes docs](http://flight-manual.atomium.app/behind-atomium/sections/scoped-settings-scopes-and-scope-descriptors/)
   //     for more information.
   //
-  // Returns the value from Atom's default settings, the user's configuration
+  // Returns the value from Atomium's default settings, the user's configuration
   // file in the type specified by the configuration schema.
   get(...args) {
     let keyPath, options, scope;
@@ -689,31 +689,31 @@ class Config {
 
   // Essential: Sets the value for a configuration setting.
   //
-  // This value is stored in Atom's internal configuration file.
+  // This value is stored in Atomium's internal configuration file.
   //
   // ### Examples
   //
   // You might want to change the themes programmatically:
   //
   // ```coffee
-  // atom.config.set('core.themes', ['atom-light-ui', 'atom-light-syntax'])
+  // atomium.config.set('core.themes', ['atomium-light-ui', 'atomium-light-syntax'])
   // ```
   //
   // You can also set scoped settings. For example, you might want change the
   // `editor.tabLength` only for ruby files.
   //
   // ```coffee
-  // atom.config.get('editor.tabLength') # => 4
-  // atom.config.get('editor.tabLength', scope: ['source.ruby']) # => 4
-  // atom.config.get('editor.tabLength', scope: ['source.js']) # => 4
+  // atomium.config.get('editor.tabLength') # => 4
+  // atomium.config.get('editor.tabLength', scope: ['source.ruby']) # => 4
+  // atomium.config.get('editor.tabLength', scope: ['source.js']) # => 4
   //
   // # Set ruby to 2
-  // atom.config.set('editor.tabLength', 2, scopeSelector: '.source.ruby') # => true
+  // atomium.config.set('editor.tabLength', 2, scopeSelector: '.source.ruby') # => true
   //
   // # Notice it's only set to 2 in the case of ruby
-  // atom.config.get('editor.tabLength') # => 4
-  // atom.config.get('editor.tabLength', scope: ['source.ruby']) # => 2
-  // atom.config.get('editor.tabLength', scope: ['source.js']) # => 4
+  // atomium.config.get('editor.tabLength') # => 4
+  // atomium.config.get('editor.tabLength', scope: ['source.ruby']) # => 2
+  // atomium.config.get('editor.tabLength', scope: ['source.js']) # => 4
   // ```
   //
   // * `keyPath` The {String} name of the key.
@@ -721,7 +721,7 @@ class Config {
   //   setting to the default value.
   // * `options` (optional) {Object}
   //   * `scopeSelector` (optional) {String}. eg. '.source.ruby'
-  //     See [the scopes docs](http://flight-manual.atomium.app/behind-atom/sections/scoped-settings-scopes-and-scope-descriptors/)
+  //     See [the scopes docs](http://flight-manual.atomium.app/behind-atomium/sections/scoped-settings-scopes-and-scope-descriptors/)
   //     for more information.
   //   * `source` (optional) {String} The name of a file with which the setting
   //     is associated. Defaults to the user's config file.

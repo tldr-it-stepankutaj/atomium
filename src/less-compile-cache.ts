@@ -13,7 +13,7 @@ const LessCache = require('less-cache');
 module.exports =
 (LessCompileCache = class LessCompileCache {
   constructor({resourcePath, importPaths, lessSourcesByRelativeFilePath, importedFilePathsByRelativeImportPath}) {
-    const cacheDir = path.join(process.env.ATOM_HOME, 'compile-cache', 'less');
+    const cacheDir = path.join(process.env.ATOMIUM_HOME, 'compile-cache', 'less');
 
     this.lessSearchPaths = [
       path.join(resourcePath, 'static', 'variables'),

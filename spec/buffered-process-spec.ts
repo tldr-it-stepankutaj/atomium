@@ -100,7 +100,7 @@ describe('BufferedProcess', function() {
       const exitCallback = jasmine.createSpy('exit callback');
       const apmProcess = new BufferedProcess({
         autoStart: false,
-        command: atom.packages.getApmPath(),
+        command: atomium.packages.getApmPath(),
         args: ['-h'],
         options: {},
         stdout(lines) {
@@ -118,7 +118,7 @@ describe('BufferedProcess', function() {
 
       waitsFor(() => exitCallback.callCount === 1);
       runs(function() {
-        expect(stderr).toContain('apm - Atom Package Manager');
+        expect(stderr).toContain('apm - Atomium Package Manager');
         expect(stdout).toEqual('');
       });
     }));
@@ -128,7 +128,7 @@ describe('BufferedProcess', function() {
     let stderr = '';
     const exitCallback = jasmine.createSpy('exit callback');
     new BufferedProcess({
-      command: atom.packages.getApmPath(),
+      command: atomium.packages.getApmPath(),
       args: ['-h'],
       options: {},
       stdout(lines) {
@@ -143,7 +143,7 @@ describe('BufferedProcess', function() {
     waitsFor(() => exitCallback.callCount === 1);
 
     runs(function() {
-      expect(stderr).toContain('apm - Atom Package Manager');
+      expect(stderr).toContain('apm - Atomium Package Manager');
       expect(stdout).toEqual('');
     });
   });

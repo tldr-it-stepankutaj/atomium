@@ -19,19 +19,19 @@ const MenuHelpers = require('./menu-helpers');
 const {sortMenuItems} = require('./menu-sort-helpers');
 const _ = require('underscore-plus');
 
-const platformContextMenu = __guard__(__guard__(require('../package.json'), x1 => x1._atomMenu), x => x['context-menu']);
+const platformContextMenu = __guard__(__guard__(require('../package.json'), x1 => x1._atomiumMenu), x => x['context-menu']);
 
 // Extended: Provides a registry for commands that you'd like to appear in the
 // context menu.
 //
-// An instance of this class is always available as the `atom.contextMenu`
+// An instance of this class is always available as the `atomium.contextMenu`
 // global.
 //
 // ## Context Menu CSON Format
 //
 // ```coffee
-// 'atom-workspace': [{label: 'Help', command: 'application:open-documentation'}]
-// 'atom-text-editor': [{
+// 'atomium-workspace': [{label: 'Help', command: 'application:open-documentation'}]
+// 'atomium-text-editor': [{
 //   label: 'History',
 //   submenu: [
 //     {label: 'Undo', command:'core:undo'}
@@ -45,7 +45,7 @@ const platformContextMenu = __guard__(__guard__(require('../package.json'), x1 =
 //
 // ```coffee
 // 'context-menu':
-//   'atom-workspace': [{label: 'Help', command: 'application:open-documentation'}]
+//   'atomium-workspace': [{label: 'Help', command: 'application:open-documentation'}]
 //   ...
 // ```
 //
@@ -85,12 +85,12 @@ module.exports =
   // want the menu to apply as the top level key, followed by a menu descriptor.
   // The invocation below adds a global 'Help' context menu item and a 'History'
   // submenu on the editor supporting undo/redo. This is just for example
-  // purposes and not the way the menu is actually configured in Atom by default.
+  // purposes and not the way the menu is actually configured in Atomium by default.
   //
   // ```coffee
-  // atom.contextMenu.add {
-  //   'atom-workspace': [{label: 'Help', command: 'application:open-documentation'}]
-  //   'atom-text-editor': [{
+  // atomium.contextMenu.add {
+  //   'atomium-workspace': [{label: 'Help', command: 'application:open-documentation'}]
+  //   'atomium-text-editor': [{
   //     label: 'History',
   //     submenu: [
   //       {label: 'Undo', command:'core:undo'}
@@ -279,7 +279,7 @@ module.exports =
     this.activeElement = null;
     this.itemSets = [];
     const inspectElement = {
-      'atom-workspace': [{
+      'atomium-workspace': [{
         label: 'Inspect Element',
         command: 'application:inspect',
         devMode: true,

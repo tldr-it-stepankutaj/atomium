@@ -4,7 +4,7 @@ const getReleaseChannel = require('./get-release-channel');
 
 module.exports = function getAppName() {
   if (process.type === 'renderer') {
-    return atom.getAppName();
+    return atomium.getAppName();
   }
 
   const releaseChannel = getReleaseChannel(app.getVersion());

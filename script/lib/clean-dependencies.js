@@ -13,12 +13,12 @@ module.exports = function() {
   console.log(`Cleaning ${apmDependenciesPath}`);
   fs.removeSync(apmDependenciesPath);
 
-  const atomDependenciesPath = path.join(
+  const atomiumDependenciesPath = path.join(
     CONFIG.repositoryRootPath,
     'node_modules'
   );
-  console.log(`Cleaning ${atomDependenciesPath}`);
-  fs.removeSync(atomDependenciesPath);
+  console.log(`Cleaning ${atomiumDependenciesPath}`);
+  fs.removeSync(atomiumDependenciesPath);
 
   const scriptDependenciesPath = path.join(
     CONFIG.scriptRootPath,

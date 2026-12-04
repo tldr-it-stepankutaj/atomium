@@ -1,12 +1,12 @@
 // @ts-nocheck
 module.exports = {
   fromFirstMateScopeId(firstMateScopeId) {
-    let atomScopeId = -firstMateScopeId;
-    if ((atomScopeId & 1) === 0) atomScopeId--;
-    return atomScopeId + 256;
+    let atomiumScopeId = -firstMateScopeId;
+    if ((atomiumScopeId & 1) === 0) atomiumScopeId--;
+    return atomiumScopeId + 256;
   },
 
-  toFirstMateScopeId(atomScopeId) {
-    return -(atomScopeId - 256);
+  toFirstMateScopeId(atomiumScopeId) {
+    return -(atomiumScopeId - 256);
   }
 };

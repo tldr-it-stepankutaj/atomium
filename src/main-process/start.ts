@@ -6,7 +6,7 @@ const temp = require('temp');
 const parseCommandLine = require('./parse-command-line');
 const startCrashReporter = require('../crash-reporter-start');
 const getReleaseChannel = require('../get-release-channel');
-const atomPaths = require('../atom-paths');
+const atomiumPaths = require('../atomium-paths');
 const fs = require('fs');
 const CSON = require('season');
 const Config = require('../config');
@@ -18,7 +18,7 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
   global.shellStartTime = startTime;
   require('@electron/remote/main').initialize();
   // Packages such as `github` create hidden windows that use `remote`; enable
-  // it for every web contents (atom-window.ts only covers the main windows).
+  // it for every web contents (atomium-window.ts only covers the main windows).
   app.on('web-contents-created', (_event, webContents) => {
     require('@electron/remote/main').enable(webContents);
   });
@@ -59,8 +59,8 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
   args.resourcePath = normalizeDriveLetterName(resourcePath);
   args.devResourcePath = normalizeDriveLetterName(devResourcePath);
 
-  atomPaths.setAtomHome(app.getPath('home'));
-  atomPaths.setUserData(app);
+  atomiumPaths.setAtomiumHome(app.getPath('home'));
+  atomiumPaths.setUserData(app);
 
   const config = getConfig();
   const colorProfile = config.get('core.colorProfile');
@@ -73,7 +73,7 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
   } else if (args.test && args.mainProcess) {
     app.setPath(
       'userData',
-      temp.mkdirSync('atom-user-data-dir-for-main-process-tests')
+      temp.mkdirSync('atomium-user-data-dir-for-main-process-tests')
     );
     console.log = previousConsoleLog;
     app.on('ready', function() {
@@ -87,7 +87,7 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
   }
 
   const releaseChannel = getReleaseChannel(app.getVersion());
-  let appUserModelId = 'com.squirrel.atom.' + process.arch;
+  let appUserModelId = 'com.squirrel.atomium.' + process.arch;
 
   // If the release channel is not stable, we append it to the app user model id.
   // This allows having the different release channels as separate items in the taskbar.
@@ -120,7 +120,7 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
   if (args.userDataDir != null) {
     app.setPath('userData', args.userDataDir);
   } else if (args.test || args.benchmark || args.benchmarkTest) {
-    app.setPath('userData', temp.mkdirSync('atom-test-data'));
+    app.setPath('userData', temp.mkdirSync('atomium-test-data'));
   }
 
   StartupTime.addMarker('main-process:electron-onready:start');
@@ -128,13 +128,13 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
     StartupTime.addMarker('main-process:electron-onready:end');
     app.removeListener('open-file', addPathToOpen);
     app.removeListener('open-url', addUrlToOpen);
-    const AtomApplication = require(path.join(
+    const AtomiumApplication = require(path.join(
       args.resourcePath,
       'src',
       'main-process',
-      'atom-application'
+      'atomium-application'
     ));
-    AtomApplication.open(args);
+    AtomiumApplication.open(args);
   });
 };
 
@@ -152,10 +152,10 @@ function getConfig() {
   const config = new Config();
 
   let configFilePath;
-  if (fs.existsSync(path.join(process.env.ATOM_HOME, 'config.json'))) {
-    configFilePath = path.join(process.env.ATOM_HOME, 'config.json');
-  } else if (fs.existsSync(path.join(process.env.ATOM_HOME, 'config.cson'))) {
-    configFilePath = path.join(process.env.ATOM_HOME, 'config.cson');
+  if (fs.existsSync(path.join(process.env.ATOMIUM_HOME, 'config.json'))) {
+    configFilePath = path.join(process.env.ATOMIUM_HOME, 'config.json');
+  } else if (fs.existsSync(path.join(process.env.ATOMIUM_HOME, 'config.cson'))) {
+    configFilePath = path.join(process.env.ATOMIUM_HOME, 'config.cson');
   }
 
   if (configFilePath) {

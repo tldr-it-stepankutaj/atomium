@@ -5,8 +5,8 @@ describe('ContextMenuManager', function() {
   let [contextMenu, parent, child, grandchild] = [];
 
   beforeEach(function() {
-    const { resourcePath } = atom.getLoadSettings();
-    contextMenu = new ContextMenuManager({ keymapManager: atom.keymaps });
+    const { resourcePath } = atomium.getLoadSettings();
+    contextMenu = new ContextMenuManager({ keymapManager: atomium.keymaps });
     contextMenu.initialize({ resourcePath });
 
     parent = document.createElement('div');
@@ -316,7 +316,7 @@ describe('ContextMenuManager', function() {
     let [keymaps, item] = [];
 
     beforeEach(function() {
-      keymaps = atom.keymaps.add('source', {
+      keymaps = atomium.keymaps.add('source', {
         '.child': {
           'ctrl-a': 'test:my-command',
           'shift-b': 'test:my-other-command'
@@ -420,7 +420,7 @@ describe('ContextMenuManager', function() {
     });
 
     it('does not add accelerators for multi-keystroke key bindings', function() {
-      atom.keymaps.add('source', {
+      atomium.keymaps.add('source', {
         '.child': {
           'ctrl-a ctrl-b': 'test:multi-keystroke-command'
         }

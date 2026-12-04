@@ -13,7 +13,7 @@ module.exports = class ProtocolHandlerInstaller {
 
   async isDefaultProtocolClient() {
     return ipcRenderer.invoke('isDefaultProtocolClient', {
-      protocol: 'atom',
+      protocol: 'atomium',
       path: process.execPath,
       args: ['--uri-handler', '--']
     });
@@ -25,7 +25,7 @@ module.exports = class ProtocolHandlerInstaller {
     return (
       this.isSupported() &&
       ipcRenderer.invoke('setAsDefaultProtocolClient', {
-        protocol: 'atom',
+        protocol: 'atomium',
         path: process.execPath,
         args: ['--uri-handler', '--']
       })
@@ -53,7 +53,7 @@ module.exports = class ProtocolHandlerInstaller {
         if (process.platform === 'win32') {
           // Only win32 supports deregistration
           const Registry = require('winreg');
-          const commandKey = new Registry({ hive: 'HKCR', key: `\\atom` });
+          const commandKey = new Registry({ hive: 'HKCR', key: `\\atomium` });
           commandKey.destroy((_err, _val) => {
             /* no op */
           });
@@ -83,13 +83,13 @@ module.exports = class ProtocolHandlerInstaller {
     };
 
     notification = notifications.addInfo(
-      'Register as default atom:// URI handler?',
+      'Register as default atomium:// URI handler?',
       {
         dismissable: true,
         icon: 'link',
         description:
-          'Atomium is not currently set as the default handler for atom:// URIs. Would you like Atomium to handle ' +
-          'atom:// URIs?',
+          'Atomium is not currently set as the default handler for atomium:// URIs. Would you like Atomium to handle ' +
+          'atomium:// URIs?',
         buttons: [
           {
             text: 'Yes',

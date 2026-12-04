@@ -17,7 +17,7 @@
   'ctrl-h': 'core:backspace'
   'ctrl-d': 'core:delete'
 
-  # Atom Specific
+  # Atomium Specific
   'enter': 'core:confirm'
   'escape': 'core:cancel'
   'up': 'core:move-up'
@@ -105,7 +105,7 @@
   'cmd-8': 'pane:show-item-8'
   'cmd-9': 'pane:show-item-9'
 
-'atom-text-editor':
+'atomium-text-editor':
   # Platform Bindings
   'alt-left': 'editor:move-to-beginning-of-word'
   'alt-right': 'editor:move-to-end-of-word'
@@ -128,7 +128,7 @@
   'ctrl-e': 'editor:move-to-end-of-line'
   'ctrl-k': 'editor:cut-to-end-of-line'
 
-  # Atom Specific
+  # Atomium Specific
   'ctrl-shift-w': 'editor:select-word'
   'cmd-ctrl-left': 'editor:move-selection-left'
   'cmd-ctrl-right': 'editor:move-selection-right'
@@ -162,8 +162,8 @@
   'ctrl-alt-backspace': 'editor:delete-to-beginning-of-subword'
   'ctrl-alt-delete': 'editor:delete-to-end-of-subword'
 
-'atom-workspace atom-text-editor:not([mini])':
-  # Atom specific
+'atomium-workspace atomium-text-editor:not([mini])':
+  # Atomium specific
   'alt-cmd-z': 'editor:checkout-head-revision'
   'cmd-<': 'editor:scroll-to-cursor'
   'alt-cmd-ctrl-f': 'editor:fold-selection'
@@ -199,7 +199,7 @@
   'cmd-k cmd-8': 'editor:fold-at-indent-level-8'
   'cmd-k cmd-9': 'editor:fold-at-indent-level-9'
 
-'atom-workspace atom-pane':
+'atomium-workspace atomium-pane':
   'cmd-alt-=': 'pane:increase-size'
   'cmd-alt--': 'pane:decrease-size'
 

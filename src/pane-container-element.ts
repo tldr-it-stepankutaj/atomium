@@ -44,10 +44,10 @@ class PaneContainerElement extends HTMLElement {
   }
 }
 
-window.customElements.define('atom-pane-container', PaneContainerElement);
+window.customElements.define('atomium-pane-container', PaneContainerElement);
 
 function createPaneContainerElement() {
-  return document.createElement('atom-pane-container');
+  return document.createElement('atomium-pane-container');
 }
 
 module.exports = {

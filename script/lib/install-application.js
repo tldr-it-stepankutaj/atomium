@@ -76,8 +76,8 @@ module.exports = function(packagedAppPath, installDir) {
       });
     }
   } else {
-    const atomExecutableName =
-      CONFIG.channel === 'stable' ? 'atom' : 'atom-' + CONFIG.channel;
+    const atomiumExecutableName =
+      CONFIG.channel === 'stable' ? 'atomium' : 'atomium-' + CONFIG.channel;
     const apmExecutableName =
       CONFIG.channel === 'stable' ? 'apm' : 'apm-' + CONFIG.channel;
     const appName =
@@ -88,7 +88,7 @@ module.exports = function(packagedAppPath, installDir) {
     const prefixDirPath =
       installDir !== '' ? handleTilde(installDir) : path.join('/usr', 'local');
     const shareDirPath = path.join(prefixDirPath, 'share');
-    const installationDirPath = path.join(shareDirPath, atomExecutableName);
+    const installationDirPath = path.join(shareDirPath, atomiumExecutableName);
     const applicationsDirPath = path.join(shareDirPath, 'applications');
 
     const binDirPath = path.join(prefixDirPath, 'bin');
@@ -101,7 +101,7 @@ module.exports = function(packagedAppPath, installDir) {
     {
       // Install icons
       const baseIconThemeDirPath = findBaseIconThemeDirPath();
-      const fullIconName = atomExecutableName + '.png';
+      const fullIconName = atomiumExecutableName + '.png';
 
       let existingIconsFound = false;
       fs.readdirSync(baseIconThemeDirPath).forEach(size => {
@@ -156,7 +156,7 @@ module.exports = function(packagedAppPath, installDir) {
       // Install xdg desktop file
       const desktopEntryPath = path.join(
         applicationsDirPath,
-        `${atomExecutableName}.desktop`
+        `${atomiumExecutableName}.desktop`
       );
       if (fs.existsSync(desktopEntryPath)) {
         console.log(
@@ -170,32 +170,32 @@ module.exports = function(packagedAppPath, installDir) {
           CONFIG.repositoryRootPath,
           'resources',
           'linux',
-          'atom.desktop.in'
+          'atomium.desktop.in'
         )
       );
       const desktopEntryContents = template(desktopEntryTemplate)({
         appName,
-        appFileName: atomExecutableName,
+        appFileName: atomiumExecutableName,
         description: appDescription,
         installDir: prefixDirPath,
-        iconPath: atomExecutableName
+        iconPath: atomiumExecutableName
       });
       fs.writeFileSync(desktopEntryPath, desktopEntryContents);
     }
 
     {
-      // Add atom executable to the PATH
-      const atomBinDestinationPath = path.join(binDirPath, atomExecutableName);
-      if (fs.existsSync(atomBinDestinationPath)) {
+      // Add atomium executable to the PATH
+      const atomiumBinDestinationPath = path.join(binDirPath, atomiumExecutableName);
+      if (fs.existsSync(atomiumBinDestinationPath)) {
         console.log(
-          `Removing existing executable at "${atomBinDestinationPath}"`
+          `Removing existing executable at "${atomiumBinDestinationPath}"`
         );
-        fs.removeSync(atomBinDestinationPath);
+        fs.removeSync(atomiumBinDestinationPath);
       }
-      console.log(`Copying atom.sh to "${atomBinDestinationPath}"`);
+      console.log(`Copying atomium.sh to "${atomiumBinDestinationPath}"`);
       fs.copySync(
-        path.join(CONFIG.repositoryRootPath, 'atom.sh'),
-        atomBinDestinationPath
+        path.join(CONFIG.repositoryRootPath, 'atomium.sh'),
+        atomiumBinDestinationPath
       );
     }
 
@@ -214,7 +214,7 @@ module.exports = function(packagedAppPath, installDir) {
         path.join(
           '..',
           'share',
-          atomExecutableName,
+          atomiumExecutableName,
           'resources',
           'app',
           'apm',

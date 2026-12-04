@@ -3,7 +3,7 @@
   'ctrl-pageup': 'pane:show-previous-item'
   'ctrl-pagedown': 'pane:show-next-item'
 
-  # Atom Specific
+  # Atomium Specific
   'enter': 'core:confirm'
   'escape': 'core:cancel'
   'up': 'core:move-up'
@@ -92,7 +92,7 @@
   'alt-8': 'pane:show-item-8'
   'alt-9': 'pane:show-item-9'
 
-'atom-text-editor':
+'atomium-text-editor':
   # Platform Bindings
   'ctrl-left': 'editor:move-to-beginning-of-word'
   'ctrl-right': 'editor:move-to-end-of-word'
@@ -118,8 +118,8 @@
   'ctrl-k ctrl-l': 'editor:lower-case'
   'ctrl-l': 'editor:select-line'
 
-'atom-workspace atom-text-editor:not([mini])':
-  # Atom specific
+'atomium-workspace atomium-text-editor:not([mini])':
+  # Atomium specific
   'ctrl-<': 'editor:scroll-to-cursor'
   'ctrl-alt-shift-[': 'editor:fold-selection'
 
@@ -149,7 +149,7 @@
   'ctrl-k ctrl-8': 'editor:fold-at-indent-level-8'
   'ctrl-k ctrl-9': 'editor:fold-at-indent-level-9'
 
-'atom-workspace atom-pane':
+'atomium-workspace atomium-pane':
   'ctrl-alt-=': 'pane:increase-size'
   'ctrl-alt--': 'pane:decrease-size'
 

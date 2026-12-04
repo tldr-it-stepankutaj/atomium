@@ -11,7 +11,7 @@ const path = require('path');
 const KeymapManager = require('atom-keymap');
 const CSON = require('season');
 
-const bundledKeymaps = __guard__(require('../package.json'), x => x._atomKeymaps);
+const bundledKeymaps = __guard__(require('../package.json'), x => x._atomiumKeymaps);
 
 KeymapManager.prototype.onDidLoadBundledKeymaps = function(callback) {
   return this.emitter.on('did-load-bundled-keymaps', callback);

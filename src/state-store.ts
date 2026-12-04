@@ -15,7 +15,7 @@ module.exports = class StateStore {
         dbOpenRequest.onupgradeneeded = event => {
           let db = event.target.result;
           db.onerror = error => {
-            atom.notifications.addFatalError('Error loading database', {
+            atomium.notifications.addFatalError('Error loading database', {
               stack: new Error('Error loading database').stack,
               dismissable: true
             });
@@ -28,7 +28,7 @@ module.exports = class StateStore {
           resolve(dbOpenRequest.result);
         };
         dbOpenRequest.onerror = error => {
-          atom.notifications.addFatalError('Could not connect to indexedDB', {
+          atomium.notifications.addFatalError('Could not connect to indexedDB', {
             stack: new Error('Could not connect to indexedDB').stack,
             dismissable: true
           });

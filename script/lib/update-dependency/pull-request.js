@@ -3,11 +3,11 @@ const { request } = require('@octokit/request');
 const requestWithAuth = request.defaults({
   baseUrl: 'https://api.github.com',
   headers: {
-    'user-agent': 'atom',
+    'user-agent': 'atomium',
     authorization: `token ${process.env.AUTH_TOKEN}`
   },
-  owner: 'atom',
-  repo: 'atom'
+  owner: 'atomium',
+  repo: 'atomium'
 });
 
 module.exports = {

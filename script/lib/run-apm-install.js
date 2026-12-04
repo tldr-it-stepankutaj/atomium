@@ -12,8 +12,8 @@ const patchNativeAddons = require('./patch-native-addons');
 
 module.exports = function(packagePath, ci, stdioOptions, options = {}) {
   const installEnv = Object.assign({}, process.env, {
-    // Set resource path so tools that read Atom's metadata can find it.
-    ATOM_RESOURCE_PATH: CONFIG.repositoryRootPath,
+    // Set resource path so tools that read Atomium's metadata can find it.
+    ATOMIUM_RESOURCE_PATH: CONFIG.repositoryRootPath,
     npm_config_runtime: 'electron',
     npm_config_target: CONFIG.appMetadata.electronVersion,
     npm_config_disturl: 'https://electronjs.org/headers',

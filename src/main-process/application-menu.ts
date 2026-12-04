@@ -5,7 +5,7 @@ const MenuHelpers = require('../menu-helpers');
 
 // Used to manage the global application menu.
 //
-// It's created by {AtomApplication} upon instantiation and used to add, remove
+// It's created by {AtomiumApplication} upon instantiation and used to add, remove
 // and maintain the state of all menu items.
 module.exports = class ApplicationMenu {
   constructor(version, autoUpdateManager) {
@@ -166,7 +166,7 @@ module.exports = class ApplicationMenu {
     return [
       {
         label: 'Atomium',
-        id: 'Atom',
+        id: 'Atomium',
         submenu: [
           {
             label: 'Check for Update',
@@ -212,7 +212,7 @@ module.exports = class ApplicationMenu {
   }
 
   focusedWindow() {
-    return global.atomApplication
+    return global.atomiumApplication
       .getAllWindows()
       .find(window => window.isFocused());
   }
@@ -242,7 +242,7 @@ module.exports = class ApplicationMenu {
           }
         }
         item.click = () =>
-          global.atomApplication.sendCommand(item.command, item.commandDetail);
+          global.atomiumApplication.sendCommand(item.command, item.commandDetail);
         if (!/^application:/.test(item.command)) {
           item.metadata.windowSpecific = true;
         }

@@ -62,7 +62,7 @@ module.exports =
     const itemView = this.views.getView(item);
     let cachedOverlay = this.overlaysById[decorationId];
     if (!(overlayNode = cachedOverlay != null ? cachedOverlay.overlayNode : undefined)) {
-      overlayNode = document.createElement('atom-overlay');
+      overlayNode = document.createElement('atomium-overlay');
       if (klass != null) { overlayNode.classList.add(klass); }
       if (elementResizeDetector == null) { elementResizeDetector = ElementResizeDetector({strategy: 'scroll'}); }
       elementResizeDetector.listenTo(overlayNode, () => {

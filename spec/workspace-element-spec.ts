@@ -20,9 +20,9 @@ describe('WorkspaceElement', () => {
 
   describe('when the workspace element is focused', () => {
     it('transfers focus to the active pane', () => {
-      const workspaceElement = atom.workspace.getElement();
+      const workspaceElement = atomium.workspace.getElement();
       jasmine.attachToDOM(workspaceElement);
-      const activePaneElement = atom.workspace.getActivePane().getElement();
+      const activePaneElement = atomium.workspace.getActivePane().getElement();
       document.body.focus();
       expect(document.activeElement).not.toBe(activePaneElement);
       workspaceElement.focus();
@@ -32,17 +32,17 @@ describe('WorkspaceElement', () => {
 
   describe('when the active pane of an inactive pane container is focused', () => {
     it('changes the active pane container', () => {
-      const dock = atom.workspace.getLeftDock();
+      const dock = atomium.workspace.getLeftDock();
       dock.show();
-      jasmine.attachToDOM(atom.workspace.getElement());
-      expect(atom.workspace.getActivePaneContainer()).toBe(
-        atom.workspace.getCenter()
+      jasmine.attachToDOM(atomium.workspace.getElement());
+      expect(atomium.workspace.getActivePaneContainer()).toBe(
+        atomium.workspace.getCenter()
       );
       dock
         .getActivePane()
         .getElement()
         .focus();
-      expect(atom.workspace.getActivePaneContainer()).toBe(dock);
+      expect(atomium.workspace.getActivePaneContainer()).toBe(dock);
     });
   });
 
@@ -63,13 +63,13 @@ describe('WorkspaceElement', () => {
       workspaceElement;
 
     beforeEach(function() {
-      atom.config.set('core.destroyEmptyPanes', false);
+      atomium.config.set('core.destroyEmptyPanes', false);
       expect(document.hasFocus()).toBe(
         true,
         'Document needs to be focused to run this test'
       );
 
-      workspace = atom.workspace;
+      workspace = atomium.workspace;
 
       // Set up a workspace center with a grid of 9 panes, in the following
       // arrangement, where the numbers correspond to the variable names below.
@@ -115,7 +115,7 @@ describe('WorkspaceElement', () => {
       rightDockPane = rightDock.getPanes()[0];
       bottomDockPane = bottomDock.getPanes()[0];
 
-      workspaceElement = atom.workspace.getElement();
+      workspaceElement = atomium.workspace.getElement();
       workspaceElement.style.height = '400px';
       workspaceElement.style.width = '400px';
       jasmine.attachToDOM(workspaceElement);
@@ -310,13 +310,13 @@ describe('WorkspaceElement', () => {
     let workspace, workspaceElement, startingPane;
 
     beforeEach(function() {
-      atom.config.set('core.destroyEmptyPanes', false);
+      atomium.config.set('core.destroyEmptyPanes', false);
       expect(document.hasFocus()).toBe(
         true,
         'Document needs to be focused to run this test'
       );
 
-      workspace = atom.workspace;
+      workspace = atomium.workspace;
       expect(workspace.getLeftDock().isVisible()).toBe(false);
       expect(workspace.getRightDock().isVisible()).toBe(false);
       expect(workspace.getBottomDock().isVisible()).toBe(false);
@@ -325,7 +325,7 @@ describe('WorkspaceElement', () => {
       expect(panes.length).toEqual(1);
       startingPane = panes[0];
 
-      workspaceElement = atom.workspace.getElement();
+      workspaceElement = atomium.workspace.getElement();
       workspaceElement.style.height = '400px';
       workspaceElement.style.width = '400px';
       jasmine.attachToDOM(workspaceElement);
@@ -586,7 +586,7 @@ describe('WorkspaceElement', () => {
     let originalTimeout = jasmine.getEnv().defaultTimeoutInterval;
 
     beforeEach(() => {
-      workspaceElement = atom.workspace.getElement();
+      workspaceElement = atomium.workspace.getElement();
       workspaceElement.style.width = '600px';
       workspaceElement.style.height = '300px';
       jasmine.attachToDOM(workspaceElement);
@@ -620,7 +620,7 @@ describe('WorkspaceElement', () => {
 
     it('shows the toggle button when the dock is open', async () => {
       await Promise.all([
-        atom.workspace.open({
+        atomium.workspace.open({
           element: document.createElement('div'),
           getDefaultLocation() {
             return 'left';
@@ -629,7 +629,7 @@ describe('WorkspaceElement', () => {
             return 150;
           }
         }),
-        atom.workspace.open({
+        atomium.workspace.open({
           element: document.createElement('div'),
           getDefaultLocation() {
             return 'right';
@@ -638,7 +638,7 @@ describe('WorkspaceElement', () => {
             return 150;
           }
         }),
-        atom.workspace.open({
+        atomium.workspace.open({
           element: document.createElement('div'),
           getDefaultLocation() {
             return 'bottom';
@@ -649,9 +649,9 @@ describe('WorkspaceElement', () => {
         })
       ]);
 
-      const leftDock = atom.workspace.getLeftDock();
-      const rightDock = atom.workspace.getRightDock();
-      const bottomDock = atom.workspace.getBottomDock();
+      const leftDock = atomium.workspace.getLeftDock();
+      const rightDock = atomium.workspace.getRightDock();
+      const bottomDock = atomium.workspace.getBottomDock();
 
       expect(leftDock.isVisible()).toBe(true);
       expect(rightDock.isVisible()).toBe(true);
@@ -801,13 +801,13 @@ describe('WorkspaceElement', () => {
 
     function expectToggleButtonHidden(dock) {
       expect(dock.refs.toggleButton.element).not.toHaveClass(
-        'atom-dock-toggle-button-visible'
+        'atomium-dock-toggle-button-visible'
       );
     }
 
     function expectToggleButtonVisible(dock, iconClass) {
       expect(dock.refs.toggleButton.element).toHaveClass(
-        'atom-dock-toggle-button-visible'
+        'atomium-dock-toggle-button-visible'
       );
       expect(dock.refs.toggleButton.refs.iconElement).toHaveClass(iconClass);
     }
@@ -824,7 +824,7 @@ describe('WorkspaceElement', () => {
         }
       );
 
-      const workspaceElement = atom.workspace.getElement();
+      const workspaceElement = atomium.workspace.getElement();
       observeCallback('legacy');
       expect(workspaceElement.className).toMatch('scrollbars-visible-always');
 
@@ -837,38 +837,38 @@ describe('WorkspaceElement', () => {
     let editor, editorElement, workspaceElement;
 
     beforeEach(async () => {
-      await atom.workspace.open('sample.js');
+      await atomium.workspace.open('sample.js');
 
-      workspaceElement = atom.workspace.getElement();
+      workspaceElement = atomium.workspace.getElement();
       jasmine.attachToDOM(workspaceElement);
-      editor = atom.workspace.getActiveTextEditor();
+      editor = atomium.workspace.getActiveTextEditor();
       editorElement = editor.getElement();
     });
 
     it("updates the font-size based on the 'editor.fontSize' config value", async () => {
       const initialCharWidth = editor.getDefaultCharWidth();
       expect(getComputedStyle(editorElement).fontSize).toBe(
-        atom.config.get('editor.fontSize') + 'px'
+        atomium.config.get('editor.fontSize') + 'px'
       );
 
-      atom.config.set(
+      atomium.config.set(
         'editor.fontSize',
-        atom.config.get('editor.fontSize') + 5
+        atomium.config.get('editor.fontSize') + 5
       );
       await editorElement.component.getNextUpdatePromise();
       expect(getComputedStyle(editorElement).fontSize).toBe(
-        atom.config.get('editor.fontSize') + 'px'
+        atomium.config.get('editor.fontSize') + 'px'
       );
       expect(editor.getDefaultCharWidth()).toBeGreaterThan(initialCharWidth);
     });
 
     it("updates the font-family based on the 'editor.fontFamily' config value", async () => {
       const initialCharWidth = editor.getDefaultCharWidth();
-      let fontFamily = atom.config.get('editor.fontFamily');
+      let fontFamily = atomium.config.get('editor.fontFamily');
       expect(getComputedStyle(editorElement).fontFamily).toBe(fontFamily);
 
-      atom.config.set('editor.fontFamily', 'sans-serif');
-      fontFamily = atom.config.get('editor.fontFamily');
+      atomium.config.set('editor.fontFamily', 'sans-serif');
+      fontFamily = atomium.config.get('editor.fontFamily');
       await editorElement.component.getNextUpdatePromise();
       expect(getComputedStyle(editorElement).fontFamily).toBe(fontFamily);
       expect(editor.getDefaultCharWidth()).not.toBe(initialCharWidth);
@@ -876,17 +876,17 @@ describe('WorkspaceElement', () => {
 
     it("updates the line-height based on the 'editor.lineHeight' config value", async () => {
       const initialLineHeight = editor.getLineHeightInPixels();
-      atom.config.set('editor.lineHeight', '30px');
+      atomium.config.set('editor.lineHeight', '30px');
       await editorElement.component.getNextUpdatePromise();
       expect(getComputedStyle(editorElement).lineHeight).toBe(
-        atom.config.get('editor.lineHeight')
+        atomium.config.get('editor.lineHeight')
       );
       expect(editor.getLineHeightInPixels()).not.toBe(initialLineHeight);
     });
 
     it('increases or decreases the font size when a ctrl-mousewheel event occurs', () => {
-      atom.config.set('editor.zoomFontWhenCtrlScrolling', true);
-      atom.config.set('editor.fontSize', 12);
+      atomium.config.set('editor.zoomFontWhenCtrlScrolling', true);
+      atomium.config.set('editor.fontSize', 12);
 
       // Zoom out
       editorElement.querySelector('span').dispatchEvent(
@@ -895,7 +895,7 @@ describe('WorkspaceElement', () => {
           ctrlKey: true
         })
       );
-      expect(atom.config.get('editor.fontSize')).toBe(11);
+      expect(atomium.config.get('editor.fontSize')).toBe(11);
 
       // Zoom in
       editorElement.querySelector('span').dispatchEvent(
@@ -904,16 +904,16 @@ describe('WorkspaceElement', () => {
           ctrlKey: true
         })
       );
-      expect(atom.config.get('editor.fontSize')).toBe(12);
+      expect(atomium.config.get('editor.fontSize')).toBe(12);
 
-      // Not on an atom-text-editor
+      // Not on an atomium-text-editor
       workspaceElement.dispatchEvent(
         new WheelEvent('mousewheel', {
           wheelDeltaY: 10,
           ctrlKey: true
         })
       );
-      expect(atom.config.get('editor.fontSize')).toBe(12);
+      expect(atomium.config.get('editor.fontSize')).toBe(12);
 
       // No ctrl key
       editorElement.querySelector('span').dispatchEvent(
@@ -921,28 +921,28 @@ describe('WorkspaceElement', () => {
           wheelDeltaY: 10
         })
       );
-      expect(atom.config.get('editor.fontSize')).toBe(12);
+      expect(atomium.config.get('editor.fontSize')).toBe(12);
 
-      atom.config.set('editor.zoomFontWhenCtrlScrolling', false);
+      atomium.config.set('editor.zoomFontWhenCtrlScrolling', false);
       editorElement.querySelector('span').dispatchEvent(
         new WheelEvent('mousewheel', {
           wheelDeltaY: 10,
           ctrlKey: true
         })
       );
-      expect(atom.config.get('editor.fontSize')).toBe(12);
+      expect(atomium.config.get('editor.fontSize')).toBe(12);
     });
   });
 
   describe('panel containers', () => {
     it('inserts panel container elements in the correct places in the DOM', () => {
-      const workspaceElement = atom.workspace.getElement();
+      const workspaceElement = atomium.workspace.getElement();
 
       const leftContainer = workspaceElement.querySelector(
-        'atom-panel-container.left'
+        'atomium-panel-container.left'
       );
       const rightContainer = workspaceElement.querySelector(
-        'atom-panel-container.right'
+        'atomium-panel-container.right'
       );
       expect(leftContainer.nextSibling).toBe(workspaceElement.verticalAxis);
       expect(rightContainer.previousSibling).toBe(
@@ -950,10 +950,10 @@ describe('WorkspaceElement', () => {
       );
 
       const topContainer = workspaceElement.querySelector(
-        'atom-panel-container.top'
+        'atomium-panel-container.top'
       );
       const bottomContainer = workspaceElement.querySelector(
-        'atom-panel-container.bottom'
+        'atomium-panel-container.bottom'
       );
       expect(topContainer.nextSibling).toBe(workspaceElement.paneContainer);
       expect(bottomContainer.previousSibling).toBe(
@@ -961,10 +961,10 @@ describe('WorkspaceElement', () => {
       );
 
       const headerContainer = workspaceElement.querySelector(
-        'atom-panel-container.header'
+        'atomium-panel-container.header'
       );
       const footerContainer = workspaceElement.querySelector(
-        'atom-panel-container.footer'
+        'atomium-panel-container.footer'
       );
       expect(headerContainer.nextSibling).toBe(workspaceElement.horizontalAxis);
       expect(footerContainer.previousSibling).toBe(
@@ -972,30 +972,30 @@ describe('WorkspaceElement', () => {
       );
 
       const modalContainer = workspaceElement.querySelector(
-        'atom-panel-container.modal'
+        'atomium-panel-container.modal'
       );
       expect(modalContainer.parentNode).toBe(workspaceElement);
     });
 
     it('stretches header/footer panels to the workspace width', () => {
-      const workspaceElement = atom.workspace.getElement();
+      const workspaceElement = atomium.workspace.getElement();
       jasmine.attachToDOM(workspaceElement);
       expect(workspaceElement.offsetWidth).toBeGreaterThan(0);
 
       const headerItem = document.createElement('div');
-      atom.workspace.addHeaderPanel({ item: headerItem });
+      atomium.workspace.addHeaderPanel({ item: headerItem });
       expect(headerItem.offsetWidth).toEqual(workspaceElement.offsetWidth);
 
       const footerItem = document.createElement('div');
-      atom.workspace.addFooterPanel({ item: footerItem });
+      atomium.workspace.addFooterPanel({ item: footerItem });
       expect(footerItem.offsetWidth).toEqual(workspaceElement.offsetWidth);
     });
 
     it('shrinks horizontal axis according to header/footer panels height', () => {
-      const workspaceElement = atom.workspace.getElement();
+      const workspaceElement = atomium.workspace.getElement();
       workspaceElement.style.height = '100px';
       const horizontalAxisElement = workspaceElement.querySelector(
-        'atom-workspace-axis.horizontal'
+        'atomium-workspace-axis.horizontal'
       );
       jasmine.attachToDOM(workspaceElement);
 
@@ -1005,12 +1005,12 @@ describe('WorkspaceElement', () => {
 
       const headerItem = document.createElement('div');
       headerItem.style.height = '10px';
-      atom.workspace.addHeaderPanel({ item: headerItem });
+      atomium.workspace.addHeaderPanel({ item: headerItem });
       expect(headerItem.offsetHeight).toBeGreaterThan(0);
 
       const footerItem = document.createElement('div');
       footerItem.style.height = '15px';
-      atom.workspace.addFooterPanel({ item: footerItem });
+      atomium.workspace.addFooterPanel({ item: footerItem });
       expect(footerItem.offsetHeight).toBeGreaterThan(0);
 
       expect(horizontalAxisElement.offsetHeight).toEqual(
@@ -1023,29 +1023,29 @@ describe('WorkspaceElement', () => {
 
   describe("the 'window:toggle-invisibles' command", () => {
     it('shows/hides invisibles in all open and future editors', () => {
-      const workspaceElement = atom.workspace.getElement();
-      expect(atom.config.get('editor.showInvisibles')).toBe(false);
-      atom.commands.dispatch(workspaceElement, 'window:toggle-invisibles');
-      expect(atom.config.get('editor.showInvisibles')).toBe(true);
-      atom.commands.dispatch(workspaceElement, 'window:toggle-invisibles');
-      expect(atom.config.get('editor.showInvisibles')).toBe(false);
+      const workspaceElement = atomium.workspace.getElement();
+      expect(atomium.config.get('editor.showInvisibles')).toBe(false);
+      atomium.commands.dispatch(workspaceElement, 'window:toggle-invisibles');
+      expect(atomium.config.get('editor.showInvisibles')).toBe(true);
+      atomium.commands.dispatch(workspaceElement, 'window:toggle-invisibles');
+      expect(atomium.config.get('editor.showInvisibles')).toBe(false);
     });
   });
 
   describe("the 'window:run-package-specs' command", () => {
     it("runs the package specs for the active item's project path, or the first project path", () => {
-      const workspaceElement = atom.workspace.getElement();
+      const workspaceElement = atomium.workspace.getElement();
       spyOn(ipcRenderer, 'send');
 
       // No project paths. Don't try to run specs.
-      atom.commands.dispatch(workspaceElement, 'window:run-package-specs');
+      atomium.commands.dispatch(workspaceElement, 'window:run-package-specs');
       expect(ipcRenderer.send).not.toHaveBeenCalledWith('run-package-specs');
 
       const projectPaths = [temp.mkdirSync('dir1-'), temp.mkdirSync('dir2-')];
-      atom.project.setPaths(projectPaths);
+      atomium.project.setPaths(projectPaths);
 
       // No active item. Use first project directory.
-      atom.commands.dispatch(workspaceElement, 'window:run-package-specs');
+      atomium.commands.dispatch(workspaceElement, 'window:run-package-specs');
       expect(ipcRenderer.send).toHaveBeenCalledWith(
         'run-package-specs',
         path.join(projectPaths[0], 'spec'),
@@ -1055,8 +1055,8 @@ describe('WorkspaceElement', () => {
 
       // Active item doesn't implement ::getPath(). Use first project directory.
       const item = document.createElement('div');
-      atom.workspace.getActivePane().activateItem(item);
-      atom.commands.dispatch(workspaceElement, 'window:run-package-specs');
+      atomium.workspace.getActivePane().activateItem(item);
+      atomium.commands.dispatch(workspaceElement, 'window:run-package-specs');
       expect(ipcRenderer.send).toHaveBeenCalledWith(
         'run-package-specs',
         path.join(projectPaths[0], 'spec'),
@@ -1066,7 +1066,7 @@ describe('WorkspaceElement', () => {
 
       // Active item has no path. Use first project directory.
       item.getPath = () => null;
-      atom.commands.dispatch(workspaceElement, 'window:run-package-specs');
+      atomium.commands.dispatch(workspaceElement, 'window:run-package-specs');
       expect(ipcRenderer.send).toHaveBeenCalledWith(
         'run-package-specs',
         path.join(projectPaths[0], 'spec'),
@@ -1076,7 +1076,7 @@ describe('WorkspaceElement', () => {
 
       // Active item has path. Use project path for item path.
       item.getPath = () => path.join(projectPaths[1], 'a-file.txt');
-      atom.commands.dispatch(workspaceElement, 'window:run-package-specs');
+      atomium.commands.dispatch(workspaceElement, 'window:run-package-specs');
       expect(ipcRenderer.send).toHaveBeenCalledWith(
         'run-package-specs',
         path.join(projectPaths[1], 'spec'),
@@ -1086,19 +1086,19 @@ describe('WorkspaceElement', () => {
     });
 
     it('passes additional options to the spec window', () => {
-      const workspaceElement = atom.workspace.getElement();
+      const workspaceElement = atomium.workspace.getElement();
       spyOn(ipcRenderer, 'send');
 
       const projectPath = temp.mkdirSync('dir1-');
-      atom.project.setPaths([projectPath]);
+      atomium.project.setPaths([projectPath]);
       workspaceElement.runPackageSpecs({
-        env: { ATOM_GITHUB_BABEL_ENV: 'coverage' }
+        env: { ATOMIUM_GITHUB_BABEL_ENV: 'coverage' }
       });
 
       expect(ipcRenderer.send).toHaveBeenCalledWith(
         'run-package-specs',
         path.join(projectPath, 'spec'),
-        { env: { ATOM_GITHUB_BABEL_ENV: 'coverage' } }
+        { env: { ATOMIUM_GITHUB_BABEL_ENV: 'coverage' } }
       );
     });
   });

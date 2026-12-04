@@ -9,11 +9,11 @@ const Grim = require('grim');
 const $ = etch.dom;
 const MINIMUM_SIZE = 100;
 const DEFAULT_INITIAL_SIZE = 300;
-const SHOULD_ANIMATE_CLASS = 'atom-dock-should-animate';
-const VISIBLE_CLASS = 'atom-dock-open';
-const RESIZE_HANDLE_RESIZABLE_CLASS = 'atom-dock-resize-handle-resizable';
-const TOGGLE_BUTTON_VISIBLE_CLASS = 'atom-dock-toggle-button-visible';
-const CURSOR_OVERLAY_VISIBLE_CLASS = 'atom-dock-cursor-overlay-visible';
+const SHOULD_ANIMATE_CLASS = 'atomium-dock-should-animate';
+const VISIBLE_CLASS = 'atomium-dock-open';
+const RESIZE_HANDLE_RESIZABLE_CLASS = 'atomium-dock-resize-handle-resizable';
+const TOGGLE_BUTTON_VISIBLE_CLASS = 'atomium-dock-toggle-button-visible';
+const CURSOR_OVERLAY_VISIBLE_CLASS = 'atomium-dock-cursor-overlay-visible';
 
 // Extended: A container at the edges of the editor window capable of holding items.
 // You should not create a Dock directly. Instead, access one of the three docks of the workspace
@@ -193,15 +193,15 @@ module.exports = class Dock {
   }
 
   render() {
-    const innerElementClassList = ['atom-dock-inner', this.location];
+    const innerElementClassList = ['atomium-dock-inner', this.location];
     if (this.state.visible) innerElementClassList.push(VISIBLE_CLASS);
 
-    const maskElementClassList = ['atom-dock-mask'];
+    const maskElementClassList = ['atomium-dock-mask'];
     if (this.state.shouldAnimate)
       maskElementClassList.push(SHOULD_ANIMATE_CLASS);
 
     const cursorOverlayElementClassList = [
-      'atom-dock-cursor-overlay',
+      'atomium-dock-cursor-overlay',
       this.location
     ];
     if (this.state.resizing)
@@ -224,7 +224,7 @@ module.exports = class Dock {
     const wrapperStyle = { [this.widthOrHeight]: `${size}px` };
 
     return $(
-      'atom-dock',
+      'atomium-dock',
       { className: this.location },
       $.div(
         { ref: 'innerElement', className: innerElementClassList.join(' ') },
@@ -236,7 +236,7 @@ module.exports = class Dock {
           $.div(
             {
               ref: 'wrapperElement',
-              className: `atom-dock-content-wrapper ${this.location}`,
+              className: `atomium-dock-content-wrapper ${this.location}`,
               style: wrapperStyle
             },
             $(DockResizeHandle, {
@@ -693,7 +693,7 @@ module.exports = class Dock {
   // {TextEditor}.
   getActiveTextEditor() {
     Grim.deprecate(
-      'Text editors are not allowed in docks. Use atom.workspace.getActiveTextEditor() instead.'
+      'Text editors are not allowed in docks. Use atomium.workspace.getActiveTextEditor() instead.'
     );
 
     const activeItem = this.getActivePaneItem();
@@ -763,7 +763,7 @@ class DockResizeHandle {
   }
 
   render() {
-    const classList = ['atom-dock-resize-handle', this.props.location];
+    const classList = ['atomium-dock-resize-handle', this.props.location];
     if (this.props.dockIsVisible) classList.push(RESIZE_HANDLE_RESIZABLE_CLASS);
 
     return $.div({
@@ -806,7 +806,7 @@ class DockToggleButton {
   }
 
   render() {
-    const classList = ['atom-dock-toggle-button', this.props.location];
+    const classList = ['atomium-dock-toggle-button', this.props.location];
     if (this.props.visible) classList.push(TOGGLE_BUTTON_VISIBLE_CLASS);
 
     return $.div(
@@ -814,7 +814,7 @@ class DockToggleButton {
       $.div(
         {
           ref: 'innerElement',
-          className: `atom-dock-toggle-button-inner ${this.props.location}`,
+          className: `atomium-dock-toggle-button-inner ${this.props.location}`,
           on: {
             click: this.handleClick,
             dragenter: this.props.onDragEnter

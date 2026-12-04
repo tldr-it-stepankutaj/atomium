@@ -1,5 +1,5 @@
 // @ts-nocheck
-const AtomEnvironment = require('./atom-environment');
+const AtomiumEnvironment = require('./atomium-environment');
 const ApplicationDelegate = require('./application-delegate');
 const Clipboard = require('./clipboard');
 const TextEditor = require('./text-editor');
@@ -13,7 +13,7 @@ require('./module-cache');
 if (global.isGeneratingSnapshot) {
   require('about');
   require('archive-view');
-  require('autocomplete-atom-api');
+  require('autocomplete-atomium-api');
   require('autocomplete-css');
   require('autocomplete-html');
   require('autocomplete-plus');
@@ -68,16 +68,16 @@ if (global.isGeneratingSnapshot) {
 
 const clipboard = new Clipboard();
 TextEditor.setClipboard(clipboard);
-TextEditor.viewForItem = item => atom.views.getView(item);
+TextEditor.viewForItem = item => atomium.views.getView(item);
 
-global.atom = new AtomEnvironment({
+global.atomium = new AtomiumEnvironment({
   clipboard,
   applicationDelegate: new ApplicationDelegate(),
   enablePersistence: true
 });
 
-TextEditor.setScheduler(global.atom.views);
-global.atom.preloadPackages();
+TextEditor.setScheduler(global.atomium.views);
+global.atomium.preloadPackages();
 
 // Like sands through the hourglass, so are the days of our lives.
 module.exports = function({ blobStore }) {
@@ -99,19 +99,19 @@ module.exports = function({ blobStore }) {
     process.env.NODE_ENV = 'production';
   }
 
-  global.atom.initialize({
+  global.atomium.initialize({
     window,
     document,
     blobStore,
-    configDirPath: process.env.ATOM_HOME,
+    configDirPath: process.env.ATOMIUM_HOME,
     env: process.env
   });
 
-  return global.atom.startEditorWindow().then(function() {
+  return global.atomium.startEditorWindow().then(function() {
     // Workaround for focus getting cleared upon window creation
     const windowFocused = function() {
       window.removeEventListener('focus', windowFocused);
-      setTimeout(() => document.querySelector('atom-workspace').focus(), 0);
+      setTimeout(() => document.querySelector('atomium-workspace').focus(), 0);
     };
     window.addEventListener('focus', windowFocused);
 

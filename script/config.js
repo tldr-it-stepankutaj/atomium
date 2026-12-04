@@ -15,13 +15,13 @@ const intermediateAppPath = path.join(buildOutputPath, 'app');
 const symbolsPath = path.join(buildOutputPath, 'symbols');
 const electronDownloadPath = path.join(repositoryRootPath, 'electron');
 const homeDirPath = process.env.HOME || process.env.USERPROFILE;
-const atomHomeDirPath =
-  process.env.ATOM_HOME || path.join(homeDirPath, '.atomium');
+const atomiumHomeDirPath =
+  process.env.ATOMIUM_HOME || path.join(homeDirPath, '.atomium');
 
 const appMetadata = require(path.join(repositoryRootPath, 'package.json'));
 const apmMetadata = require(path.join(apmRootPath, 'package.json'));
 const computedAppVersion = computeAppVersion(
-  process.env.ATOM_RELEASE_VERSION || appMetadata.version
+  process.env.ATOMIUM_RELEASE_VERSION || appMetadata.version
 );
 const channel = getChannel(computedAppVersion);
 const appName = getAppName(channel);
@@ -50,7 +50,7 @@ module.exports = {
   intermediateAppPath,
   symbolsPath,
   electronDownloadPath,
-  atomHomeDirPath,
+  atomiumHomeDirPath,
   homeDirPath,
   getApmBinPath,
   getNpmBinPath,
@@ -76,7 +76,7 @@ function getChannel(version) {
 function getAppName(channel) {
   return channel === 'stable'
     ? 'Atomium'
-    : `Atomium ${process.env.ATOM_CHANNEL_DISPLAY_NAME ||
+    : `Atomium ${process.env.ATOMIUM_CHANNEL_DISPLAY_NAME ||
         channel.charAt(0).toUpperCase() + channel.slice(1)}`;
 }
 

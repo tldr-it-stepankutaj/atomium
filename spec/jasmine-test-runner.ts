@@ -16,7 +16,7 @@ const {ipcRenderer} = require('electron');
 
 temp.track();
 
-module.exports = function({logFile, headless, testPaths, buildAtomEnvironment}) {
+module.exports = function({logFile, headless, testPaths, buildAtomiumEnvironment}) {
   const object = require('../vendor/jasmine');
   for (var key in object) { var value = object[key]; window[key] = value; }
 
@@ -40,14 +40,14 @@ module.exports = function({logFile, headless, testPaths, buildAtomEnvironment}) 
   }
   );
 
-  const userHome = process.env.ATOM_HOME || path.join(fs.getHomeDirectory(), '.atom');
-  const atomHome = temp.mkdirSync({prefix: 'atom-test-home-'});
+  const userHome = process.env.ATOMIUM_HOME || path.join(fs.getHomeDirectory(), '.atomium');
+  const atomiumHome = temp.mkdirSync({prefix: 'atomium-test-home-'});
   if (process.env.APM_TEST_PACKAGES) {
     const testPackages = process.env.APM_TEST_PACKAGES.split(/\s+/);
-    fs.makeTreeSync(path.join(atomHome, 'packages'));
+    fs.makeTreeSync(path.join(atomiumHome, 'packages'));
     for (var packName of Array.from(testPackages)) {
       var userPack = path.join(userHome, 'packages', packName);
-      var loadablePack = path.join(atomHome, 'packages', packName);
+      var loadablePack = path.join(atomiumHome, 'packages', packName);
 
       try {
         fs.symlinkSync(userPack, loadablePack, 'dir');
@@ -61,9 +61,9 @@ module.exports = function({logFile, headless, testPaths, buildAtomEnvironment}) 
   const applicationDelegate = new ApplicationDelegate();
   applicationDelegate.setRepresentedFilename = function() {};
   applicationDelegate.setWindowDocumentEdited = function() {};
-  window.atom = buildAtomEnvironment({
+  window.atomium = buildAtomiumEnvironment({
     applicationDelegate, window, document,
-    configDirPath: atomHome,
+    configDirPath: atomiumHome,
     enablePersistence: false
   });
 
@@ -171,8 +171,8 @@ var buildReporter = function({logFile, headless, resolveWithExitCode}) {
     return buildTerminalReporter(logFile, resolveWithExitCode);
   } else {
     let reporter;
-    const AtomReporter = require('./atom-reporter');
-    return reporter = new AtomReporter();
+    const AtomiumReporter = require('./atomium-reporter');
+    return reporter = new AtomiumReporter();
   }
 };
 
@@ -207,7 +207,7 @@ var buildTerminalReporter = function(logFile, resolveWithExitCode) {
     }
   };
 
-  if (process.env.ATOM_JASMINE_REPORTER === 'list') {
+  if (process.env.ATOMIUM_JASMINE_REPORTER === 'list') {
     const {JasmineListReporter} = require('./jasmine-list-reporter');
     return new JasmineListReporter(options);
   } else {

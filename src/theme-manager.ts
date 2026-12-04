@@ -10,7 +10,7 @@ const LessCompileCache = require('./less-compile-cache');
 
 // Extended: Handles loading and activating available themes.
 //
-// An instance of this class is always available as the `atom.themes` global.
+// An instance of this class is always available as the `atomium.themes` global.
 module.exports = class ThemeManager {
   constructor({
     packageManager,
@@ -149,10 +149,10 @@ module.exports = class ThemeManager {
     // available.
     if (themeNames.length < 2) {
       const builtInThemeNames = [
-        'atom-dark-syntax',
-        'atom-dark-ui',
-        'atom-light-syntax',
-        'atom-light-ui',
+        'atomium-dark-syntax',
+        'atomium-dark-ui',
+        'atomium-light-syntax',
+        'atomium-light-ui',
         'base16-tomorrow-dark-theme',
         'base16-tomorrow-light-theme',
         'solarized-dark-syntax',
@@ -268,13 +268,13 @@ On linux there are currently problems with watch sizes. See
   }
 
   reloadBaseStylesheets() {
-    this.requireStylesheet('../static/atom', -2, true);
+    this.requireStylesheet('../static/atomium', -2, true);
   }
 
   stylesheetElementForId(id) {
     const escapedId = id.replace(/\\/g, '\\\\');
     return document.head.querySelector(
-      `atom-styles style[source-path="${escapedId}"]`
+      `atomium-styles style[source-path="${escapedId}"]`
     );
   }
 

@@ -6,7 +6,7 @@ const yargs = require('yargs');
 const { app } = require('electron');
 
 module.exports = function parseCommandLine(processArgs) {
-  // macOS Gatekeeper adds a flag ("-psn_0_[six or seven digits here]") when it intercepts Atom launches.
+  // macOS Gatekeeper adds a flag ("-psn_0_[six or seven digits here]") when it intercepts Atomium launches.
   // (This happens for fresh downloads, new installs, or first launches after upgrading).
   // We don't need this flag, and yargs interprets it as many short flags. So, we filter it out.
   const filteredArgs = processArgs.filter(arg => !arg.startsWith('-psn_'));
@@ -17,9 +17,9 @@ module.exports = function parseCommandLine(processArgs) {
     dedent`Atomium Editor v${version}
 
     Usage:
-      atom
-      atom [options] [path ...]
-      atom file[:line[:column]]
+      atomium
+      atomium [options] [path ...]
+      atomium file[:line[:column]]
 
     One or more paths to files or folders may be specified. If there is an
     existing Atomium window that contains all of the given folders, the paths
@@ -27,16 +27,16 @@ module.exports = function parseCommandLine(processArgs) {
     window.
 
     A file may be opened at the desired line (and optionally column) by
-    appending the numbers right after the file name, e.g. \`atom file:5:8\`.
+    appending the numbers right after the file name, e.g. \`atomium file:5:8\`.
 
-    Paths that start with \`atom://\` will be interpreted as URLs.
+    Paths that start with \`atomium://\` will be interpreted as URLs.
 
     Environment Variables:
 
-      ATOM_DEV_RESOURCE_PATH  The path from which Atomium loads source code in dev mode.
+      ATOMIUM_DEV_RESOURCE_PATH  The path from which Atomium loads source code in dev mode.
                               Defaults to \`~/github/atomium\`.
 
-      ATOM_HOME               The root path for all configuration files and folders.
+      ATOMIUM_HOME               The root path for all configuration files and folders.
                               Defaults to \`~/.atomium\`.`
   );
   // Deprecated 1.0 API preview flag
@@ -136,7 +136,7 @@ module.exports = function parseCommandLine(processArgs) {
   options.boolean('uri-handler');
   options
     .version(
-      dedent`Atom    : ${version}
+      dedent`Atomium    : ${version}
              Electron: ${process.versions.electron}
              Chrome  : ${process.versions.chrome}
              Node    : ${process.versions.node}`
@@ -151,7 +151,7 @@ module.exports = function parseCommandLine(processArgs) {
     args = {
       uriHandler: true,
       'uri-handler': true,
-      _: args._.filter(str => str.startsWith('atom://')).slice(0, 1)
+      _: args._.filter(str => str.startsWith('atomium://')).slice(0, 1)
     };
   }
 
@@ -176,7 +176,7 @@ module.exports = function parseCommandLine(processArgs) {
     );
 
     // Exiting the main process with a nonzero exit code on MacOS causes the app open to fail with the mysterious
-    // message "LSOpenURLsWithRole() failed for the application /Applications/Atom Dev.app with error -10810."
+    // message "LSOpenURLsWithRole() failed for the application /Applications/Atomium Dev.app with error -10810."
     process.exit(0);
   }
 
@@ -199,7 +199,7 @@ module.exports = function parseCommandLine(processArgs) {
       // In the next block, .startsWith() only works on strings. So, skip non-string arguments.
       continue;
     }
-    if (path.startsWith('atom://')) {
+    if (path.startsWith('atomium://')) {
       urlsToOpen.push(path);
     } else {
       pathsToOpen.push(path);

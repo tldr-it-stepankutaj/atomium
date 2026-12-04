@@ -9,9 +9,9 @@ const WinShell = require('./win-shell');
 const WinPowerShell = require('./win-powershell');
 
 const appFolder = path.resolve(process.execPath, '..');
-const rootAtomFolder = path.resolve(appFolder, '..');
-const binFolder = path.join(rootAtomFolder, 'bin');
-const updateDotExe = path.join(rootAtomFolder, 'Update.exe');
+const rootAtomiumFolder = path.resolve(appFolder, '..');
+const binFolder = path.join(rootAtomiumFolder, 'bin');
+const updateDotExe = path.join(rootAtomiumFolder, 'Update.exe');
 const execName = path.basename(app.getPath('exe'));
 
 if (process.env.SystemRoot) {
@@ -29,31 +29,31 @@ const spawnSetx = (args, callback) => Spawner.spawn(setxPath, args, callback);
 const spawnUpdate = (args, callback) =>
   Spawner.spawn(updateDotExe, args, callback);
 
-// Add atom and apm to the PATH
+// Add atomium and apm to the PATH
 //
-// This is done by adding .cmd shims to the root bin folder in the Atom
+// This is done by adding .cmd shims to the root bin folder in the Atomium
 // install directory that point to the newly installed versions inside
 // the versioned app directories.
 const addCommandsToPath = callback => {
-  const atomCmdName = execName.replace('.exe', '.cmd');
-  const apmCmdName = atomCmdName.replace('atom', 'apm');
-  const atomShName = execName.replace('.exe', '');
-  const apmShName = atomShName.replace('atom', 'apm');
+  const atomiumCmdName = execName.replace('.exe', '.cmd');
+  const apmCmdName = atomiumCmdName.replace('atomium', 'apm');
+  const atomiumShName = execName.replace('.exe', '');
+  const apmShName = atomiumShName.replace('atomium', 'apm');
 
   const installCommands = callback => {
-    const atomCommandPath = path.join(binFolder, atomCmdName);
-    const relativeAtomPath = path.relative(
+    const atomiumCommandPath = path.join(binFolder, atomiumCmdName);
+    const relativeAtomiumPath = path.relative(
       binFolder,
-      path.join(appFolder, 'resources', 'cli', 'atom.cmd')
+      path.join(appFolder, 'resources', 'cli', 'atomium.cmd')
     );
-    const atomCommand = `@echo off\r\n"%~dp0\\${relativeAtomPath}" %*`;
+    const atomiumCommand = `@echo off\r\n"%~dp0\\${relativeAtomiumPath}" %*`;
 
-    const atomShCommandPath = path.join(binFolder, atomShName);
-    const relativeAtomShPath = path.relative(
+    const atomiumShCommandPath = path.join(binFolder, atomiumShName);
+    const relativeAtomiumShPath = path.relative(
       binFolder,
-      path.join(appFolder, 'resources', 'cli', 'atom.sh')
+      path.join(appFolder, 'resources', 'cli', 'atomium.sh')
     );
-    const atomShCommand = `#!/bin/sh\r\n"$(dirname "$0")/${relativeAtomShPath.replace(
+    const atomiumShCommand = `#!/bin/sh\r\n"$(dirname "$0")/${relativeAtomiumShPath.replace(
       /\\/g,
       '/'
     )}" "$@"\r\necho`;
@@ -75,8 +75,8 @@ const addCommandsToPath = callback => {
       '/'
     )}" "$@"`;
 
-    fs.writeFile(atomCommandPath, atomCommand, () =>
-      fs.writeFile(atomShCommandPath, atomShCommand, () =>
+    fs.writeFile(atomiumCommandPath, atomiumCommand, () =>
+      fs.writeFile(atomiumShCommandPath, atomiumShCommand, () =>
         fs.writeFile(apmCommandPath, apmCommand, () =>
           fs.writeFile(apmShCommandPath, apmShCommand, () => callback())
         )
@@ -108,7 +108,7 @@ const addCommandsToPath = callback => {
   });
 };
 
-// Remove atom and apm from the PATH
+// Remove atomium and apm from the PATH
 const removeCommandsFromPath = callback =>
   WinPowerShell.getPath((error, pathEnv) => {
     if (error != null) {
@@ -167,19 +167,19 @@ const removeShortcuts = callback =>
 
 exports.spawn = spawnUpdate;
 
-// Is the Update.exe installed with Atom?
+// Is the Update.exe installed with Atomium?
 exports.existsSync = () => fs.existsSync(updateDotExe);
 
-// Restart Atom using the version pointed to by the atom.cmd shim
-exports.restartAtom = () => {
+// Restart Atomium using the version pointed to by the atomium.cmd shim
+exports.restartAtomium = () => {
   let args;
-  const atomCmdName = execName.replace('.exe', '.cmd');
+  const atomiumCmdName = execName.replace('.exe', '.cmd');
 
-  if (global.atomApplication && global.atomApplication.lastFocusedWindow) {
-    const { projectPath } = global.atomApplication.lastFocusedWindow;
+  if (global.atomiumApplication && global.atomiumApplication.lastFocusedWindow) {
+    const { projectPath } = global.atomiumApplication.lastFocusedWindow;
     if (projectPath) args = [projectPath];
   }
-  Spawner.spawn(path.join(binFolder, atomCmdName), args);
+  Spawner.spawn(path.join(binFolder, atomiumCmdName), args);
   app.quit();
 };
 

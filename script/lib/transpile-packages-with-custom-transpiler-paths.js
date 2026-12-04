@@ -32,7 +32,7 @@ module.exports = function() {
     const metadataPath = path.join(intermediatePackagePath, 'package.json');
     const metadata = require(metadataPath);
 
-    if (metadata.atomTranspilers) {
+    if (metadata.atomiumTranspilers) {
       console.log(' transpiling for package '.cyan + packageName.cyan);
       const rootPackageBackup = backupNodeModules(rootPackagePath);
       const intermediatePackageBackup = backupNodeModules(
@@ -54,9 +54,9 @@ module.exports = function() {
         intermediatePackagePath,
         metadata.name,
         metadata,
-        metadata.atomTranspilers
+        metadata.atomiumTranspilers
       );
-      for (let config of metadata.atomTranspilers) {
+      for (let config of metadata.atomiumTranspilers) {
         const pathsToCompile = glob.sync(
           path.join(intermediatePackagePath, config.glob),
           { nodir: true }
@@ -64,9 +64,9 @@ module.exports = function() {
         pathsToCompile.forEach(transpilePath);
       }
 
-      // Now that we've transpiled everything in-place, we no longer want Atom to try to transpile
+      // Now that we've transpiled everything in-place, we no longer want Atomium to try to transpile
       // the same files when they're being required.
-      delete metadata.atomTranspilers;
+      delete metadata.atomiumTranspilers;
       fs.writeFileSync(
         metadataPath,
         JSON.stringify(metadata, null, '  '),
@@ -83,6 +83,6 @@ module.exports = function() {
 function transpilePath(path) {
   fs.writeFileSync(
     path,
-    CompileCache.addPathToCache(path, CONFIG.atomHomeDirPath)
+    CompileCache.addPathToCache(path, CONFIG.atomiumHomeDirPath)
   );
 }

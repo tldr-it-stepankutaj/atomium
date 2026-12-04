@@ -2,7 +2,7 @@
 
 // Electron >= 21 refuses to load native addons that are not context-aware
 // ("Loading non context-aware native addons has been disabled"). Most addons
-// Atom depends on are unmaintained NAN modules registered with the legacy
+// Atomium depends on are unmaintained NAN modules registered with the legacy
 // `NODE_MODULE(name, init)` macro. This rewrites that registration to
 // `NODE_MODULE_INIT()`, which creates a context-aware addon, in every addon
 // source tree below `rootPath/node_modules`. Returns the package directories

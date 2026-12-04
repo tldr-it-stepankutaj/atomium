@@ -40,7 +40,7 @@ class PaneResizeHandleElement extends HTMLElement {
     e.stopPropagation();
     if (!this.overlay) {
       this.overlay = document.createElement('div');
-      this.overlay.classList.add('atom-pane-cursor-overlay');
+      this.overlay.classList.add('atomium-pane-cursor-overlay');
       this.overlay.classList.add(this.isHorizontal ? 'horizontal' : 'vertical');
       this.appendChild(this.overlay);
     }
@@ -108,12 +108,12 @@ class PaneResizeHandleElement extends HTMLElement {
 }
 
 window.customElements.define(
-  'atom-pane-resize-handle',
+  'atomium-pane-resize-handle',
   PaneResizeHandleElement
 );
 
 function createPaneResizeHandleElement() {
-  return document.createElement('atom-pane-resize-handle');
+  return document.createElement('atomium-pane-resize-handle');
 }
 
 module.exports = {

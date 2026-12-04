@@ -1,5 +1,5 @@
 // @ts-nocheck
-const { CompositeDisposable } = require('atom');
+const { CompositeDisposable } = require('atomium');
 const TooltipManager = require('../src/tooltip-manager');
 const Tooltip = require('../src/tooltip');
 const _ = require('underscore-plus');
@@ -20,8 +20,8 @@ describe('TooltipManager', () => {
 
   beforeEach(function() {
     manager = new TooltipManager({
-      keymapManager: atom.keymaps,
-      viewRegistry: atom.views
+      keymapManager: atomium.keymaps,
+      viewRegistry: atomium.views
     });
     element = createElement('foo');
   });
@@ -185,7 +185,7 @@ describe('TooltipManager', () => {
     describe('when a keyBindingCommand is specified', () => {
       describe('when a title is specified', () =>
         it('appends the key binding corresponding to the command to the title', () => {
-          atom.keymaps.add('test', {
+          atomium.keymaps.add('test', {
             '.foo': { 'ctrl-x ctrl-y': 'test-command' },
             '.bar': { 'ctrl-x ctrl-z': 'test-command' }
           });
@@ -203,7 +203,7 @@ describe('TooltipManager', () => {
 
       describe('when no title is specified', () =>
         it('shows the key binding corresponding to the command alone', () => {
-          atom.keymaps.add('test', {
+          atomium.keymaps.add('test', {
             '.foo': { 'ctrl-x ctrl-y': 'test-command' }
           });
 
@@ -217,7 +217,7 @@ describe('TooltipManager', () => {
 
       describe('when a keyBindingTarget is specified', () => {
         it('looks up the key binding relative to the target', () => {
-          atom.keymaps.add('test', {
+          atomium.keymaps.add('test', {
             '.bar': { 'ctrl-x ctrl-z': 'test-command' },
             '.foo': { 'ctrl-x ctrl-y': 'test-command' }
           });

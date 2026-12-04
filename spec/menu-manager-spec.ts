@@ -7,11 +7,11 @@ describe('MenuManager', function() {
 
   beforeEach(function() {
     menu = new MenuManager({
-      keymapManager: atom.keymaps,
-      packageManager: atom.packages
+      keymapManager: atomium.keymaps,
+      packageManager: atomium.packages
     });
-    spyOn(menu, 'sendToBrowserProcess'); // Do not modify Atom's actual menus
-    menu.initialize({ resourcePath: atom.getLoadSettings().resourcePath });
+    spyOn(menu, 'sendToBrowserProcess'); // Do not modify Atomium's actual menus
+    menu.initialize({ resourcePath: atomium.getLoadSettings().resourcePath });
   });
 
   describe('::add(items)', function() {
@@ -114,7 +114,7 @@ describe('MenuManager', function() {
 
     it('sends the current menu template and associated key bindings to the browser process', function() {
       menu.add([{ label: 'A', submenu: [{ label: 'B', command: 'b' }] }]);
-      atom.keymaps.add('test', { 'atom-workspace': { 'ctrl-b': 'b' } });
+      atomium.keymaps.add('test', { 'atomium-workspace': { 'ctrl-b': 'b' } });
       menu.update();
       advanceClock(1);
       expect(menu.sendToBrowserProcess.argsForCall[0][1]['b']).toEqual([
@@ -126,8 +126,8 @@ describe('MenuManager', function() {
       // it would be nice to be smarter about omitting, but that would require a much
       // more dynamic interaction between the currently focused element and the menu
       menu.add([{ label: 'A', submenu: [{ label: 'B', command: 'b' }] }]);
-      atom.keymaps.add('test', { 'atom-workspace': { 'ctrl-b': 'b' } });
-      atom.keymaps.add('test', { 'atom-text-editor': { 'ctrl-b': 'unset!' } });
+      atomium.keymaps.add('test', { 'atomium-workspace': { 'ctrl-b': 'b' } });
+      atomium.keymaps.add('test', { 'atomium-text-editor': { 'ctrl-b': 'unset!' } });
       advanceClock(1);
       expect(menu.sendToBrowserProcess.argsForCall[0][1]['b']).toBeUndefined();
     });
@@ -145,8 +145,8 @@ describe('MenuManager', function() {
         }
       ]);
 
-      atom.keymaps.add('test', {
-        'atom-workspace': {
+      atomium.keymaps.add('test', {
+        'atomium-workspace': {
           'alt-b': 'b',
           'alt-shift-C': 'c',
           'alt-cmd-d': 'd'
@@ -174,8 +174,8 @@ describe('MenuManager', function() {
         }
       ]);
 
-      atom.keymaps.add('test', {
-        'atom-workspace': {
+      atomium.keymaps.add('test', {
+        'atomium-workspace': {
           'ctrl-alt-b': 'b',
           'ctrl-alt-shift-C': 'c',
           'ctrl-alt-cmd-d': 'd'
@@ -201,7 +201,7 @@ describe('MenuManager', function() {
       'keymaps',
       'keymap-1.cson'
     );
-    atom.keymaps.reloadKeymap(keymapPath);
+    atomium.keymaps.reloadKeymap(keymapPath);
     expect(menu.update).toHaveBeenCalled();
   });
 });

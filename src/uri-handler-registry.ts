@@ -5,8 +5,8 @@ const { Emitter, Disposable } = require('event-kit');
 // Private: Associates listener functions with URIs from outside the application.
 //
 // The global URI handler registry maps URIs to listener functions. URIs are mapped
-// based on the hostname of the URI; the format is atom://package/command?args.
-// The "core" package name is reserved for URIs handled by Atom core (it is not possible
+// based on the hostname of the URI; the format is atomium://package/command?args.
+// The "core" package name is reserved for URIs handled by Atomium core (it is not possible
 // to register a package with the name "core").
 //
 // Because URI handling can be triggered from outside the application (e.g. from
@@ -19,15 +19,15 @@ const { Emitter, Disposable } = require('event-kit');
 // Packages can register their desire to handle URIs via a special key in their
 // `package.json` called "uriHandler". The value of this key should be an object
 // that contains, at minimum, a key named "method". This is the name of the method
-// on your package object that Atom will call when it receives a URI your package
+// on your package object that Atomium will call when it receives a URI your package
 // is responsible for handling. It will pass the parsed URI as the first argument (by using
 // [Node's `url.parse(uri, true)`](https://nodejs.org/docs/latest/api/url.html#url_url_parse_urlstring_parsequerystring_slashesdenotehost))
 // and the raw URI string as the second argument.
 //
-// By default, Atom will defer activation of your package until a URI it needs to handle
+// By default, Atomium will defer activation of your package until a URI it needs to handle
 // is triggered. If you need your package to activate right away, you can add
 // `"deferActivation": false` to your "uriHandler" configuration object. When activation
-// is deferred, once Atom receives a request for a URI in your package's namespace, it will
+// is deferred, once Atomium receives a request for a URI in your package's namespace, it will
 // activate your package and then call `methodName` on it as before.
 //
 // If your package specifies a deprecated `urlMain` property, you cannot register URI handlers
@@ -36,7 +36,7 @@ const { Emitter, Disposable } = require('event-kit');
 // ## Example
 //
 // Here is a sample package that will be activated and have its `handleURI` method called
-// when a URI beginning with `atom://my-package` is triggered:
+// when a URI beginning with `atomium://my-package` is triggered:
 //
 // `package.json`:
 //
@@ -96,7 +96,7 @@ module.exports = class URIHandlerRegistry {
   async handleURI(uri) {
     const parsed = url.parse(uri, true);
     const { protocol, slashes, auth, port, host } = parsed;
-    if (protocol !== 'atom:' || slashes !== true || auth || port) {
+    if (protocol !== 'atomium:' || slashes !== true || auth || port) {
       throw new Error(
         `URIHandlerRegistry#handleURI asked to handle an invalid URI: ${uri}`
       );

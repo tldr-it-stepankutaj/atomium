@@ -37,19 +37,19 @@ const DEFAULT_NON_WORD_CHARACTERS = '/\\()"\':,.;<>~!@#$%^&*|+=[]{}`?-…';
 // If you're manipulating the state of an editor, use this class.
 //
 // A single {TextBuffer} can belong to multiple editors. For example, if the
-// same file is open in two different panes, Atom creates a separate editor for
+// same file is open in two different panes, Atomium creates a separate editor for
 // each pane. If the buffer is manipulated the changes are reflected in both
 // editors, but each maintains its own cursor position, folded lines, etc.
 //
 // ## Accessing TextEditor Instances
 //
 // The easiest way to get hold of `TextEditor` objects is by registering a callback
-// with `::observeTextEditors` on the `atom.workspace` global. Your callback will
+// with `::observeTextEditors` on the `atomium.workspace` global. Your callback will
 // then be called with all current editor instances and also when any editor is
 // created in the future.
 //
 // ```js
-// atom.workspace.observeTextEditors(editor => {
+// atomium.workspace.observeTextEditors(editor => {
 //   editor.insertText('Hello World')
 // })
 // ```
@@ -101,7 +101,7 @@ module.exports = class TextEditor {
     return item.element || item;
   }
 
-  static deserialize(state, atomEnvironment) {
+  static deserialize(state, atomiumEnvironment) {
     if (state.version !== SERIALIZATION_VERSION) return null;
 
     let bufferId = state.tokenizedBuffer
@@ -109,7 +109,7 @@ module.exports = class TextEditor {
       : state.bufferId;
 
     try {
-      state.buffer = atomEnvironment.project.bufferForIdSync(bufferId);
+      state.buffer = atomiumEnvironment.project.bufferForIdSync(bufferId);
       if (!state.buffer) return null;
     } catch (error) {
       if (error.syscall === 'read') {
@@ -119,7 +119,7 @@ module.exports = class TextEditor {
       }
     }
 
-    state.assert = atomEnvironment.assert.bind(atomEnvironment);
+    state.assert = atomiumEnvironment.assert.bind(atomiumEnvironment);
 
     // Semantics of the readOnly flag have changed since its introduction.
     // Only respect readOnly2, which has been set with the current readOnly semantics.
@@ -129,7 +129,7 @@ module.exports = class TextEditor {
 
     const editor = new TextEditor(state);
     if (state.registered) {
-      const disposable = atomEnvironment.textEditors.add(editor);
+      const disposable = atomiumEnvironment.textEditors.add(editor);
       editor.onDidDestroy(() => disposable.dispose());
     }
     return editor;
@@ -222,11 +222,11 @@ module.exports = class TextEditor {
     } else {
       this.buffer = new TextBuffer({
         shouldDestroyOnFileDelete() {
-          return atom.config.get('core.closeDeletedFileTabs');
+          return atomium.config.get('core.closeDeletedFileTabs');
         }
       });
       this.buffer.setLanguageMode(
-        new TextMateLanguageMode({ buffer: this.buffer, config: atom.config })
+        new TextMateLanguageMode({ buffer: this.buffer, config: atomium.config })
       );
     }
 
@@ -326,7 +326,7 @@ module.exports = class TextEditor {
       \`TextEditor.prototype.editorElement\` has always been private, but now
       it is gone. Reading the \`editorElement\` property still returns a
       reference to the editor element but this field will be removed in a
-      later version of Atom, so we recommend using the \`element\` property instead.\
+      later version of Atomium, so we recommend using the \`element\` property instead.\
     `);
 
     return this.getElement();
@@ -1396,7 +1396,7 @@ module.exports = class TextEditor {
 
       let myPathSegments;
       const openEditorPathSegmentsWithSameFilename = [];
-      for (const textEditor of atom.workspace.getTextEditors()) {
+      for (const textEditor of atomium.workspace.getTextEditors()) {
         if (textEditor.getFileName() === fileName) {
           const pathSegments = fs
             .tildify(textEditor.getDirectoryPath())
@@ -1499,7 +1499,7 @@ module.exports = class TextEditor {
     if (
       windowCloseRequested &&
       projectHasPaths &&
-      atom.stateStore.isConnected()
+      atomium.stateStore.isConnected()
     ) {
       return this.buffer.isInConflict();
     } else {
@@ -2391,7 +2391,7 @@ module.exports = class TextEditor {
   // the editor is read-only, require an explicit opt-in option to proceed (`bypassReadOnly`) or throw an Error.
   ensureWritable(methodName, opts) {
     if (!opts.bypassReadOnly && this.isReadOnly()) {
-      if (atom.inDevMode() || atom.inSpecMode()) {
+      if (atomium.inDevMode() || atomium.inSpecMode()) {
         const e = new Error('Attempt to mutate a read-only TextEditor');
         e.detail =
           `Your package is attempting to call ${methodName} on an editor that has been marked read-only. ` +
@@ -4503,7 +4503,7 @@ module.exports = class TextEditor {
   setGrammar(grammar) {
     const buffer = this.getBuffer();
     buffer.setLanguageMode(
-      atom.grammars.languageModeForGrammarAndBuffer(grammar, buffer)
+      atomium.grammars.languageModeForGrammarAndBuffer(grammar, buffer)
     );
   }
 

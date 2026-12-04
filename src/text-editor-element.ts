@@ -1,5 +1,5 @@
 // @ts-nocheck
-const { Emitter, Range } = require('atom');
+const { Emitter, Range } = require('atomium');
 const Grim = require('grim');
 const TextEditorComponent = require('./text-editor-component');
 const dedent = require('dedent');
@@ -12,7 +12,7 @@ class TextEditorElement extends HTMLElement {
 
   get shadowRoot() {
     Grim.deprecate(dedent`
-      The contents of \`atom-text-editor\` elements are no longer encapsulated
+      The contents of \`atomium-text-editor\` elements are no longer encapsulated
       within a shadow DOM boundary. Please, stop using \`shadowRoot\` and access
       the editor contents directly instead.
     `);
@@ -22,7 +22,7 @@ class TextEditorElement extends HTMLElement {
 
   get rootElement() {
     Grim.deprecate(dedent`
-      The contents of \`atom-text-editor\` elements are no longer encapsulated
+      The contents of \`atomium-text-editor\` elements are no longer encapsulated
       within a shadow DOM boundary. Please, stop using \`rootElement\` and access
       the editor contents directly instead.
     `);
@@ -360,10 +360,10 @@ class TextEditorElement extends HTMLElement {
   }
 
   static createTextEditorElement() {
-    return document.createElement('atom-text-editor');
+    return document.createElement('atomium-text-editor');
   }
 }
 
-window.customElements.define('atom-text-editor', TextEditorElement);
+window.customElements.define('atomium-text-editor', TextEditorElement);
 
 module.exports = TextEditorElement;

@@ -5,9 +5,9 @@
 const cleanCaches = require('./lib/clean-caches')
 const cleanDependencies = require('./lib/clean-dependencies')
 const cleanOutputDirectory = require('./lib/clean-output-directory')
-const killRunningAtomInstances = require('./lib/kill-running-atom-instances')
+const killRunningAtomiumInstances = require('./lib/kill-running-atomium-instances')
 
-killRunningAtomInstances()
+killRunningAtomiumInstances()
 cleanDependencies()
 cleanCaches()
 cleanOutputDirectory()

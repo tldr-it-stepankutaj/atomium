@@ -8,9 +8,9 @@ describe('NotificationManager', () => {
     manager = new NotificationManager();
   });
 
-  describe('the atom global', () =>
+  describe('the atomium global', () =>
     it('has a notifications instance', () => {
-      expect(atom.notifications instanceof NotificationManager).toBe(true);
+      expect(atomium.notifications instanceof NotificationManager).toBe(true);
     }));
 
   describe('adding events', () => {

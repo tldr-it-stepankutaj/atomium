@@ -460,7 +460,7 @@ module.exports = class Selection {
   // the editor is read-only, require an explicit opt-in option to proceed (`bypassReadOnly`) or throw an Error.
   ensureWritable(methodName, opts) {
     if (!opts.bypassReadOnly && this.editor.isReadOnly()) {
-      if (atom.inDevMode() || atom.inSpecMode()) {
+      if (atomium.inDevMode() || atomium.inSpecMode()) {
         const e = new Error(
           'Attempt to mutate a read-only TextEditor through a Selection'
         );
@@ -491,7 +491,7 @@ module.exports = class Selection {
   //   * `autoDecreaseIndent` If `true`, decreases indent level appropriately
   //     (for example, when a closing bracket is inserted).
   //   * `preserveTrailingLineIndentation` By default, when pasting multiple
-  //   lines, Atom attempts to preserve the relative indent level between the
+  //   lines, Atomium attempts to preserve the relative indent level between the
   //   first line and trailing lines, even if the indent level of the first
   //   line has changed from the copied text. If this option is `true`, this
   //   behavior is suppressed.

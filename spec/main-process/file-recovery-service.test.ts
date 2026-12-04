@@ -15,7 +15,7 @@ describe('FileRecoveryService', function() {
   this.timeout(10 * 1000);
 
   beforeEach(() => {
-    recoveryDirectory = temp.mkdirSync('atom-spec-file-recovery');
+    recoveryDirectory = temp.mkdirSync('atomium-spec-file-recovery');
     recoveryService = new FileRecoveryService(recoveryDirectory);
     spies = sinon.createSandbox();
   });

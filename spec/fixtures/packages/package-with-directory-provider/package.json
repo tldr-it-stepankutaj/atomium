@@ -2,7 +2,7 @@
   "name": "package-with-directory-provider",
 
   "providedServices": {
-    "atom.directory-provider": {
+    "atomium.directory-provider": {
       "description": "Provides custom Directory instances",
       "versions": {
         "0.1.1": "provideDirectoryProvider"

@@ -141,10 +141,10 @@ class StylesElement extends HTMLElement {
   }
 }
 
-window.customElements.define('atom-styles', StylesElement);
+window.customElements.define('atomium-styles', StylesElement);
 
 function createStylesElement() {
-  return document.createElement('atom-styles');
+  return document.createElement('atomium-styles');
 }
 
 module.exports = {

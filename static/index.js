@@ -15,7 +15,7 @@
     });
   }
   // `clipboard` and a few other main-process modules are no longer available
-  // in the renderer; keep `require('electron').clipboard` working for Atom
+  // in the renderer; keep `require('electron').clipboard` working for Atomium
   // code and packages by forwarding to @electron/remote (lazily as well).
   for (const name of ['clipboard']) {
     if (!Object.getOwnPropertyDescriptor(electron, name)) {
@@ -59,7 +59,7 @@
       // Normalize to make sure drive letter case is consistent on Windows
       process.resourcesPath = path.normalize(process.resourcesPath);
 
-      setupAtomHome();
+      setupAtomiumHome();
       const devMode =
         getWindowLoadSettings().devMode ||
         !getWindowLoadSettings().resourcePath.startsWith(
@@ -112,7 +112,7 @@
         ? snapshotResult.customRequire('../src/file-system-blob-store.js')
         : require('../src/file-system-blob-store');
       blobStore = FileSystemBlobStore.load(
-        path.join(process.env.ATOM_HOME, 'blob-store')
+        path.join(process.env.ATOMIUM_HOME, 'blob-store')
       );
 
       const NativeCompileCache = useSnapshot
@@ -138,8 +138,8 @@
   };
 
   function setLoadTime(loadTime) {
-    if (global.atom) {
-      global.atom.loadTime = loadTime;
+    if (global.atomium) {
+      global.atomium.loadTime = loadTime;
     }
   }
 
@@ -156,7 +156,7 @@
     const CompileCache = useSnapshot
       ? snapshotResult.customRequire('../src/compile-cache.js')
       : require('../src/compile-cache');
-    CompileCache.setAtomHomeDirectory(process.env.ATOM_HOME);
+    CompileCache.setAtomiumHomeDirectory(process.env.ATOMIUM_HOME);
     CompileCache.install(process.resourcesPath, require);
 
     const ModuleCache = useSnapshot
@@ -244,16 +244,16 @@
     }
   }
 
-  function setupAtomHome() {
-    if (process.env.ATOM_HOME) {
+  function setupAtomiumHome() {
+    if (process.env.ATOMIUM_HOME) {
       return;
     }
 
-    // Ensure ATOM_HOME is always set before anything else is required
+    // Ensure ATOMIUM_HOME is always set before anything else is required
     // This is because of a difference in Linux not inherited between browser and render processes
     // https://github.com/atom/atom/issues/5412
-    if (getWindowLoadSettings() && getWindowLoadSettings().atomHome) {
-      process.env.ATOM_HOME = getWindowLoadSettings().atomHome;
+    if (getWindowLoadSettings() && getWindowLoadSettings().atomiumHome) {
+      process.env.ATOMIUM_HOME = getWindowLoadSettings().atomiumHome;
     }
   }
 })();

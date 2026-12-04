@@ -51,7 +51,7 @@ module.exports = class AutoUpdateManager {
 
   platformSupportsUpdates() {
     return (
-      atom.getReleaseChannel() !== 'dev' && this.getState() !== 'unsupported'
+      atomium.getReleaseChannel() !== 'dev' && this.getState() !== 'unsupported'
     );
   }
 

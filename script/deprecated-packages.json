@@ -39,162 +39,162 @@
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-2048": {
+  "atomium-2048": {
     "version": "<=1.2.3",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-angularjs": {
+  "atomium-angularjs": {
     "hasAlternative": true,
     "alternative": "angularjs"
   },
-  "atom-beautifier": {
+  "atomium-beautifier": {
     "version": "<=0.5.0",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-beautify": {
+  "atomium-beautify": {
     "version": "<=0.27.6",
     "hasDeprecations": true,
     "latestHasDeprecations": false
   },
-  "atom-browser-webview": {
+  "atomium-browser-webview": {
     "version": "<=0.6.0",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-charcode": {
+  "atomium-charcode": {
     "version": "<=0.4.0",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-cli-diff": {
+  "atomium-cli-diff": {
     "version": "<=0.11.0",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-compile-coffee": {
+  "atomium-compile-coffee": {
     "version": "<=1.4.0",
     "hasDeprecations": true,
     "latestHasDeprecations": false
   },
-  "atom-ctags": {
+  "atomium-ctags": {
     "version": "<=3.2.0",
     "hasDeprecations": true,
     "latestHasDeprecations": false
   },
-  "atom-eslint": {
+  "atomium-eslint": {
     "hasAlternative": true,
     "alternative": "linter"
   },
-  "atom-faker": {
+  "atomium-faker": {
     "version": "<=0.2.0",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-flake8": {
+  "atomium-flake8": {
     "hasAlternative": true,
     "alternative": "linter"
   },
-  "atom-go-format": {
+  "atomium-go-format": {
     "hasAlternative": true,
     "alternative": "go-plus"
   },
-  "atom-grunt-configs": {
+  "atomium-grunt-configs": {
     "version": "<=0.1.0",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-html-preview": {
+  "atomium-html-preview": {
     "version": "<=0.1.6",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-html5-boilerplate": {
+  "atomium-html5-boilerplate": {
     "version": "<=0.2.0",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-htmlizer": {
+  "atomium-htmlizer": {
     "version": "<=0.1.1",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-jsfmt": {
+  "atomium-jsfmt": {
     "version": "<=0.6.0",
     "hasDeprecations": true,
     "latestHasDeprecations": false
   },
-  "atom-jshint": {
+  "atomium-jshint": {
     "version": "<=1.5.0",
     "hasDeprecations": true,
     "latestHasDeprecations": false
   },
-  "atom-lint": {
+  "atomium-lint": {
     "hasAlternative": true,
     "alternative": "linter"
   },
-  "atom-pair": {
+  "atomium-pair": {
     "version": "<=1.1.5",
     "hasDeprecations": true,
     "latestHasDeprecations": false
   },
-  "atom-prettify": {
+  "atomium-prettify": {
     "version": "<=0.1.1",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-processing": {
+  "atomium-processing": {
     "version": "<=0.1.0",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-python-debugger": {
+  "atomium-python-debugger": {
     "version": "<=0.3.0",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-rails": {
+  "atomium-rails": {
     "version": "<=0.4.0",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-raml-preview": {
+  "atomium-raml-preview": {
     "version": "<=0.0.1",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-runner": {
+  "atomium-runner": {
     "version": "<=2.3.0",
     "hasDeprecations": true,
     "latestHasDeprecations": false
   },
-  "atom-semicolons": {
+  "atomium-semicolons": {
     "version": "<=0.1.5",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-spotify": {
+  "atomium-spotify": {
     "version": "<=1.2.0",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-terminal-panel": {
+  "atomium-terminal-panel": {
     "version": "<=4.3.1",
     "hasDeprecations": true,
     "latestHasDeprecations": false
   },
-  "atom-typescript": {
+  "atomium-typescript": {
     "version": "<=4.1.0",
     "hasDeprecations": true,
     "latestHasDeprecations": false
   },
-  "atom-ungit": {
+  "atomium-ungit": {
     "version": "<=0.4.3",
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "atom-yeoman": {
+  "atomium-yeoman": {
     "version": "<=0.2.0",
     "hasDeprecations": true,
     "latestHasDeprecations": false
@@ -434,7 +434,7 @@
     "hasDeprecations": true,
     "latestHasDeprecations": false
   },
-  "data-atom": {
+  "data-atomium": {
     "version": "<=0.4.0",
     "hasDeprecations": true,
     "latestHasDeprecations": false
@@ -807,7 +807,7 @@
     "hasDeprecations": true,
     "latestHasDeprecations": false
   },
-  "ionic-atom": {
+  "ionic-atomium": {
     "version": "<=0.3.1",
     "hasDeprecations": true,
     "latestHasDeprecations": true
@@ -1005,7 +1005,7 @@
     "hasDeprecations": true,
     "latestHasDeprecations": false
   },
-  "MavensMate-Atom": {
+  "MavensMate-Atomium": {
     "version": "<=0.0.20",
     "hasDeprecations": true,
     "latestHasDeprecations": true
@@ -1078,7 +1078,7 @@
     "hasDeprecations": true,
     "latestHasDeprecations": true
   },
-  "omnisharp-atom": {
+  "omnisharp-atomium": {
     "version": "<=0.4.9",
     "hasDeprecations": true,
     "latestHasDeprecations": false
@@ -1279,7 +1279,7 @@
     "hasAlternative": true,
     "alternative": "core"
   },
-  "remote-atom": {
+  "remote-atomium": {
     "version": "<=1.2.0",
     "hasDeprecations": true,
     "latestHasDeprecations": false
@@ -1524,7 +1524,7 @@
   },
   "ternjs": {
     "hasAlternative": true,
-    "alternative": "atom-ternjs"
+    "alternative": "atomium-ternjs"
   },
   "test-status": {
     "version": "<=0.27.1",

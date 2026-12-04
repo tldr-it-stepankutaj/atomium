@@ -7,25 +7,25 @@ describe('WindowEventHandler', () => {
   let windowEventHandler;
 
   beforeEach(() => {
-    atom.uninstallWindowEventHandler();
-    spyOn(atom, 'hide');
-    const initialPath = atom.project.getPaths()[0];
-    spyOn(atom, 'getLoadSettings').andCallFake(() => {
-      const loadSettings = atom.getLoadSettings.originalValue.call(atom);
+    atomium.uninstallWindowEventHandler();
+    spyOn(atomium, 'hide');
+    const initialPath = atomium.project.getPaths()[0];
+    spyOn(atomium, 'getLoadSettings').andCallFake(() => {
+      const loadSettings = atomium.getLoadSettings.originalValue.call(atomium);
       loadSettings.initialPath = initialPath;
       return loadSettings;
     });
-    atom.project.destroy();
+    atomium.project.destroy();
     windowEventHandler = new WindowEventHandler({
-      atomEnvironment: atom,
-      applicationDelegate: atom.applicationDelegate
+      atomiumEnvironment: atomium,
+      applicationDelegate: atomium.applicationDelegate
     });
     windowEventHandler.initialize(window, document);
   });
 
   afterEach(() => {
     windowEventHandler.unsubscribe();
-    atom.installWindowEventHandler();
+    atomium.installWindowEventHandler();
   });
 
   describe('when the window is loaded', () =>
@@ -55,17 +55,17 @@ describe('WindowEventHandler', () => {
     it('calls storeWindowDimensions', async () => {
       jasmine.useRealClock();
 
-      spyOn(atom, 'storeWindowDimensions');
+      spyOn(atomium, 'storeWindowDimensions');
       window.dispatchEvent(new CustomEvent('resize'));
 
-      await conditionPromise(() => atom.storeWindowDimensions.callCount > 0);
+      await conditionPromise(() => atomium.storeWindowDimensions.callCount > 0);
     }));
 
   describe('window:close event', () =>
     it('closes the window', () => {
-      spyOn(atom, 'close');
+      spyOn(atomium, 'close');
       window.dispatchEvent(new CustomEvent('window:close'));
-      expect(atom.close).toHaveBeenCalled();
+      expect(atomium.close).toHaveBeenCalled();
     }));
 
   describe('when a link is clicked', () => {
@@ -105,15 +105,15 @@ describe('WindowEventHandler', () => {
       expect(shell.openExternal).not.toHaveBeenCalled();
     });
 
-    it('opens the "atom://" links with URL handler', () => {
-      const uriHandler = windowEventHandler.atomEnvironment.uriHandlerRegistry;
+    it('opens the "atomium://" links with URL handler', () => {
+      const uriHandler = windowEventHandler.atomiumEnvironment.uriHandlerRegistry;
       expect(uriHandler).toBeDefined();
       spyOn(uriHandler, 'handleURI');
 
       const link = document.createElement('a');
       const linkChild = document.createElement('span');
       link.appendChild(linkChild);
-      link.href = 'atom://github.com';
+      link.href = 'atomium://github.com';
       jasmine.attachToDOM(link);
       const fakeEvent = {
         target: linkChild,
@@ -123,7 +123,7 @@ describe('WindowEventHandler', () => {
 
       windowEventHandler.handleLinkClick(fakeEvent);
       expect(uriHandler.handleURI).toHaveBeenCalled();
-      expect(uriHandler.handleURI.argsForCall[0][0]).toBe('atom://github.com');
+      expect(uriHandler.handleURI.argsForCall[0][0]).toBe('atomium://github.com');
     });
   });
 
@@ -245,9 +245,9 @@ describe('WindowEventHandler', () => {
   describe('when keydown events occur on the document', () =>
     it('dispatches the event via the KeymapManager and CommandRegistry', () => {
       const dispatchedCommands = [];
-      atom.commands.onWillDispatch(command => dispatchedCommands.push(command));
-      atom.commands.add('*', { 'foo-command': () => {} });
-      atom.keymaps.add('source-name', { '*': { x: 'foo-command' } });
+      atomium.commands.onWillDispatch(command => dispatchedCommands.push(command));
+      atomium.commands.add('*', { 'foo-command': () => {} });
+      atomium.keymaps.add('source-name', { '*': { x: 'foo-command' } });
 
       const event = KeymapManager.buildKeydownEvent('x', {
         target: document.createElement('div')
@@ -264,7 +264,7 @@ describe('WindowEventHandler', () => {
         'copy',
         'paste'
       ]);
-      spyOn(atom.applicationDelegate, 'getCurrentWindow').andReturn({
+      spyOn(atomium.applicationDelegate, 'getCurrentWindow').andReturn({
         webContents: webContentsSpy,
         on: () => {}
       });
@@ -274,8 +274,8 @@ describe('WindowEventHandler', () => {
       jasmine.attachToDOM(nativeKeyBindingsInput);
       nativeKeyBindingsInput.focus();
 
-      atom.dispatchApplicationMenuCommand('core:copy');
-      atom.dispatchApplicationMenuCommand('core:paste');
+      atomium.dispatchApplicationMenuCommand('core:copy');
+      atomium.dispatchApplicationMenuCommand('core:paste');
 
       expect(webContentsSpy.copy).toHaveBeenCalled();
       expect(webContentsSpy.paste).toHaveBeenCalled();
@@ -287,8 +287,8 @@ describe('WindowEventHandler', () => {
       jasmine.attachToDOM(normalInput);
       normalInput.focus();
 
-      atom.dispatchApplicationMenuCommand('core:copy');
-      atom.dispatchApplicationMenuCommand('core:paste');
+      atomium.dispatchApplicationMenuCommand('core:copy');
+      atomium.dispatchApplicationMenuCommand('core:paste');
 
       expect(webContentsSpy.copy).not.toHaveBeenCalled();
       expect(webContentsSpy.paste).not.toHaveBeenCalled();

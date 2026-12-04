@@ -82,7 +82,7 @@ exports.compile = function(sourceCode, filePath) {
     })
   ).code;
 
-  // Babel 5 semantics that Atom packages rely on: a module whose only export
+  // Babel 5 semantics that Atomium packages rely on: a module whose only export
   // is `default` is what `require()` returns (`module.exports = default`).
   const interop =
     '\n;if (module.exports && module.exports.default && ' +

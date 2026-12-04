@@ -217,10 +217,10 @@ class PaneElement extends HTMLElement {
 }
 
 function createPaneElement() {
-  return document.createElement('atom-pane');
+  return document.createElement('atomium-pane');
 }
 
-window.customElements.define('atom-pane', PaneElement);
+window.customElements.define('atomium-pane', PaneElement);
 
 module.exports = {
   createPaneElement

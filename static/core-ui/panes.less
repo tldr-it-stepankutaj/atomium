@@ -3,21 +3,21 @@
 // Pane-items are things that go inside a pane. Like the UI-Demo, the
 // settings-view, the archive-view, the image-view. Etc. Basically a non-
 // editor resource with a tab.
-atom-pane-container {
+atomium-pane-container {
   position: relative;
   display: flex;
   flex: 1;
   min-width: 0;
   min-height: 0;
 
-  atom-pane-axis {
+  atomium-pane-axis {
     position: relative;
     display: flex;
     flex: 1;
     min-width: 0;
     min-height: 0;
 
-    & > atom-pane-resize-handle {
+    & > atomium-pane-resize-handle {
       position: relative;
       &:before {
         content: "";
@@ -27,10 +27,10 @@ atom-pane-container {
     }
   }
 
-  atom-pane-axis.vertical {
+  atomium-pane-axis.vertical {
     flex-direction: column;
 
-    & > atom-pane-resize-handle {
+    & > atomium-pane-resize-handle {
       border-bottom: none;
       &:before {
         height: 8px;
@@ -42,10 +42,10 @@ atom-pane-container {
     }
   }
 
-  atom-pane-axis.horizontal {
+  atomium-pane-axis.horizontal {
     flex-direction: row;
 
-    & > atom-pane-resize-handle {
+    & > atomium-pane-resize-handle {
       border-right: none;
       &:before {
         width: 8px;
@@ -57,7 +57,7 @@ atom-pane-container {
     }
   }
 
-  atom-pane {
+  atomium-pane {
     position: relative;
     display: flex;
     flex: 1;
@@ -78,7 +78,7 @@ atom-pane-container {
         background-color: @pane-item-background-color;
       }
 
-      > *, > atom-text-editor.react > * {
+      > *, > atomium-text-editor.react > * {
         position: absolute;
         top: 0;
         right: 0;
@@ -91,22 +91,22 @@ atom-pane-container {
 
 // Windows doesn't have row- and col-resize cursors
 .platform-win32 {
-  atom-pane-container {
-    atom-pane-axis.vertical {
-      & > atom-pane-resize-handle {
+  atomium-pane-container {
+    atomium-pane-axis.vertical {
+      & > atomium-pane-resize-handle {
         cursor: ns-resize;
       }
     }
 
-    atom-pane-axis.horizontal {
-      & > atom-pane-resize-handle {
+    atomium-pane-axis.horizontal {
+      & > atomium-pane-resize-handle {
         cursor: ew-resize;
       }
     }
   }
 }
 
-.atom-pane-cursor-overlay {
+.atomium-pane-cursor-overlay {
   position: fixed;
   top: 0;
   bottom: 0;

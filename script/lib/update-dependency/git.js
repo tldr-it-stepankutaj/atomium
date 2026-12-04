@@ -7,10 +7,10 @@ const git = (git, repositoryRootPath) => {
   );
   try {
     git.getRemotes((err, remotes) => {
-      if (!err && !remotes.map(({ name }) => name).includes('ATOM')) {
+      if (!err && !remotes.map(({ name }) => name).includes('ATOMIUM')) {
         git.addRemote(
-          'ATOM',
-          `https://atom:${process.env.AUTH_TOKEN}@github.com/atom/atom.git/`
+          'ATOMIUM',
+          `https://atomium:${process.env.AUTH_TOKEN}@github.com/atom/atom.git/`
         );
       }
     });
@@ -56,7 +56,7 @@ const git = (git, repositoryRootPath) => {
     },
     publishBranch: async function(branch) {
       try {
-        await git.push('ATOM', branch);
+        await git.push('ATOMIUM', branch);
       } catch (ex) {
         throw Error(ex.message);
       }

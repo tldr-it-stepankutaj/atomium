@@ -17,7 +17,7 @@ describe('GIT', () => {
     return Object.keys(branches).find(_branch => _branch.indexOf(branch) > -1);
   }
   const dependency = {
-    moduleName: 'atom',
+    moduleName: 'atomium',
     latest: '2.0.0'
   };
   const branch = `${dependency.moduleName}-${dependency.latest}`;
@@ -26,9 +26,9 @@ describe('GIT', () => {
     await git.checkout('clean-branch');
   });
 
-  it('remotes should include ATOM', async () => {
+  it('remotes should include ATOMIUM', async () => {
     const remotes = await git.getRemotes();
-    expect(remotes.map(({ name }) => name).includes('ATOM')).toBeTruthy();
+    expect(remotes.map(({ name }) => name).includes('ATOMIUM')).toBeTruthy();
   });
 
   it('current branch should be clean-branch', async () => {
@@ -81,7 +81,7 @@ describe('GIT', () => {
   it('should publish branch', async () => {
     spyOn(git, 'push');
     await publishBranch(branch);
-    expect(git.push).toHaveBeenCalledWith('ATOM', branch);
+    expect(git.push).toHaveBeenCalledWith('ATOMIUM', branch);
   });
 
   it('should delete an existing branch', async () => {

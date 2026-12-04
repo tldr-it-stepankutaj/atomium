@@ -1,6 +1,6 @@
 'use strict';
 
-// Atom's compile-cache when installing or updating packages, called by apm's Node-js
+// Atomium's compile-cache when installing or updating packages, called by apm's Node-js
 
 const path = require('path');
 const fs = require('fs-plus');
@@ -43,8 +43,8 @@ exports.removeTranspilerConfigForPath = function(packagePath) {
 const cacheStats = {};
 let cacheDirectory = null;
 
-exports.setAtomHomeDirectory = function(atomHome) {
-  let cacheDir = path.join(atomHome, 'compile-cache');
+exports.setAtomiumHomeDirectory = function(atomiumHome) {
+  let cacheDir = path.join(atomiumHome, 'compile-cache');
   if (
     process.env.USER === 'root' &&
     process.env.SUDO_USER &&
@@ -63,8 +63,8 @@ exports.getCacheDirectory = function() {
   return cacheDirectory;
 };
 
-exports.addPathToCache = function(filePath, atomHome) {
-  this.setAtomHomeDirectory(atomHome);
+exports.addPathToCache = function(filePath, atomiumHome) {
+  this.setAtomiumHomeDirectory(atomiumHome);
   const extension = path.extname(filePath);
 
   if (extension === '.cson') {

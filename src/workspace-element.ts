@@ -24,10 +24,10 @@ class WorkspaceElement extends HTMLElement {
     this.classList.add('workspace');
     this.setAttribute('tabindex', -1);
 
-    this.verticalAxis = document.createElement('atom-workspace-axis');
+    this.verticalAxis = document.createElement('atomium-workspace-axis');
     this.verticalAxis.classList.add('vertical');
 
-    this.horizontalAxis = document.createElement('atom-workspace-axis');
+    this.horizontalAxis = document.createElement('atomium-workspace-axis');
     this.horizontalAxis.classList.add('horizontal');
     this.horizontalAxis.appendChild(this.verticalAxis);
 
@@ -74,7 +74,7 @@ class WorkspaceElement extends HTMLElement {
   }
 
   updateGlobalTextEditorStyleSheet() {
-    const styleSheetSource = `atom-workspace {
+    const styleSheetSource = `atomium-workspace {
   --editor-font-size: ${this.config.get('editor.fontSize')}px;
   --editor-font-family: ${this.config.get('editor.fontFamily')};
   --editor-line-height: ${this.config.get('editor.lineHeight')};
@@ -284,7 +284,7 @@ class WorkspaceElement extends HTMLElement {
     if (
       event.ctrlKey &&
       this.config.get('editor.zoomFontWhenCtrlScrolling') &&
-      event.target.closest('atom-text-editor') != null
+      event.target.closest('atomium-text-editor') != null
     ) {
       if (event.wheelDeltaY > 0) {
         this.model.increaseFontSize();
@@ -372,7 +372,7 @@ class WorkspaceElement extends HTMLElement {
     const paneView = pane.getElement();
     const box = this.boundingBoxForPaneView(paneView);
 
-    const paneViews = atom.workspace
+    const paneViews = atomium.workspace
       .getVisiblePanes()
       .map(otherPane => otherPane.getElement())
       .filter(otherPaneView => {
@@ -476,10 +476,10 @@ function isTab(element) {
   return false;
 }
 
-window.customElements.define('atom-workspace', WorkspaceElement);
+window.customElements.define('atomium-workspace', WorkspaceElement);
 
 function createWorkspaceElement() {
-  return document.createElement('atom-workspace');
+  return document.createElement('atomium-workspace');
 }
 
 module.exports = {

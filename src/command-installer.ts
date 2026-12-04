@@ -30,14 +30,14 @@ module.exports = class CommandInstaller {
       );
     };
 
-    this.installAtomCommand(true, (error, atomCommandName) => {
+    this.installAtomiumCommand(true, (error, atomiumCommandName) => {
       if (error) return showErrorDialog(error);
       this.installApmCommand(true, (error, apmCommandName) => {
         if (error) return showErrorDialog(error);
         this.applicationDelegate.confirm(
           {
             message: 'Commands installed.',
-            detail: `The shell commands \`${atomCommandName}\` and \`${apmCommandName}\` are installed.`
+            detail: `The shell commands \`${atomiumCommandName}\` and \`${apmCommandName}\` are installed.`
           },
           () => {}
         );
@@ -59,10 +59,10 @@ module.exports = class CommandInstaller {
     }
   }
 
-  installAtomCommand(askForPrivilege, callback) {
+  installAtomiumCommand(askForPrivilege, callback) {
     this.installCommand(
-      path.join(this.getResourcesDirectory(), 'app', 'atom.sh'),
-      this.getCommandNameForChannel('atom'),
+      path.join(this.getResourcesDirectory(), 'app', 'atomium.sh'),
+      this.getCommandNameForChannel('atomium'),
       askForPrivilege,
       callback
     );

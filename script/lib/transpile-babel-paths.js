@@ -46,6 +46,6 @@ function getPathsToTranspile() {
 function transpileBabelPath(path) {
   fs.writeFileSync(
     path,
-    CompileCache.addPathToCache(path, CONFIG.atomHomeDirPath)
+    CompileCache.addPathToCache(path, CONFIG.atomiumHomeDirPath)
   );
 }

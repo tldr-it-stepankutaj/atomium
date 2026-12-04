@@ -20,7 +20,7 @@ const args = yargs(process.argv)
   .alias('t', 'test')
   .alias('r', 'resource-path').argv;
 
-function isAtomRepoPath(repoPath) {
+function isAtomiumRepoPath(repoPath) {
   let packageJsonPath = path.join(repoPath, 'package.json');
   if (fs.statSyncNoException(packageJsonPath)) {
     try {
@@ -48,9 +48,9 @@ if (args.resourcePath) {
     'atomium'
   );
 
-  if (process.env.ATOM_DEV_RESOURCE_PATH) {
-    devResourcePath = process.env.ATOM_DEV_RESOURCE_PATH;
-  } else if (isAtomRepoPath(process.cwd())) {
+  if (process.env.ATOMIUM_DEV_RESOURCE_PATH) {
+    devResourcePath = process.env.ATOMIUM_DEV_RESOURCE_PATH;
+  } else if (isAtomiumRepoPath(process.cwd())) {
     devResourcePath = process.cwd();
   } else if (fs.statSyncNoException(defaultRepositoryPath)) {
     devResourcePath = defaultRepositoryPath;
@@ -70,8 +70,8 @@ if (args.resourcePath) {
 // The packaged app only contains compiled JavaScript and skips this.
 if (fs.statSyncNoException(path.join(resourcePath, 'src', 'main-process', 'start.ts'))) {
   const CompileCache = require(path.join(resourcePath, 'src', 'compile-cache'));
-  CompileCache.setAtomHomeDirectory(
-    process.env.ATOM_HOME || path.join(app.getPath('home'), '.atomium')
+  CompileCache.setAtomiumHomeDirectory(
+    process.env.ATOMIUM_HOME || path.join(app.getPath('home'), '.atomium')
   );
   CompileCache.install(resourcePath, require);
 }

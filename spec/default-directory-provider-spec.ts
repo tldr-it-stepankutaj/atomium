@@ -7,7 +7,7 @@ const temp = require('temp').track();
 describe('DefaultDirectoryProvider', function() {
   let tmp = null;
 
-  beforeEach(() => (tmp = temp.mkdirSync('atom-spec-default-dir-provider')));
+  beforeEach(() => (tmp = temp.mkdirSync('atomium-spec-default-dir-provider')));
 
   afterEach(function() {
     try {

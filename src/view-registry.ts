@@ -5,7 +5,7 @@ const { Disposable } = require('event-kit');
 const AnyConstructor = Symbol('any-constructor');
 
 // Essential: `ViewRegistry` handles the association between model and view
-// types in Atom. We call this association a View Provider. As in, for a given
+// types in Atomium. We call this association a View Provider. As in, for a given
 // model, this class can provide a view via {::getView}, as long as the
 // model/view association was registered via {::addViewProvider}
 //
@@ -20,15 +20,15 @@ const AnyConstructor = Symbol('any-constructor');
 // View providers inform the workspace how your model objects should be
 // presented in the DOM. A view provider must always return a DOM node, which
 // makes [HTML 5 custom elements](http://www.html5rocks.com/en/tutorials/webcomponents/customelements/)
-// an ideal tool for implementing views in Atom.
+// an ideal tool for implementing views in Atomium.
 //
-// You can access the `ViewRegistry` object via `atom.views`.
+// You can access the `ViewRegistry` object via `atomium.views`.
 module.exports = class ViewRegistry {
-  constructor(atomEnvironment) {
+  constructor(atomiumEnvironment) {
     this.animationFrameRequest = null;
     this.documentReadInProgress = false;
     this.performDocumentUpdate = this.performDocumentUpdate.bind(this);
-    this.atomEnvironment = atomEnvironment;
+    this.atomiumEnvironment = atomiumEnvironment;
     this.clear();
   }
 
@@ -44,12 +44,12 @@ module.exports = class ViewRegistry {
   // ## Examples
   //
   // Text editors are divided into a model and a view layer, so when you interact
-  // with methods like `atom.workspace.getActiveTextEditor()` you're only going
+  // with methods like `atomium.workspace.getActiveTextEditor()` you're only going
   // to get the model object. We display text editors on screen by teaching the
   // workspace what view constructor it should use to represent them:
   //
   // ```coffee
-  // atom.views.addViewProvider TextEditor, (textEditor) ->
+  // atomium.views.addViewProvider TextEditor, (textEditor) ->
   //   textEditorElement = new TextEditorElement
   //   textEditorElement.initialize(textEditor)
   //   textEditorElement
@@ -78,7 +78,7 @@ module.exports = class ViewRegistry {
           break;
         case 'object':
           Grim.deprecate(
-            'atom.views.addViewProvider now takes 2 arguments: a model constructor and a createView function. See docs for details.'
+            'atomium.views.addViewProvider now takes 2 arguments: a model constructor and a createView function. See docs for details.'
           );
           provider = modelConstructor;
           break;
@@ -160,7 +160,7 @@ module.exports = class ViewRegistry {
 
     for (let provider of this.providers) {
       if (provider.modelConstructor === AnyConstructor) {
-        element = provider.createView(object, this.atomEnvironment);
+        element = provider.createView(object, this.atomiumEnvironment);
         if (element) {
           return element;
         }
@@ -170,7 +170,7 @@ module.exports = class ViewRegistry {
       if (object instanceof provider.modelConstructor) {
         element =
           provider.createView &&
-          provider.createView(object, this.atomEnvironment);
+          provider.createView(object, this.atomiumEnvironment);
         if (element) {
           return element;
         }

@@ -15,7 +15,7 @@ module.exports = async function() {
   try {
     const Clipboard = require('../src/clipboard');
     const ApplicationDelegate = require('../src/application-delegate');
-    const AtomEnvironment = require('../src/atom-environment');
+    const AtomiumEnvironment = require('../src/atomium-environment');
     const TextEditor = require('../src/text-editor');
     require('./electron-shims');
 
@@ -69,7 +69,7 @@ module.exports = async function() {
 
     const clipboard = new Clipboard();
     TextEditor.setClipboard(clipboard);
-    TextEditor.viewForItem = item => atom.views.getView(item);
+    TextEditor.viewForItem = item => atomium.views.getView(item);
 
     const applicationDelegate = new ApplicationDelegate();
     const environmentParams = {
@@ -77,14 +77,14 @@ module.exports = async function() {
       window,
       document,
       clipboard,
-      configDirPath: process.env.ATOM_HOME,
+      configDirPath: process.env.ATOMIUM_HOME,
       enablePersistence: false
     };
-    global.atom = new AtomEnvironment(environmentParams);
-    global.atom.initialize(environmentParams);
+    global.atomium = new AtomiumEnvironment(environmentParams);
+    global.atomium.initialize(environmentParams);
 
     // Prevent benchmarks from modifying application menus
-    global.atom.menu.sendToBrowserProcess = function() {};
+    global.atomium.menu.sendToBrowserProcess = function() {};
 
     if (headless) {
       Object.defineProperties(process, {

@@ -5,5 +5,5 @@ module.exports =
   activate: ->
     @activateCallCount++
 
-    atom.commands.add 'atom-workspace', 'activation-command', =>
+    atomium.commands.add 'atomium-workspace', 'activation-command', =>
       @activationCommandCallCount++

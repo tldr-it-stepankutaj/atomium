@@ -21,7 +21,7 @@ module.exports = function() {
     } with app name "${appName}"`
   );
   return runPackager({
-    appBundleId: 'com.github.atom',
+    appBundleId: 'com.github.atomium',
     appCopyright: `Copyright © 2014-${new Date().getFullYear()} GitHub, Inc. All rights reserved.`,
     appVersion: CONFIG.appMetadata.version,
     // Build for the host architecture (arm64 on Apple Silicon): native modules
@@ -37,21 +37,21 @@ module.exports = function() {
       CONFIG.repositoryRootPath,
       'resources',
       'mac',
-      'atom-Info.plist'
+      'atomium-Info.plist'
     ),
-    helperBundleId: 'com.github.atom.helper',
+    helperBundleId: 'com.github.atomium.helper',
     icon: path.join(
       CONFIG.repositoryRootPath,
       'resources',
       'app-icons',
       CONFIG.channel,
-      'atom'
+      'atomium'
     ),
     name: appName,
     out: CONFIG.buildOutputPath,
     overwrite: true,
     platform: process.platform,
-    // Atom doesn't have devDependencies, but if prune is true, it will delete the non-standard packageDependencies.
+    // Atomium doesn't have devDependencies, but if prune is true, it will delete the non-standard packageDependencies.
     prune: false,
     win32metadata: {
       CompanyName: 'GitHub, Inc.',
@@ -66,7 +66,7 @@ module.exports = function() {
         'Contents',
         'Resources'
       );
-      setAtomHelperVersion(packagedAppPath);
+      setAtomiumHelperVersion(packagedAppPath);
     } else if (process.platform === 'linux') {
       bundledResourcesPath = path.join(packagedAppPath, 'resources');
       chmodNodeFiles(packagedAppPath);
@@ -168,8 +168,8 @@ function copyNonASARResources(packagedAppPath, bundledResourcesPath) {
       )
     );
     fs.copySync(
-      path.join(CONFIG.repositoryRootPath, 'atom.sh'),
-      path.join(bundledResourcesPath, 'app', 'atom.sh')
+      path.join(CONFIG.repositoryRootPath, 'atomium.sh'),
+      path.join(bundledResourcesPath, 'app', 'atomium.sh')
     );
   }
   if (process.platform === 'darwin') {
@@ -187,12 +187,12 @@ function copyNonASARResources(packagedAppPath, bundledResourcesPath) {
         'png',
         '1024.png'
       ),
-      path.join(packagedAppPath, 'atom.png')
+      path.join(packagedAppPath, 'atomium.png')
     );
   } else if (process.platform === 'win32') {
     [
-      'atom.sh',
-      'atom.js',
+      'atomium.sh',
+      'atomium.js',
       'apm.cmd',
       'apm.sh',
       'file.ico',
@@ -204,8 +204,8 @@ function copyNonASARResources(packagedAppPath, bundledResourcesPath) {
       )
     );
 
-    // Customize atom.cmd for the channel-specific atom.exe name (e.g. atom-beta.exe)
-    generateAtomCmdForChannel(bundledResourcesPath);
+    // Customize atomium.cmd for the channel-specific atomium.exe name (e.g. atomium-beta.exe)
+    generateAtomiumCmdForChannel(bundledResourcesPath);
   }
 
   console.log(`Writing LICENSE.md to ${bundledResourcesPath}`);
@@ -217,15 +217,15 @@ function copyNonASARResources(packagedAppPath, bundledResourcesPath) {
   });
 }
 
-function setAtomHelperVersion(packagedAppPath) {
+function setAtomiumHelperVersion(packagedAppPath) {
   const frameworksPath = path.join(packagedAppPath, 'Contents', 'Frameworks');
   const helperPListPath = path.join(
     frameworksPath,
-    'Atom Helper.app',
+    'Atomium Helper.app',
     'Contents',
     'Info.plist'
   );
-  console.log(`Setting Atom Helper Version for ${helperPListPath}`);
+  console.log(`Setting Atomium Helper Version for ${helperPListPath}`);
   spawnSync('/usr/libexec/PlistBuddy', [
     '-c',
     `Add CFBundleVersion string ${CONFIG.appMetadata.version}`,
@@ -259,7 +259,7 @@ function buildAsarUnpackGlobExpression() {
     // so the whole package must be unpacked, not only bin/.
     path.join('**', 'node_modules', 'github', '**'),
     path.join('**', 'node_modules', 'vscode-ripgrep', 'bin', '**'),
-    path.join('**', 'resources', 'atom.png')
+    path.join('**', 'resources', 'atomium.png')
   ];
 
   return `{${unpack.join(',')}}`;
@@ -269,9 +269,9 @@ function getAppName() {
   if (process.platform === 'darwin') {
     return CONFIG.appName;
   } else if (process.platform === 'win32') {
-    return CONFIG.channel === 'stable' ? 'atom' : `atom-${CONFIG.channel}`;
+    return CONFIG.channel === 'stable' ? 'atomium' : `atomium-${CONFIG.channel}`;
   } else {
-    return 'atom';
+    return 'atomium';
   }
 }
 
@@ -300,7 +300,7 @@ function renamePackagedAppDir(packageOutputDirPath) {
     );
   } else if (process.platform === 'linux') {
     const appName =
-      CONFIG.channel !== 'stable' ? `atom-${CONFIG.channel}` : 'atom';
+      CONFIG.channel !== 'stable' ? `atomium-${CONFIG.channel}` : 'atomium';
     let architecture;
     if (HOST_ARCH === 'ia32') {
       architecture = 'i386';
@@ -326,15 +326,15 @@ function renamePackagedAppDir(packageOutputDirPath) {
   return packagedAppPath;
 }
 
-function generateAtomCmdForChannel(bundledResourcesPath) {
-  const atomCmdTemplate = fs.readFileSync(
-    path.join(CONFIG.repositoryRootPath, 'resources', 'win', 'atom.cmd')
+function generateAtomiumCmdForChannel(bundledResourcesPath) {
+  const atomiumCmdTemplate = fs.readFileSync(
+    path.join(CONFIG.repositoryRootPath, 'resources', 'win', 'atomium.cmd')
   );
-  const atomCmdContents = template(atomCmdTemplate)({
-    atomExeName: CONFIG.executableName
+  const atomiumCmdContents = template(atomiumCmdTemplate)({
+    atomiumExeName: CONFIG.executableName
   });
   fs.writeFileSync(
-    path.join(bundledResourcesPath, 'cli', 'atom.cmd'),
-    atomCmdContents
+    path.join(bundledResourcesPath, 'cli', 'atomium.cmd'),
+    atomiumCmdContents
   );
 }

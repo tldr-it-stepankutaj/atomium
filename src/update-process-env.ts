@@ -5,8 +5,8 @@ const childProcess = require('child_process');
 const ENVIRONMENT_VARIABLES_TO_PRESERVE = new Set([
   'NODE_ENV',
   'NODE_PATH',
-  'ATOM_HOME',
-  'ATOM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT'
+  'ATOMIUM_HOME',
+  'ATOMIUM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT'
 ]);
 
 const PLATFORMS_KNOWN_TO_WORK = new Set(['darwin', 'linux']);
@@ -43,8 +43,8 @@ async function updateProcessEnv(launchEnv) {
       }
     }
 
-    if (envToAssign.ATOM_HOME && fs.existsSync(envToAssign.ATOM_HOME)) {
-      process.env.ATOM_HOME = envToAssign.ATOM_HOME;
+    if (envToAssign.ATOMIUM_HOME && fs.existsSync(envToAssign.ATOMIUM_HOME)) {
+      process.env.ATOMIUM_HOME = envToAssign.ATOMIUM_HOME;
     }
   }
 }
@@ -59,8 +59,8 @@ function shouldGetEnvFromShell(env) {
   }
 
   const disableSellingOut =
-    env.ATOM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT ||
-    process.env.ATOM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT;
+    env.ATOMIUM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT ||
+    process.env.ATOMIUM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT;
 
   if (disableSellingOut === 'true') {
     return false;

@@ -10,8 +10,8 @@ const CONFIG = require('../config');
 
 module.exports = function(packagedAppPath) {
   console.log(`Creating Debian package for "${packagedAppPath}"`);
-  const atomExecutableName =
-    CONFIG.channel === 'stable' ? 'atom' : `atom-${CONFIG.channel}`;
+  const atomiumExecutableName =
+    CONFIG.channel === 'stable' ? 'atomium' : `atomium-${CONFIG.channel}`;
   const apmExecutableName =
     CONFIG.channel === 'stable' ? 'apm' : `apm-${CONFIG.channel}`;
   const appDescription = CONFIG.appMetadata.description;
@@ -29,7 +29,7 @@ module.exports = function(packagedAppPath) {
 
   const outputDebianPackageFilePath = path.join(
     CONFIG.buildOutputPath,
-    `atom-${arch}.deb`
+    `atomium-${arch}.deb`
   );
   const debianPackageDirPath = path.join(
     os.tmpdir(),
@@ -42,9 +42,9 @@ module.exports = function(packagedAppPath) {
     debianPackageInstallDirPath,
     'share'
   );
-  const debianPackageAtomDirPath = path.join(
+  const debianPackageAtomiumDirPath = path.join(
     debianPackageShareDirPath,
-    atomExecutableName
+    atomiumExecutableName
   );
   const debianPackageApplicationsDirPath = path.join(
     debianPackageShareDirPath,
@@ -57,7 +57,7 @@ module.exports = function(packagedAppPath) {
   const debianPackageDocsDirPath = path.join(
     debianPackageShareDirPath,
     'doc',
-    atomExecutableName
+    atomiumExecutableName
   );
 
   if (fs.existsSync(debianPackageDirPath)) {
@@ -91,20 +91,20 @@ module.exports = function(packagedAppPath) {
   fs.mkdirpSync(debianPackageDocsDirPath);
   fs.mkdirpSync(debianPackageBinDirPath);
 
-  console.log(`Copying "${packagedAppPath}" to "${debianPackageAtomDirPath}"`);
-  fs.copySync(packagedAppPath, debianPackageAtomDirPath);
-  fs.chmodSync(debianPackageAtomDirPath, '755');
+  console.log(`Copying "${packagedAppPath}" to "${debianPackageAtomiumDirPath}"`);
+  fs.copySync(packagedAppPath, debianPackageAtomiumDirPath);
+  fs.chmodSync(debianPackageAtomiumDirPath, '755');
 
   console.log(`Copying binaries into "${debianPackageBinDirPath}"`);
   fs.copySync(
-    path.join(CONFIG.repositoryRootPath, 'atom.sh'),
-    path.join(debianPackageBinDirPath, atomExecutableName)
+    path.join(CONFIG.repositoryRootPath, 'atomium.sh'),
+    path.join(debianPackageBinDirPath, atomiumExecutableName)
   );
   fs.symlinkSync(
     path.join(
       '..',
       'share',
-      atomExecutableName,
+      atomiumExecutableName,
       'resources',
       'app',
       'apm',
@@ -115,7 +115,7 @@ module.exports = function(packagedAppPath) {
     path.join(debianPackageBinDirPath, apmExecutableName)
   );
 
-  fs.chmodSync(path.join(debianPackageAtomDirPath, 'chrome-sandbox'), '4755');
+  fs.chmodSync(path.join(debianPackageAtomiumDirPath, 'chrome-sandbox'), '4755');
 
   console.log(`Writing control file into "${debianPackageConfigPath}"`);
   const packageSizeInKilobytes = spawnSync('du', ['-sk', packagedAppPath])
@@ -131,7 +131,7 @@ module.exports = function(packagedAppPath) {
     )
   );
   const controlFileContents = template(controlFileTemplate)({
-    appFileName: atomExecutableName,
+    appFileName: atomiumExecutableName,
     version: appVersion,
     arch: arch,
     installedSize: packageSizeInKilobytes,
@@ -150,20 +150,20 @@ module.exports = function(packagedAppPath) {
       CONFIG.repositoryRootPath,
       'resources',
       'linux',
-      'atom.desktop.in'
+      'atomium.desktop.in'
     )
   );
   const desktopEntryContents = template(desktopEntryTemplate)({
     appName: CONFIG.appName,
-    appFileName: atomExecutableName,
+    appFileName: atomiumExecutableName,
     description: appDescription,
     installDir: '/usr',
-    iconPath: atomExecutableName
+    iconPath: atomiumExecutableName
   });
   fs.writeFileSync(
     path.join(
       debianPackageApplicationsDirPath,
-      `${atomExecutableName}.desktop`
+      `${atomiumExecutableName}.desktop`
     ),
     desktopEntryContents
   );
@@ -175,9 +175,9 @@ module.exports = function(packagedAppPath) {
       'resources',
       'app.asar.unpacked',
       'resources',
-      'atom.png'
+      'atomium.png'
     ),
-    path.join(debianPackageIconsDirPath, `${atomExecutableName}.png`)
+    path.join(debianPackageIconsDirPath, `${atomiumExecutableName}.png`)
   );
 
   console.log(`Copying license into "${debianPackageDocsDirPath}"`);
@@ -190,12 +190,12 @@ module.exports = function(packagedAppPath) {
     `Copying polkit configuration into "${debianPackageShareDirPath}"`
   );
   fs.copySync(
-    path.join(CONFIG.repositoryRootPath, 'resources', 'linux', 'atom.policy'),
+    path.join(CONFIG.repositoryRootPath, 'resources', 'linux', 'atomium.policy'),
     path.join(
       debianPackageShareDirPath,
       'polkit-1',
       'actions',
-      `atom-${CONFIG.channel}.policy`
+      `atomium-${CONFIG.channel}.policy`
     )
   );
 

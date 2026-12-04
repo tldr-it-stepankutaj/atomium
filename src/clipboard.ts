@@ -2,16 +2,16 @@
 const crypto = require('crypto');
 const { clipboard } = require('electron');
 
-// Extended: Represents the clipboard used for copying and pasting in Atom.
+// Extended: Represents the clipboard used for copying and pasting in Atomium.
 //
-// An instance of this class is always available as the `atom.clipboard` global.
+// An instance of this class is always available as the `atomium.clipboard` global.
 //
 // ## Examples
 //
 // ```js
-// atom.clipboard.write('hello')
+// atomium.clipboard.write('hello')
 //
-// console.log(atom.clipboard.read()) // 'hello'
+// console.log(atomium.clipboard.read()) // 'hello'
 // ```
 module.exports = class Clipboard {
   constructor() {

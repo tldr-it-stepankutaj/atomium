@@ -28,12 +28,12 @@ const EDITOR_PARAMS_BY_SETTING_KEY = [
 // Experimental: This global registry tracks registered `TextEditors`.
 //
 // If you want to add functionality to a wider set of text editors than just
-// those appearing within workspace panes, use `atom.textEditors.observe` to
+// those appearing within workspace panes, use `atomium.textEditors.observe` to
 // invoke a callback for all current and future registered text editors.
 //
 // If you want packages to be able to add functionality to your non-pane text
 // editors (such as a search field in a custom user interface element), register
-// them for observation via `atom.textEditors.add`. **Important:** When you're
+// them for observation via `atomium.textEditors.add`. **Important:** When you're
 // done using your editor, be sure to call `dispose` on the returned disposable
 // to avoid leaking editors.
 module.exports = class TextEditorRegistry {
@@ -149,7 +149,7 @@ module.exports = class TextEditorRegistry {
     return this.emitter.on('did-add-editor', callback);
   }
 
-  // Keep a {TextEditor}'s configuration in sync with Atom's settings.
+  // Keep a {TextEditor}'s configuration in sync with Atomium's settings.
   //
   // * `editor` The editor whose configuration will be maintained.
   //
@@ -202,7 +202,7 @@ module.exports = class TextEditorRegistry {
   // Returns a {Disposable} that can be used to stop updating the editor's
   // grammar.
   maintainGrammar(editor) {
-    atom.grammars.maintainLanguageMode(editor.getBuffer());
+    atomium.grammars.maintainLanguageMode(editor.getBuffer());
   }
 
   // Deprecated: Force a {TextEditor} to use a different grammar than the
@@ -211,7 +211,7 @@ module.exports = class TextEditorRegistry {
   // * `editor` The editor whose gramamr will be set.
   // * `languageId` The {String} language ID for the desired {Grammar}.
   setGrammarOverride(editor, languageId) {
-    atom.grammars.assignLanguageMode(editor.getBuffer(), languageId);
+    atomium.grammars.assignLanguageMode(editor.getBuffer(), languageId);
   }
 
   // Deprecated: Retrieve the grammar scope name that has been set as a
@@ -222,14 +222,14 @@ module.exports = class TextEditorRegistry {
   // Returns a {String} scope name, or `null` if no override has been set
   // for the given editor.
   getGrammarOverride(editor) {
-    return atom.grammars.getAssignedLanguageId(editor.getBuffer());
+    return atomium.grammars.getAssignedLanguageId(editor.getBuffer());
   }
 
   // Deprecated: Remove any grammar override that has been set for the given {TextEditor}.
   //
   // * `editor` The editor.
   clearGrammarOverride(editor) {
-    atom.grammars.autoAssignLanguageMode(editor.getBuffer());
+    atomium.grammars.autoAssignLanguageMode(editor.getBuffer());
   }
 
   async updateAndMonitorEditorSettings(editor, oldLanguageMode) {

@@ -5,15 +5,15 @@ describe('PaneContainer', () => {
   let confirm, params;
 
   beforeEach(() => {
-    confirm = spyOn(atom.applicationDelegate, 'confirm').andCallFake(
+    confirm = spyOn(atomium.applicationDelegate, 'confirm').andCallFake(
       (options, callback) => callback(0)
     );
     params = {
       location: 'center',
-      config: atom.config,
-      deserializerManager: atom.deserializers,
-      applicationDelegate: atom.applicationDelegate,
-      viewRegistry: atom.views
+      config: atomium.config,
+      deserializerManager: atomium.deserializers,
+      applicationDelegate: atomium.applicationDelegate,
+      viewRegistry: atomium.views
     };
   });
 
@@ -30,7 +30,7 @@ describe('PaneContainer', () => {
           return { deserializer: 'Item' };
         }
       }
-      atom.deserializers.add(Item);
+      atomium.deserializers.add(Item);
 
       containerA = new PaneContainer(params);
       pane1A = containerA.getActivePane();
@@ -44,7 +44,7 @@ describe('PaneContainer', () => {
       expect(pane3A.focused).toBe(true);
 
       const containerB = new PaneContainer(params);
-      containerB.deserialize(containerA.serialize(), atom.deserializers);
+      containerB.deserialize(containerA.serialize(), atomium.deserializers);
       const pane3B = containerB.getPanes()[2];
       expect(pane3B.focused).toBe(true);
     });
@@ -54,7 +54,7 @@ describe('PaneContainer', () => {
       expect(containerA.getActivePane()).toBe(pane3A);
 
       const containerB = new PaneContainer(params);
-      containerB.deserialize(containerA.serialize(), atom.deserializers);
+      containerB.deserialize(containerA.serialize(), atomium.deserializers);
       const pane3B = containerB.getPanes()[2];
       expect(containerB.getActivePane()).toBe(pane3B);
     });
@@ -64,7 +64,7 @@ describe('PaneContainer', () => {
       const state = containerA.serialize();
       state.activePaneId = -22;
       const containerB = new PaneContainer(params);
-      containerB.deserialize(state, atom.deserializers);
+      containerB.deserialize(state, atomium.deserializers);
       expect(containerB.getActivePane()).toBe(containerB.getPanes()[0]);
     });
 
@@ -77,7 +77,7 @@ describe('PaneContainer', () => {
         it('leaves the empty panes intact', () => {
           const state = containerA.serialize();
           const containerB = new PaneContainer(params);
-          containerB.deserialize(state, atom.deserializers);
+          containerB.deserialize(state, atomium.deserializers);
           const [leftPane, column] = containerB.getRoot().getChildren();
           const [topPane, bottomPane] = column.getChildren();
 
@@ -88,11 +88,11 @@ describe('PaneContainer', () => {
 
       describe("if the 'core.destroyEmptyPanes' config option is true", () =>
         it('removes empty panes on deserialization', () => {
-          atom.config.set('core.destroyEmptyPanes', true);
+          atomium.config.set('core.destroyEmptyPanes', true);
 
           const state = containerA.serialize();
           const containerB = new PaneContainer(params);
-          containerB.deserialize(state, atom.deserializers);
+          containerB.deserialize(state, atomium.deserializers);
           const [leftPane, rightPane] = containerB.getRoot().getChildren();
 
           expect(leftPane.getItems().length).toBe(1);

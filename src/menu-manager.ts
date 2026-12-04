@@ -18,12 +18,12 @@ const {Disposable} = require('event-kit');
 
 const MenuHelpers = require('./menu-helpers');
 
-const platformMenu = __guard__(__guard__(require('../package.json'), x1 => x1._atomMenu), x => x.menu);
+const platformMenu = __guard__(__guard__(require('../package.json'), x1 => x1._atomiumMenu), x => x.menu);
 
 // Extended: Provides a registry for menu items that you'd like to appear in the
 // application menu.
 //
-// An instance of this class is always available as the `atom.menu` global.
+// An instance of this class is always available as the `atomium.menu` global.
 //
 // ## Menu CSON Format
 //
@@ -91,7 +91,7 @@ module.exports =
   //
   // ## Examples
   // ```coffee
-  //   atom.menu.add [
+  //   atomium.menu.add [
   //     {
   //       label: 'Hello'
   //       submenu : [{label: 'World!', id: 'World!', command: 'hello:world'}]
@@ -144,7 +144,7 @@ module.exports =
       return false;
     }
 
-    // Simulate an atom-text-editor element attached to a atom-workspace element attached
+    // Simulate an atomium-text-editor element attached to a atomium-workspace element attached
     // to a body element that has the same classes as the current body element.
     if (this.testEditor == null) {
       // Use new document so that custom elements don't actually get created
@@ -153,14 +153,14 @@ module.exports =
       const testBody = testDocument.createElement('body');
       testBody.classList.add(...Array.from(this.classesForElement(document.body) || []));
 
-      const testWorkspace = testDocument.createElement('atom-workspace');
-      let workspaceClasses = this.classesForElement(document.body.querySelector('atom-workspace'));
+      const testWorkspace = testDocument.createElement('atomium-workspace');
+      let workspaceClasses = this.classesForElement(document.body.querySelector('atomium-workspace'));
       if (workspaceClasses.length === 0) { workspaceClasses = ['workspace']; }
       testWorkspace.classList.add(...Array.from(workspaceClasses || []));
 
       testBody.appendChild(testWorkspace);
 
-      this.testEditor = testDocument.createElement('atom-text-editor');
+      this.testEditor = testDocument.createElement('atomium-text-editor');
       this.testEditor.classList.add('editor');
       testWorkspace.appendChild(this.testEditor);
     }

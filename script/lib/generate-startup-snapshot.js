@@ -9,7 +9,7 @@ module.exports = function(packagedAppPath) {
   const snapshotScriptPath = path.join(CONFIG.buildOutputPath, 'startup.js');
   const coreModules = new Set([
     'electron',
-    'atom',
+    'atomium',
     'shell',
     'WNdb',
     'lapack',
@@ -26,7 +26,7 @@ module.exports = function(packagedAppPath) {
       'src',
       'initialize-application-window.js'
     ),
-    cachePath: path.join(CONFIG.atomHomeDirPath, 'snapshot-cache'),
+    cachePath: path.join(CONFIG.atomiumHomeDirPath, 'snapshot-cache'),
     auxiliaryData: CONFIG.snapshotAuxiliaryData,
     shouldExcludeModule: ({ requiringModulePath, requiredModulePath }) => {
       if (processedFiles > 0) {
@@ -126,7 +126,7 @@ module.exports = function(packagedAppPath) {
         requiredModuleRelativePath.endsWith(
           path.join('node_modules', 'parse5', 'lib', 'index.js')
         ) ||
-        requiredModuleRelativePath === path.join('..', 'exports', 'atom.js') ||
+        requiredModuleRelativePath === path.join('..', 'exports', 'atomium.js') ||
         requiredModuleRelativePath ===
           path.join('..', 'src', 'electron-shims.js') ||
         requiredModuleRelativePath ===
@@ -247,7 +247,7 @@ module.exports = function(packagedAppPath) {
           path.join(
             '..',
             'node_modules',
-            '@atom',
+            '@atomium',
             'fuzzy-native',
             'lib',
             'main.js'

@@ -1,1 +1,1 @@
-See https://flight-manual.atomium.app/hacking-atom/sections/contributing-to-official-atom-packages/
+See https://flight-manual.atomium.app/hacking-atomium/sections/contributing-to-official-atomium-packages/

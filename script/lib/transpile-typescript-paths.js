@@ -49,7 +49,7 @@ function transpileTypeScriptPath(tsPath) {
   const jsPath = tsPath.replace(/\.tsx?$/, '.js');
   fs.writeFileSync(
     jsPath,
-    CompileCache.addPathToCache(tsPath, CONFIG.atomHomeDirPath)
+    CompileCache.addPathToCache(tsPath, CONFIG.atomiumHomeDirPath)
   );
   fs.unlinkSync(tsPath);
 }

@@ -146,7 +146,7 @@ async function isValidGitDirectory(directory) {
   );
 }
 
-// Provider that conforms to the atom.repository-provider@0.1.0 service.
+// Provider that conforms to the atomium.repository-provider@0.1.0 service.
 class GitRepositoryProvider {
   constructor(project, config) {
     // Keys are real paths that end in `.git`.

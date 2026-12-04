@@ -4,6 +4,6 @@ module.exports =
 
   activate: ->
     @activateCallCount++
-    atom.workspace.addOpener (filePath) =>
-      if filePath is 'atom://fictitious'
+    atomium.workspace.addOpener (filePath) =>
+      if filePath is 'atomium://fictitious'
         @openerCount++

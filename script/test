@@ -48,7 +48,7 @@ const runApmInstall = require('./lib/run-apm-install');
 function assertExecutablePaths(executablePaths) {
   assert(
     executablePaths.length !== 0,
-    `No atom build found. Please run "script/build" and try again.`
+    `No atomium build found. Please run "script/build" and try again.`
   );
   assert(
     executablePaths.length === 1,
@@ -71,13 +71,13 @@ if (process.platform === 'darwin') {
   );
 } else if (process.platform === 'linux') {
   const executablePaths = glob.sync(
-    path.join(CONFIG.buildOutputPath, 'atom-*', 'atom')
+    path.join(CONFIG.buildOutputPath, 'atomium-*', 'atomium')
   );
   assertExecutablePaths(executablePaths);
   executablePath = executablePaths[0];
 } else if (process.platform === 'win32') {
   const executablePaths = glob.sync(
-    path.join(CONFIG.buildOutputPath, '**', 'atom*.exe')
+    path.join(CONFIG.buildOutputPath, '**', 'atomium*.exe')
   );
   assertExecutablePaths(executablePaths);
   executablePath = executablePaths[0];
@@ -86,8 +86,8 @@ if (process.platform === 'darwin') {
 }
 
 function prepareEnv(suiteName) {
-  const atomHomeDirPath = temp.mkdirSync(suiteName);
-  const env = Object.assign({}, process.env, { ATOM_HOME: atomHomeDirPath });
+  const atomiumHomeDirPath = temp.mkdirSync(suiteName);
+  const env = Object.assign({}, process.env, { ATOMIUM_HOME: atomiumHomeDirPath });
 
   if (process.env.TEST_JUNIT_XML_ROOT) {
     // Tell Jasmine to output this suite's results as a JUnit XML file to a subdirectory of the root, so that a
@@ -249,7 +249,7 @@ function runCoreMainProcessTests(callback) {
   }
 
   const testEnv = Object.assign({}, prepareEnv('core-main-process'), {
-    ATOM_GITHUB_INLINE_GIT_EXEC: 'true'
+    ATOMIUM_GITHUB_INLINE_GIT_EXEC: 'true'
   });
 
   console.log('##[command] Executing core main process tests'.bold.green);
@@ -295,8 +295,8 @@ function getPackageTestSuites() {
   // Build an array of functions, each running tests for a different bundled package
   const packageTestSuites = [];
   for (let packageName in CONFIG.appMetadata.packageDependencies) {
-    if (process.env.ATOM_PACKAGES_TO_TEST) {
-      const packagesToTest = process.env.ATOM_PACKAGES_TO_TEST.split(',').map(
+    if (process.env.ATOMIUM_PACKAGES_TO_TEST) {
+      const packagesToTest = process.env.ATOMIUM_PACKAGES_TO_TEST.split(',').map(
         pkg => pkg.trim()
       );
       if (!packagesToTest.includes(packageName)) continue;
@@ -332,7 +332,7 @@ function getPackageTestSuites() {
     packageTestSuites.push(function(callback) {
       const testEnv = prepareEnv(`bundled-package-${packageName}`);
       let finalize = () => null;
-      if (require(pkgJsonPath).atomTestRunner) {
+      if (require(pkgJsonPath).atomiumTestRunner) {
         console.log(
           `##[command] Installing test runner dependencies for ${packageName}`
             .bold.green
@@ -381,17 +381,17 @@ let testSuitesToRun = requestedTestSuites(process.platform);
 
 function requestedTestSuites(platform) {
   // env variable or argv options
-  let coreAll = process.env.ATOM_RUN_CORE_TESTS === 'true';
+  let coreAll = process.env.ATOMIUM_RUN_CORE_TESTS === 'true';
   let coreMain =
-    process.env.ATOM_RUN_CORE_MAIN_TESTS === 'true' || argv.coreMain;
+    process.env.ATOMIUM_RUN_CORE_MAIN_TESTS === 'true' || argv.coreMain;
   let coreRenderer =
-    argv.coreRenderer || process.env.ATOM_RUN_CORE_RENDER_TESTS === 'true';
-  let coreRenderer1 = process.env.ATOM_RUN_CORE_RENDER_TESTS === '1';
-  let coreRenderer2 = process.env.ATOM_RUN_CORE_RENDER_TESTS === '2';
+    argv.coreRenderer || process.env.ATOMIUM_RUN_CORE_RENDER_TESTS === 'true';
+  let coreRenderer1 = process.env.ATOMIUM_RUN_CORE_RENDER_TESTS === '1';
+  let coreRenderer2 = process.env.ATOMIUM_RUN_CORE_RENDER_TESTS === '2';
   let packageAll =
-    argv.package || process.env.ATOM_RUN_PACKAGE_TESTS === 'true';
-  let packages1 = process.env.ATOM_RUN_PACKAGE_TESTS === '1';
-  let packages2 = process.env.ATOM_RUN_PACKAGE_TESTS === '2';
+    argv.package || process.env.ATOMIUM_RUN_PACKAGE_TESTS === 'true';
+  let packages1 = process.env.ATOMIUM_RUN_PACKAGE_TESTS === '1';
+  let packages2 = process.env.ATOMIUM_RUN_PACKAGE_TESTS === '2';
   let benchmark = argv.coreBenchmark;
 
   // Operating system overrides:

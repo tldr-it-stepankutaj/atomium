@@ -6,13 +6,13 @@ const temp = require('temp').track();
 
 electron.app = {
   getName() {
-    return 'Atom';
+    return 'Atomium';
   },
   getVersion() {
     return '1.0.0';
   },
   getPath() {
-    return '/tmp/atom.exe';
+    return '/tmp/atomium.exe';
   }
 };
 
@@ -32,7 +32,7 @@ describe('Windows Squirrel Update', function() {
 
   beforeEach(function() {
     // Prevent the actual home directory from being manipulated
-    tempHomeDirectory = temp.mkdirSync('atom-temp-home-');
+    tempHomeDirectory = temp.mkdirSync('atomium-temp-home-');
     spyOn(fs, 'getHomeDirectory').andReturn(tempHomeDirectory);
 
     // Prevent any spawned command from actually running and affecting the host
@@ -112,7 +112,7 @@ describe('Windows Squirrel Update', function() {
     let desktopShortcutPath = '/non/existing/path';
 
     beforeEach(function() {
-      desktopShortcutPath = path.join(tempHomeDirectory, 'Desktop', 'Atom.lnk');
+      desktopShortcutPath = path.join(tempHomeDirectory, 'Desktop', 'Atomium.lnk');
 
       jasmine.unspy(Spawner, 'spawn');
       spyOn(Spawner, 'spawn').andCallFake(function(command, args, callback) {

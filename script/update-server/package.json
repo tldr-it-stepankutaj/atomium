@@ -1,5 +1,5 @@
 {
-  "name": "atom-test-update-server",
+  "name": "atomium-test-update-server",
   "version": "0.1.0",
   "private": true,
   "description": "A test update server that replicates the one on atomium.app",

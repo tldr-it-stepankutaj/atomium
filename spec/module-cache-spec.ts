@@ -28,8 +28,8 @@ describe('ModuleCache', function() {
   });
 
   it('resolves relative core paths without hitting the filesystem', function() {
-    ModuleCache.add(atom.getLoadSettings().resourcePath, {
-      _atomModuleCache: {
+    ModuleCache.add(atomium.getLoadSettings().resourcePath, {
+      _atomiumModuleCache: {
         extensions: {
           '.json': [path.join('spec', 'fixtures', 'module-cache', 'file.json')]
         }
@@ -40,9 +40,9 @@ describe('ModuleCache', function() {
   });
 
   it('resolves module paths when a compatible version is provided by core', function() {
-    const packagePath = fs.realpathSync(temp.mkdirSync('atom-package'));
+    const packagePath = fs.realpathSync(temp.mkdirSync('atomium-package'));
     ModuleCache.add(packagePath, {
-      _atomModuleCache: {
+      _atomiumModuleCache: {
         folders: [
           {
             paths: [''],
@@ -53,8 +53,8 @@ describe('ModuleCache', function() {
         ]
       }
     });
-    ModuleCache.add(atom.getLoadSettings().resourcePath, {
-      _atomModuleCache: {
+    ModuleCache.add(atomium.getLoadSettings().resourcePath, {
+      _atomiumModuleCache: {
         dependencies: [
           {
             name: 'underscore-plus',
@@ -85,9 +85,9 @@ exports.load = function() { require('underscore-plus'); };\
   });
 
   it('does not resolve module paths when no compatible version is provided by core', function() {
-    const packagePath = fs.realpathSync(temp.mkdirSync('atom-package'));
+    const packagePath = fs.realpathSync(temp.mkdirSync('atomium-package'));
     ModuleCache.add(packagePath, {
-      _atomModuleCache: {
+      _atomiumModuleCache: {
         folders: [
           {
             paths: [''],
@@ -98,8 +98,8 @@ exports.load = function() { require('underscore-plus'); };\
         ]
       }
     });
-    ModuleCache.add(atom.getLoadSettings().resourcePath, {
-      _atomModuleCache: {
+    ModuleCache.add(atomium.getLoadSettings().resourcePath, {
+      _atomiumModuleCache: {
         dependencies: [
           {
             name: 'underscore-plus',

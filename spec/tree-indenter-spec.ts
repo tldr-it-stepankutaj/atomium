@@ -51,11 +51,11 @@ describe('TreeIndenter', () => {
   let languageMode, treeIndenter;
 
   beforeEach(async () => {
-    editor = await atom.workspace.open('');
+    editor = await atomium.workspace.open('');
     buffer = editor.getBuffer();
     editor.displayLayer.reset({ foldCharacter: '…' });
 
-    grammar = new TreeSitterGrammar(atom.grammars, jsGrammarPath, {
+    grammar = new TreeSitterGrammar(atomium.grammars, jsGrammarPath, {
       parser: 'tree-sitter-javascript'
     });
   });

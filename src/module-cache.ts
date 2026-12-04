@@ -179,7 +179,7 @@ function loadExtensions(modulePath, rootPath, rootMetadata, moduleCache) {
   function onDirectory(childPath) {
     // Don't include extensions from bundled packages
     // These are generated and stored in the package's own metadata cache
-    if (rootMetadata.name === 'atom') {
+    if (rootMetadata.name === 'atomium') {
       const parentPath = path.dirname(childPath);
       if (parentPath === nodeModulesPath) {
         const packageName = path.basename(childPath);
@@ -274,14 +274,16 @@ function registerBuiltins(devMode) {
     !cache.resourcePath.startsWith(`${process.resourcesPath}${path.sep}`)
   ) {
     const fs = require('fs-plus');
-    const atomJsPath = path.join(cache.resourcePath, 'exports', 'atom.js');
-    if (fs.isFileSync(atomJsPath)) {
-      cache.builtins.atom = atomJsPath;
+    const atomiumJsPath = path.join(cache.resourcePath, 'exports', 'atomium.js');
+    if (fs.isFileSync(atomiumJsPath)) {
+      cache.builtins.atomium = atomiumJsPath;
     }
   }
-  if (cache.builtins.atom == null) {
-    cache.builtins.atom = path.join(cache.resourcePath, 'exports', 'atom.js');
+  if (cache.builtins.atomium == null) {
+    cache.builtins.atomium = path.join(cache.resourcePath, 'exports', 'atomium.js');
   }
+  // Legacy alias: third-party dependencies (e.g. atom-select-list) still do require('atom').
+  cache.builtins.atom = cache.builtins.atomium;
 }
 
 exports.create = function(modulePath) {
@@ -302,7 +304,7 @@ exports.create = function(modulePath) {
   loadFolderCompatibility(modulePath, modulePath, metadata, moduleCache);
   loadExtensions(modulePath, modulePath, metadata, moduleCache);
 
-  metadata._atomModuleCache = moduleCache;
+  metadata._atomiumModuleCache = moduleCache;
   fs.writeFileSync(metadataPath, JSON.stringify(metadata, null, 2));
 };
 
@@ -336,7 +338,7 @@ exports.add = function(directoryPath, metadata) {
     }
   }
 
-  const cacheToAdd = metadata && metadata._atomModuleCache;
+  const cacheToAdd = metadata && metadata._atomiumModuleCache;
   if (!cacheToAdd) return;
 
   for (const dependency of cacheToAdd.dependencies || []) {

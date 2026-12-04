@@ -10,7 +10,7 @@ describe('TextEditorElement', () => {
     // Force scrollbars to be visible regardless of local system configuration
     const scrollbarStyle = document.createElement('style');
     scrollbarStyle.textContent =
-      'atom-text-editor ::-webkit-scrollbar { -webkit-appearance: none }';
+      'atomium-text-editor ::-webkit-scrollbar { -webkit-appearance: none }';
     jasmine.attachToDOM(scrollbarStyle);
   });
 
@@ -22,7 +22,7 @@ describe('TextEditorElement', () => {
   }
 
   it("honors the 'mini' attribute", () => {
-    jasmineContent.innerHTML = '<atom-text-editor mini>';
+    jasmineContent.innerHTML = '<atomium-text-editor mini>';
     const element = jasmineContent.firstChild;
     expect(element.getModel().isMini()).toBe(true);
 
@@ -36,13 +36,13 @@ describe('TextEditorElement', () => {
 
   it('sets the editor to mini if the model is accessed prior to attaching the element', () => {
     const parent = document.createElement('div');
-    parent.innerHTML = '<atom-text-editor mini>';
+    parent.innerHTML = '<atomium-text-editor mini>';
     const element = parent.firstChild;
     expect(element.getModel().isMini()).toBe(true);
   });
 
   it("honors the 'placeholder-text' attribute", () => {
-    jasmineContent.innerHTML = "<atom-text-editor placeholder-text='testing'>";
+    jasmineContent.innerHTML = "<atomium-text-editor placeholder-text='testing'>";
     const element = jasmineContent.firstChild;
     expect(element.getModel().getPlaceholderText()).toBe('testing');
 
@@ -60,7 +60,7 @@ describe('TextEditorElement', () => {
   });
 
   it("honors the 'gutter-hidden' attribute", () => {
-    jasmineContent.innerHTML = '<atom-text-editor gutter-hidden>';
+    jasmineContent.innerHTML = '<atomium-text-editor gutter-hidden>';
     const element = jasmineContent.firstChild;
     expect(element.getModel().isLineNumberGutterVisible()).toBe(false);
 
@@ -72,7 +72,7 @@ describe('TextEditorElement', () => {
   });
 
   it("honors the 'readonly' attribute", async function() {
-    jasmineContent.innerHTML = '<atom-text-editor readonly>';
+    jasmineContent.innerHTML = '<atomium-text-editor readonly>';
     const element = jasmineContent.firstChild;
 
     expect(element.getComponent().isInputEnabled()).toBe(false);
@@ -85,21 +85,21 @@ describe('TextEditorElement', () => {
   });
 
   it('honors the text content', () => {
-    jasmineContent.innerHTML = '<atom-text-editor>testing</atom-text-editor>';
+    jasmineContent.innerHTML = '<atomium-text-editor>testing</atomium-text-editor>';
     const element = jasmineContent.firstChild;
     expect(element.getModel().getText()).toBe('testing');
   });
 
   describe('tabIndex', () => {
     it('uses a default value of -1', () => {
-      jasmineContent.innerHTML = '<atom-text-editor />';
+      jasmineContent.innerHTML = '<atomium-text-editor />';
       const element = jasmineContent.firstChild;
       expect(element.tabIndex).toBe(-1);
       expect(element.querySelector('input').tabIndex).toBe(-1);
     });
 
     it('uses the custom value when given', () => {
-      jasmineContent.innerHTML = '<atom-text-editor tabIndex="42" />';
+      jasmineContent.innerHTML = '<atomium-text-editor tabIndex="42" />';
       const element = jasmineContent.firstChild;
       expect(element.tabIndex).toBe(-1);
       expect(element.querySelector('input').tabIndex).toBe(42);
@@ -110,7 +110,7 @@ describe('TextEditorElement', () => {
     it("adds the 'mini' attribute if .isMini() returns true on the model", async () => {
       const element = buildTextEditorElement();
       element.getModel().update({ mini: true });
-      await atom.views.getNextUpdatePromise();
+      await atomium.views.getNextUpdatePromise();
       expect(element.hasAttribute('mini')).toBe(true);
     }));
 

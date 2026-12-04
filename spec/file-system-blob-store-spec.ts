@@ -8,7 +8,7 @@ describe('FileSystemBlobStore', function() {
   let [storageDirectory, blobStore] = [];
 
   beforeEach(function() {
-    storageDirectory = temp.path('atom-spec-filesystemblobstore');
+    storageDirectory = temp.path('atomium-spec-filesystemblobstore');
     blobStore = FileSystemBlobStore.load(storageDirectory);
   });
 

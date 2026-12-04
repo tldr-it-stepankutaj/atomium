@@ -1,4 +1,4 @@
-const { TextEditor, TextBuffer } = require('atom');
+const { TextEditor, TextBuffer } = require('atomium');
 
 const MIN_SIZE_IN_KB = 0 * 1024;
 const MAX_SIZE_IN_KB = 10 * 1024;
@@ -11,12 +11,12 @@ const TEXT = LINE_TEXT.repeat(
 module.exports = async ({ test }) => {
   const data = [];
 
-  document.body.appendChild(atom.workspace.getElement());
+  document.body.appendChild(atomium.workspace.getElement());
 
-  atom.packages.loadPackages();
-  await atom.packages.activate();
+  atomium.packages.loadPackages();
+  await atomium.packages.activate();
 
-  for (let pane of atom.workspace.getPanes()) {
+  for (let pane of atomium.workspace.getPanes()) {
     pane.destroy();
   }
 
@@ -35,8 +35,8 @@ module.exports = async ({ test }) => {
       autoHeight: false,
       largeFileMode: true
     });
-    atom.grammars.autoAssignLanguageMode(buffer);
-    atom.workspace.getActivePane().activateItem(editor);
+    atomium.grammars.autoAssignLanguageMode(buffer);
+    atomium.workspace.getActivePane().activateItem(editor);
     let t1 = window.performance.now();
 
     data.push({
@@ -90,7 +90,7 @@ module.exports = async ({ test }) => {
     await timeout(10000);
   }
 
-  atom.workspace.getElement().remove();
+  atomium.workspace.getElement().remove();
 
   return data;
 };

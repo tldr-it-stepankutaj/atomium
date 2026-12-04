@@ -73,7 +73,7 @@ class PanelContainerElement extends HTMLElement {
           // on activation. If there aren't any tabbable elements,
           // give focus to the panel element itself
           fallbackFocus: panelElement,
-          // closing is handled by core Atom commands and this already deactivates
+          // closing is handled by core Atomium commands and this already deactivates
           // on visibility changes
           escapeDeactivates: false,
           delayInitialFocus: false
@@ -113,10 +113,10 @@ class PanelContainerElement extends HTMLElement {
   }
 }
 
-window.customElements.define('atom-panel-container', PanelContainerElement);
+window.customElements.define('atomium-panel-container', PanelContainerElement);
 
 function createPanelContainerElement() {
-  return document.createElement('atom-panel-container');
+  return document.createElement('atomium-panel-container');
 }
 
 module.exports = {

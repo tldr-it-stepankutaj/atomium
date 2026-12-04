@@ -5,7 +5,7 @@ const { debounce } = require('underscore-plus');
 
 // Handles low-level events related to the `window`.
 module.exports = class WindowEventHandler {
-  constructor({ atomEnvironment, applicationDelegate }) {
+  constructor({ atomiumEnvironment, applicationDelegate }) {
     this.handleDocumentKeyEvent = this.handleDocumentKeyEvent.bind(this);
     this.handleFocusNext = this.handleFocusNext.bind(this);
     this.handleFocusPrevious = this.handleFocusPrevious.bind(this);
@@ -25,7 +25,7 @@ module.exports = class WindowEventHandler {
     this.handleWindowToggleMenuBar = this.handleWindowToggleMenuBar.bind(this);
     this.handleLinkClick = this.handleLinkClick.bind(this);
     this.handleDocumentContextmenu = this.handleDocumentContextmenu.bind(this);
-    this.atomEnvironment = atomEnvironment;
+    this.atomiumEnvironment = atomiumEnvironment;
     this.applicationDelegate = applicationDelegate;
     this.reloadRequested = false;
     this.subscriptions = new CompositeDisposable();
@@ -37,7 +37,7 @@ module.exports = class WindowEventHandler {
     this.window = window;
     this.document = document;
     this.subscriptions.add(
-      this.atomEnvironment.commands.add(this.window, {
+      this.atomiumEnvironment.commands.add(this.window, {
         'window:toggle-full-screen': this.handleWindowToggleFullScreen,
         'window:close': this.handleWindowClose,
         'window:reload': this.handleWindowReload,
@@ -47,14 +47,14 @@ module.exports = class WindowEventHandler {
 
     if (['win32', 'linux'].includes(process.platform)) {
       this.subscriptions.add(
-        this.atomEnvironment.commands.add(this.window, {
+        this.atomiumEnvironment.commands.add(this.window, {
           'window:toggle-menu-bar': this.handleWindowToggleMenuBar
         })
       );
     }
 
     this.subscriptions.add(
-      this.atomEnvironment.commands.add(this.document, {
+      this.atomiumEnvironment.commands.add(this.document, {
         'core:focus-next': this.handleFocusNext,
         'core:focus-previous': this.handleFocusPrevious
       })
@@ -110,7 +110,7 @@ module.exports = class WindowEventHandler {
   handleNativeKeybindings() {
     const bindCommandToAction = (command, action) => {
       this.subscriptions.add(
-        this.atomEnvironment.commands.add(
+        this.atomiumEnvironment.commands.add(
           '.native-key-bindings',
           command,
           event =>
@@ -151,7 +151,7 @@ module.exports = class WindowEventHandler {
   }
 
   handleDocumentKeyEvent(event) {
-    this.atomEnvironment.keymaps.handleKeyboardEvent(event);
+    this.atomiumEnvironment.keymaps.handleKeyboardEvent(event);
     event.stopImmediatePropagation();
   }
 
@@ -242,11 +242,11 @@ module.exports = class WindowEventHandler {
 
   handleWindowBlur() {
     this.document.body.classList.add('is-blurred');
-    this.atomEnvironment.storeWindowDimensions();
+    this.atomiumEnvironment.storeWindowDimensions();
   }
 
   handleWindowResize() {
-    this.atomEnvironment.storeWindowDimensions();
+    this.atomiumEnvironment.storeWindowDimensions();
   }
 
   handleEnterFullScreen() {
@@ -260,44 +260,44 @@ module.exports = class WindowEventHandler {
   handleWindowBeforeunload(event) {
     if (
       !this.reloadRequested &&
-      !this.atomEnvironment.inSpecMode() &&
-      this.atomEnvironment.getCurrentWindow().isFocused()
+      !this.atomiumEnvironment.inSpecMode() &&
+      this.atomiumEnvironment.getCurrentWindow().isFocused()
     ) {
-      this.atomEnvironment.hide();
+      this.atomiumEnvironment.hide();
     }
     this.reloadRequested = false;
-    this.atomEnvironment.storeWindowDimensions();
-    this.atomEnvironment.unloadEditorWindow();
-    this.atomEnvironment.destroy();
+    this.atomiumEnvironment.storeWindowDimensions();
+    this.atomiumEnvironment.unloadEditorWindow();
+    this.atomiumEnvironment.destroy();
   }
 
   handleWindowToggleFullScreen() {
-    this.atomEnvironment.toggleFullScreen();
+    this.atomiumEnvironment.toggleFullScreen();
   }
 
   handleWindowClose() {
-    this.atomEnvironment.close();
+    this.atomiumEnvironment.close();
   }
 
   handleWindowReload() {
     this.reloadRequested = true;
-    this.atomEnvironment.reload();
+    this.atomiumEnvironment.reload();
   }
 
   handleWindowToggleDevTools() {
-    this.atomEnvironment.toggleDevTools();
+    this.atomiumEnvironment.toggleDevTools();
   }
 
   handleWindowToggleMenuBar() {
-    this.atomEnvironment.config.set(
+    this.atomiumEnvironment.config.set(
       'core.autoHideMenuBar',
-      !this.atomEnvironment.config.get('core.autoHideMenuBar')
+      !this.atomiumEnvironment.config.get('core.autoHideMenuBar')
     );
 
-    if (this.atomEnvironment.config.get('core.autoHideMenuBar')) {
+    if (this.atomiumEnvironment.config.get('core.autoHideMenuBar')) {
       const detail =
         'To toggle, press the Alt key or execute the window:toggle-menu-bar command';
-      this.atomEnvironment.notifications.addInfo('Menu bar hidden', { detail });
+      this.atomiumEnvironment.notifications.addInfo('Menu bar hidden', { detail });
     }
   }
 
@@ -307,8 +307,8 @@ module.exports = class WindowEventHandler {
     if (uri && uri[0] !== '#') {
       if (/^https?:\/\//.test(uri)) {
         this.applicationDelegate.openExternal(uri);
-      } else if (uri.startsWith('atom://')) {
-        this.atomEnvironment.uriHandlerRegistry.handleURI(uri);
+      } else if (uri.startsWith('atomium://')) {
+        this.atomiumEnvironment.uriHandlerRegistry.handleURI(uri);
       }
     }
   }
@@ -320,6 +320,6 @@ module.exports = class WindowEventHandler {
 
   handleDocumentContextmenu(event) {
     event.preventDefault();
-    this.atomEnvironment.contextMenu.showForEvent(event);
+    this.atomiumEnvironment.contextMenu.showForEvent(event);
   }
 };

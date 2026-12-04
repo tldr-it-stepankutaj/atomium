@@ -3,14 +3,14 @@ const { Disposable } = require('event-kit');
 
 // Extended: Manages the deserializers used for serialized state
 //
-// An instance of this class is always available as the `atom.deserializers`
+// An instance of this class is always available as the `atomium.deserializers`
 // global.
 //
 // ## Examples
 //
 // ```coffee
 // class MyPackageView extends View
-//   atom.deserializers.add(this)
+//   atomium.deserializers.add(this)
 //
 //   @deserialize: (state) ->
 //     new MyPackageView(state)
@@ -21,8 +21,8 @@ const { Disposable } = require('event-kit');
 //     @state
 // ```
 module.exports = class DeserializerManager {
-  constructor(atomEnvironment) {
-    this.atomEnvironment = atomEnvironment;
+  constructor(atomiumEnvironment) {
+    this.atomiumEnvironment = atomiumEnvironment;
     this.deserializers = {};
   }
 
@@ -33,8 +33,8 @@ module.exports = class DeserializerManager {
   //   common approach is to register a *constructor* as the deserializer for its
   //   instances by adding a `.deserialize()` class method. When your method is
   //   called, it will be passed serialized state as the first argument and the
-  //   {AtomEnvironment} object as the second argument, which is useful if you
-  //   wish to avoid referencing the `atom` global.
+  //   {AtomiumEnvironment} object as the second argument, which is useful if you
+  //   wish to avoid referencing the `atomium` global.
   add(...deserializers) {
     for (let i = 0; i < deserializers.length; i++) {
       let deserializer = deserializers[i];
@@ -73,7 +73,7 @@ module.exports = class DeserializerManager {
       ) {
         return;
       }
-      return deserializer.deserialize(state, this.atomEnvironment);
+      return deserializer.deserialize(state, this.atomiumEnvironment);
     } else {
       return console.warn('No deserializer found for', state);
     }

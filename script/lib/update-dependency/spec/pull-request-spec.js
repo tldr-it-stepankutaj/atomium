@@ -6,7 +6,7 @@ const searchResponse = require('./fixtures/search-response.json');
 describe('Pull Request', () => {
   it('Should create a pull request', async () => {
     const scope = nock('https://api.github.com')
-      .post('/repos/atom/atom/pulls', {
+      .post('/repos/atomium/atomium/pulls', {
         title: '⬆️ octocat@2.0.0',
         body: 'Bumps octocat from 1.0.0 to 2.0.0',
         head: 'octocat-2.0.0',
@@ -33,8 +33,8 @@ describe('Pull Request', () => {
       .query({
         q:
           'octocat type:pr octocat@2.0.0 in:title repo:atom/atom head:octocat-2.0.0 state:open',
-        owner: 'atom',
-        repo: 'atom'
+        owner: 'atomium',
+        repo: 'atomium'
       })
       .reply(200, searchResponse);
 

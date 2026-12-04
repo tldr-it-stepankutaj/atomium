@@ -3,7 +3,7 @@ const { Emitter, CompositeDisposable } = require('event-kit');
 
 // Extended: History manager for remembering which projects have been opened.
 //
-// An instance of this class is always available as the `atom.history` global.
+// An instance of this class is always available as the `atomium.history` global.
 //
 // The project history is used to enable the 'Reopen Project' menu.
 class HistoryManager {
@@ -14,7 +14,7 @@ class HistoryManager {
     this.disposables = new CompositeDisposable();
     this.disposables.add(
       commands.add(
-        'atom-workspace',
+        'atomium-workspace',
         { 'application:clear-project-history': this.clearProjects.bind(this) },
         false
       )

@@ -52,7 +52,7 @@ module.exports = class ReopenProjectListView {
   attach() {
     this.previouslyFocusedElement = document.activeElement;
     if (this.panel == null) {
-      this.panel = atom.workspace.addModalPanel({ item: this });
+      this.panel = atomium.workspace.addModalPanel({ item: this });
     }
     this.selectListView.focus();
     this.selectListView.reset();
@@ -63,8 +63,8 @@ module.exports = class ReopenProjectListView {
       this.cancel();
     } else {
       this.currentProjectName =
-        atom.project != null ? this.makeName(atom.project.getPaths()) : null;
-      const projects = atom.history
+        atomium.project != null ? this.makeName(atomium.project.getPaths()) : null;
+      const projects = atomium.history
         .getProjects()
         .map(p => ({ name: this.makeName(p.paths), value: p.paths }));
       await this.selectListView.update({ items: projects });

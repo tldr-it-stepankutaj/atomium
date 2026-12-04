@@ -67,7 +67,7 @@ module.exports = function() {
       const lessCache = new LessCache({
         cacheDir: cacheDirPath,
         fallbackDir: path.join(
-          CONFIG.atomHomeDirPath,
+          CONFIG.atomiumHomeDirPath,
           'compile-cache',
           'prebuild-less',
           LESS_CACHE_VERSION
@@ -196,7 +196,7 @@ module.exports = function() {
     path.join(
       CONFIG.intermediateAppPath,
       'node_modules',
-      'atom-ui',
+      'atomium-ui',
       '**',
       '*.less'
     )

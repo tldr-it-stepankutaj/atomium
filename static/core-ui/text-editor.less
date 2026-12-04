@@ -8,7 +8,7 @@
   --editor-font-family: Menlo, Consolas, 'DejaVu Sans Mono', monospace;
 }
 
-atom-text-editor {
+atomium-text-editor {
   contain: @contain_except_size;
   display: flex;
   cursor: text;
@@ -155,12 +155,12 @@ atom-text-editor {
     opacity: 0;
   }
 
-  // Atom manages the selection independent of Blink / the OS. We never want a
+  // Atomium manages the selection independent of Blink / the OS. We never want a
   // native selection.
   user-select: none;
 }
 
-atom-text-editor[mini] {
+atomium-text-editor[mini] {
   contain: @contain_except_size;
   font-size: @input-font-size;
   line-height: @component-line-height;
@@ -168,7 +168,7 @@ atom-text-editor[mini] {
   overflow: auto;
 }
 
-atom-overlay {
+atomium-overlay {
   contain: @contain_except_size_paint;
   position: fixed;
   display: block;

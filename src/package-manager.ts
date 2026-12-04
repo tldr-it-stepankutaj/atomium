@@ -13,9 +13,9 @@ const ThemePackage = require('./theme-package');
 const ModuleCache = require('./module-cache');
 const packageJSON = require('../package.json');
 
-// Extended: Package manager for coordinating the lifecycle of Atom packages.
+// Extended: Package manager for coordinating the lifecycle of Atomium packages.
 //
-// An instance of this class is always available as the `atom.packages` global.
+// An instance of this class is always available as the `atomium.packages` global.
 //
 // Packages can be loaded, activated, and deactivated, and unloaded:
 //  * Loading a package reads and parses the package's metadata and resources
@@ -48,7 +48,7 @@ module.exports = class PackageManager {
     this.deferredActivationHooks = [];
     this.triggeredActivationHooks = new Set();
     this.packagesCache =
-      packageJSON._atomPackages != null ? packageJSON._atomPackages : {};
+      packageJSON._atomiumPackages != null ? packageJSON._atomiumPackages : {};
     this.packageDependencies =
       packageJSON.packageDependencies != null
         ? packageJSON.packageDependencies
@@ -65,7 +65,7 @@ module.exports = class PackageManager {
     this.serviceHub = new ServiceHub();
 
     this.packageActivators = [];
-    this.registerPackageActivator(this, ['atom', 'textmate']);
+    this.registerPackageActivator(this, ['atomium', 'textmate']);
   }
 
   initialize(params) {
@@ -101,7 +101,7 @@ module.exports = class PackageManager {
     this.preloadedPackages = {};
     this.packageStates = {};
     this.packagesCache =
-      packageJSON._atomPackages != null ? packageJSON._atomPackages : {};
+      packageJSON._atomiumPackages != null ? packageJSON._atomiumPackages : {};
     this.packageDependencies =
       packageJSON.packageDependencies != null
         ? packageJSON.packageDependencies
@@ -190,7 +190,7 @@ module.exports = class PackageManager {
   //
   // Return a {String} file path to apm.
   getApmPath() {
-    const configPath = atom.config.get('core.apmPath');
+    const configPath = atomium.config.get('core.apmPath');
     if (configPath || this.apmPath) {
       return configPath || this.apmPath;
     }
@@ -237,14 +237,14 @@ module.exports = class PackageManager {
     }
 
     packagePath = path.join(this.resourcePath, 'node_modules', name);
-    if (this.hasAtomEngine(packagePath)) {
+    if (this.hasAtomiumEngine(packagePath)) {
       return packagePath;
     }
 
     return null;
   }
 
-  // Public: Is the package with the given name bundled with Atom?
+  // Public: Is the package with the given name bundled with Atomium?
   //
   // * `name` - The {String} package name.
   //
@@ -358,7 +358,7 @@ module.exports = class PackageManager {
 
   // Get packages for a certain package type
   //
-  // * `types` an {Array} of {String}s like ['atom', 'textmate'].
+  // * `types` an {Array} of {String}s like ['atomium', 'textmate'].
   getLoadedPackagesForTypes(types) {
     return this.getLoadedPackages().filter(p => types.includes(p.getType()));
   }
@@ -478,12 +478,12 @@ module.exports = class PackageManager {
     return this.packageDependencies;
   }
 
-  hasAtomEngine(packagePath) {
+  hasAtomiumEngine(packagePath) {
     const metadata = this.loadPackageMetadata(packagePath, true);
     return (
       metadata != null &&
       metadata.engines != null &&
-      metadata.engines.atom != null
+      metadata.engines.atomium != null
     );
   }
 
@@ -618,9 +618,9 @@ module.exports = class PackageManager {
   }
 
   loadPackages() {
-    // Ensure atom exports is already in the require cache so the load time
-    // of the first package isn't skewed by being the first to require atom
-    require('../exports/atom');
+    // Ensure atomium exports is already in the require cache so the load time
+    // of the first package isn't skewed by being the first to require atomium
+    require('../exports/atomium');
 
     const disabledPackageNames = new Set(
       this.config.get('core.disabledPackages')

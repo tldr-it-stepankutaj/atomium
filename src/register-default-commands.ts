@@ -12,7 +12,7 @@ const Grim = require('grim');
 
 module.exports = function({commandRegistry, commandInstaller, config, notificationManager, project, clipboard}) {
   commandRegistry.add(
-    'atom-workspace',
+    'atomium-workspace',
     {
       'pane:show-next-recently-used-item'() { return this.getModel().getActivePane().activateNextRecentlyUsedItem(); },
       'pane:show-previous-recently-used-item'() { return this.getModel().getActivePane().activatePreviousRecentlyUsedItem(); },
@@ -45,22 +45,22 @@ module.exports = function({commandRegistry, commandInstaller, config, notificati
       'application:new-file'() { return ipcRenderer.send('command', 'application:new-file'); },
       'application:open'() {
         let left;
-        const defaultPath = (left = __guard__(atom.workspace.getActiveTextEditor(), x => x.getPath())) != null ? left : __guard__(atom.project.getPaths(), x1 => x1[0]);
+        const defaultPath = (left = __guard__(atomium.workspace.getActiveTextEditor(), x => x.getPath())) != null ? left : __guard__(atomium.project.getPaths(), x1 => x1[0]);
         return ipcRenderer.send('open-chosen-any', defaultPath);
       },
       'application:open-file'() {
         let left;
-        const defaultPath = (left = __guard__(atom.workspace.getActiveTextEditor(), x => x.getPath())) != null ? left : __guard__(atom.project.getPaths(), x1 => x1[0]);
+        const defaultPath = (left = __guard__(atomium.workspace.getActiveTextEditor(), x => x.getPath())) != null ? left : __guard__(atomium.project.getPaths(), x1 => x1[0]);
         return ipcRenderer.send('open-chosen-file', defaultPath);
       },
       'application:open-folder'() {
         let left;
-        const defaultPath = (left = __guard__(atom.workspace.getActiveTextEditor(), x => x.getPath())) != null ? left : __guard__(atom.project.getPaths(), x1 => x1[0]);
+        const defaultPath = (left = __guard__(atomium.workspace.getActiveTextEditor(), x => x.getPath())) != null ? left : __guard__(atomium.project.getPaths(), x1 => x1[0]);
         return ipcRenderer.send('open-chosen-folder', defaultPath);
       },
       'application:open-dev'() { return ipcRenderer.send('command', 'application:open-dev'); },
       'application:open-safe'() { return ipcRenderer.send('command', 'application:open-safe'); },
-      'application:add-project-folder'() { return atom.addProjectFolder(); },
+      'application:add-project-folder'() { return atomium.addProjectFolder(); },
       'application:minimize'() { return ipcRenderer.send('command', 'application:minimize'); },
       'application:zoom'() { return ipcRenderer.send('command', 'application:zoom'); },
       'application:bring-all-windows-to-front'() { return ipcRenderer.send('command', 'application:bring-all-windows-to-front'); },
@@ -104,7 +104,7 @@ module.exports = function({commandRegistry, commandInstaller, config, notificati
 
   if (process.platform === 'darwin') {
     commandRegistry.add(
-      'atom-workspace',
+      'atomium-workspace',
       'window:install-shell-commands',
       (() => commandInstaller.installShellCommandsInteractively()),
       false
@@ -112,7 +112,7 @@ module.exports = function({commandRegistry, commandInstaller, config, notificati
   }
 
   commandRegistry.add(
-    'atom-pane',
+    'atomium-pane',
     {
       'pane:save-items'() { return this.getModel().saveItems(); },
       'pane:split-left'() { return this.getModel().splitLeft(); },
@@ -136,7 +136,7 @@ module.exports = function({commandRegistry, commandInstaller, config, notificati
   );
 
   commandRegistry.add(
-    'atom-text-editor',
+    'atomium-text-editor',
     stopEventPropagation({
       'core:move-left'() { return this.moveLeft(); },
       'core:move-right'() { return this.moveRight(); },
@@ -181,7 +181,7 @@ module.exports = function({commandRegistry, commandInstaller, config, notificati
   );
 
   commandRegistry.add(
-    'atom-text-editor:not([readonly])',
+    'atomium-text-editor:not([readonly])',
     stopEventPropagation({
       'core:undo'() { return this.undo(); },
       'core:redo'() { return this.redo(); }
@@ -190,7 +190,7 @@ module.exports = function({commandRegistry, commandInstaller, config, notificati
   );
 
   commandRegistry.add(
-    'atom-text-editor',
+    'atomium-text-editor',
     stopEventPropagationAndGroupUndo(
       config,
       {
@@ -202,7 +202,7 @@ module.exports = function({commandRegistry, commandInstaller, config, notificati
   );
 
   commandRegistry.add(
-    'atom-text-editor:not([readonly])',
+    'atomium-text-editor:not([readonly])',
     stopEventPropagationAndGroupUndo(
       config,
       {
@@ -235,7 +235,7 @@ module.exports = function({commandRegistry, commandInstaller, config, notificati
   );
 
   commandRegistry.add(
-    'atom-text-editor:not([mini])',
+    'atomium-text-editor:not([mini])',
     stopEventPropagation({
       'core:move-up'() { return this.moveUp(); },
       'core:move-down'() { return this.moveDown(); },
@@ -311,7 +311,7 @@ module.exports = function({commandRegistry, commandInstaller, config, notificati
   );
 
   return commandRegistry.add(
-    'atom-text-editor:not([mini]):not([readonly])',
+    'atomium-text-editor:not([mini]):not([readonly])',
     stopEventPropagationAndGroupUndo(
       config,
       {
@@ -323,7 +323,7 @@ module.exports = function({commandRegistry, commandInstaller, config, notificati
         'editor:newline-below'() { return this.insertNewlineBelow(); },
         'editor:newline-above'() { return this.insertNewlineAbove(); },
         'editor:toggle-line-comments'() { return this.toggleLineCommentsInSelection(); },
-        'editor:checkout-head-revision'() { return atom.workspace.checkoutHeadRevision(this); },
+        'editor:checkout-head-revision'() { return atomium.workspace.checkoutHeadRevision(this); },
         'editor:move-line-up'() { return this.moveLineUp(); },
         'editor:move-line-down'() { return this.moveLineDown(); },
         'editor:move-selection-left'() { return this.moveSelectionLeft(); },

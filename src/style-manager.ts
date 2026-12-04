@@ -8,10 +8,10 @@ const selectorParser = require('postcss-selector-parser');
 const { createStylesElement } = require('./styles-element');
 const DEPRECATED_SYNTAX_SELECTORS = require('./deprecated-syntax-selectors');
 
-// Extended: A singleton instance of this class available via `atom.styles`,
+// Extended: A singleton instance of this class available via `atomium.styles`,
 // which you can use to globally query and observe the set of active style
 // sheets. The `StyleManager` doesn't add any style elements to the DOM on its
-// own, but is instead subscribed to by individual `<atom-styles>` elements,
+// own, but is instead subscribed to by individual `<atomium-styles>` elements,
 // which clone and attach style elements in different contexts.
 module.exports = class StyleManager {
   constructor() {
@@ -264,7 +264,7 @@ module.exports = class StyleManager {
   Section: Paths
   */
 
-  // Extended: Get the path of the user style sheet in `~/.atom`.
+  // Extended: Get the path of the user style sheet in `~/.atomium`.
   //
   // Returns a {String}.
   getUserStyleSheetPath() {
@@ -299,43 +299,43 @@ function transformDeprecatedShadowDOMSelectors(css, context) {
         selectors.each(selector => {
           const firstNode = selector.nodes[0];
           if (
-            context === 'atom-text-editor' &&
+            context === 'atomium-text-editor' &&
             firstNode.type === 'pseudo' &&
             firstNode.value === ':host'
           ) {
-            const atomTextEditorElementNode = selectorParser.tag({
-              value: 'atom-text-editor'
+            const atomiumTextEditorElementNode = selectorParser.tag({
+              value: 'atomium-text-editor'
             });
-            firstNode.replaceWith(atomTextEditorElementNode);
+            firstNode.replaceWith(atomiumTextEditorElementNode);
           }
 
-          let previousNodeIsAtomTextEditor = false;
-          let targetsAtomTextEditorShadow = context === 'atom-text-editor';
+          let previousNodeIsAtomiumTextEditor = false;
+          let targetsAtomiumTextEditorShadow = context === 'atomium-text-editor';
           let previousNode;
           selector.each(node => {
-            if (targetsAtomTextEditorShadow && node.type === 'class') {
+            if (targetsAtomiumTextEditorShadow && node.type === 'class') {
               if (DEPRECATED_SYNTAX_SELECTORS.has(node.value)) {
                 node.value = `syntax--${node.value}`;
               }
             } else {
               if (
-                previousNodeIsAtomTextEditor &&
+                previousNodeIsAtomiumTextEditor &&
                 node.type === 'pseudo' &&
                 node.value === '::shadow'
               ) {
                 node.type = 'className';
                 node.value = '.editor';
-                targetsAtomTextEditorShadow = true;
+                targetsAtomiumTextEditorShadow = true;
               }
             }
             previousNode = node;
             if (node.type === 'combinator') {
-              previousNodeIsAtomTextEditor = false;
+              previousNodeIsAtomiumTextEditor = false;
             } else if (
               previousNode.type === 'tag' &&
-              previousNode.value === 'atom-text-editor'
+              previousNode.value === 'atomium-text-editor'
             ) {
-              previousNodeIsAtomTextEditor = true;
+              previousNodeIsAtomiumTextEditor = true;
             }
           });
         });
@@ -352,7 +352,7 @@ function transformDeprecatedShadowDOMSelectors(css, context) {
     let deprecationMessage;
     if (transformedSelectors.length > 0) {
       deprecationMessage =
-        'Starting from Atomium v1.13.0, the contents of `atom-text-editor` elements ';
+        'Starting from Atomium v1.13.0, the contents of `atomium-text-editor` elements ';
       deprecationMessage +=
         'are no longer encapsulated within a shadow DOM boundary. ';
       deprecationMessage +=

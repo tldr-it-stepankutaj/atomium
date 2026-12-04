@@ -8,7 +8,7 @@
       "status-bar": "git+https://github.com/atom/status-bar/versions/2.8.17/tarball",
       "styleguide": "git+https://github.com/atom/styleguide/versions/1.49.12/tarball",
       "symbols-view": "git+https://github.com/atom/symbols-view/versions/0.118.5/tarball",
-      "@atom/watcher": "1.3.1",
+      "@atomium/watcher": "1.3.1",
       "clear-cut": "^2.0.3",
       "dedent": "^1.0.0",
       "devtron": "1.2.6"

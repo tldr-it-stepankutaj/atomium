@@ -10,8 +10,8 @@ const CONFIG = require('../config');
 
 module.exports = function(packagedAppPath) {
   console.log(`Creating rpm package for "${packagedAppPath}"`);
-  const atomExecutableName =
-    CONFIG.channel === 'stable' ? 'atom' : `atom-${CONFIG.channel}`;
+  const atomiumExecutableName =
+    CONFIG.channel === 'stable' ? 'atomium' : `atomium-${CONFIG.channel}`;
   const apmExecutableName =
     CONFIG.channel === 'stable' ? 'apm' : `apm-${CONFIG.channel}`;
   const appName = CONFIG.appName;
@@ -19,7 +19,7 @@ module.exports = function(packagedAppPath) {
   // RPM versions can't have dashes or tildes in them.
   // (Ref.: https://twiki.cern.ch/twiki/bin/view/Main/RPMAndDebVersioning)
   const appVersion = CONFIG.appMetadata.version.replace(/-/g, '.');
-  const policyFileName = `atom-${CONFIG.channel}.policy`;
+  const policyFileName = `atomium-${CONFIG.channel}.policy`;
 
   const rpmPackageDirPath = path.join(CONFIG.homeDirPath, 'rpmbuild');
   const rpmPackageBuildDirPath = path.join(rpmPackageDirPath, 'BUILD');
@@ -65,19 +65,19 @@ module.exports = function(packagedAppPath) {
   );
 
   console.log(`Writing rpm package spec file into "${rpmPackageSpecsDirPath}"`);
-  const rpmPackageSpecFilePath = path.join(rpmPackageSpecsDirPath, 'atom.spec');
+  const rpmPackageSpecFilePath = path.join(rpmPackageSpecsDirPath, 'atomium.spec');
   const rpmPackageSpecsTemplate = fs.readFileSync(
     path.join(
       CONFIG.repositoryRootPath,
       'resources',
       'linux',
       'redhat',
-      'atom.spec.in'
+      'atomium.spec.in'
     )
   );
   const rpmPackageSpecsContents = template(rpmPackageSpecsTemplate)({
     appName: appName,
-    appFileName: atomExecutableName,
+    appFileName: atomiumExecutableName,
     apmFileName: apmExecutableName,
     description: appDescription,
     installDir: '/usr',
@@ -92,30 +92,30 @@ module.exports = function(packagedAppPath) {
       CONFIG.repositoryRootPath,
       'resources',
       'linux',
-      'atom.desktop.in'
+      'atomium.desktop.in'
     )
   );
   const desktopEntryContents = template(desktopEntryTemplate)({
     appName: appName,
-    appFileName: atomExecutableName,
+    appFileName: atomiumExecutableName,
     description: appDescription,
     installDir: '/usr',
-    iconPath: atomExecutableName
+    iconPath: atomiumExecutableName
   });
   fs.writeFileSync(
-    path.join(rpmPackageBuildDirPath, `${atomExecutableName}.desktop`),
+    path.join(rpmPackageBuildDirPath, `${atomiumExecutableName}.desktop`),
     desktopEntryContents
   );
 
-  console.log(`Copying atom.sh into "${rpmPackageBuildDirPath}"`);
+  console.log(`Copying atomium.sh into "${rpmPackageBuildDirPath}"`);
   fs.copySync(
-    path.join(CONFIG.repositoryRootPath, 'atom.sh'),
-    path.join(rpmPackageBuildDirPath, 'atom.sh')
+    path.join(CONFIG.repositoryRootPath, 'atomium.sh'),
+    path.join(rpmPackageBuildDirPath, 'atomium.sh')
   );
 
-  console.log(`Copying atom.policy into "${rpmPackageBuildDirPath}"`);
+  console.log(`Copying atomium.policy into "${rpmPackageBuildDirPath}"`);
   fs.copySync(
-    path.join(CONFIG.repositoryRootPath, 'resources', 'linux', 'atom.policy'),
+    path.join(CONFIG.repositoryRootPath, 'resources', 'linux', 'atomium.policy'),
     path.join(rpmPackageBuildDirPath, policyFileName)
   );
 
@@ -137,7 +137,7 @@ module.exports = function(packagedAppPath) {
     );
     const outputRpmPackageFilePath = path.join(
       CONFIG.buildOutputPath,
-      `atom.${generatedArch}.rpm`
+      `atomium.${generatedArch}.rpm`
     );
     console.log(
       `Copying "${generatedPackageFilePath}" into "${outputRpmPackageFilePath}"`

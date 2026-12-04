@@ -13,7 +13,7 @@ let appName = CONFIG.appMetadata.name;
 if (process.platform === 'win32') {
   // Use the channel name in the app name on Windows so that the installer will
   // place it in a different folder in AppData\Local
-  appName = CONFIG.channel === 'stable' ? 'atom' : `atom-${CONFIG.channel}`;
+  appName = CONFIG.channel === 'stable' ? 'atomium' : `atomium-${CONFIG.channel}`;
 }
 
 module.exports = function() {
@@ -23,9 +23,9 @@ module.exports = function() {
       'package.json'
     )}`
   );
-  CONFIG.appMetadata._atomPackages = buildBundledPackagesMetadata();
-  CONFIG.appMetadata._atomMenu = buildPlatformMenuMetadata();
-  CONFIG.appMetadata._atomKeymaps = buildPlatformKeymapsMetadata();
+  CONFIG.appMetadata._atomiumPackages = buildBundledPackagesMetadata();
+  CONFIG.appMetadata._atomiumMenu = buildPlatformMenuMetadata();
+  CONFIG.appMetadata._atomiumKeymaps = buildPlatformKeymapsMetadata();
   CONFIG.appMetadata._deprecatedPackages = deprecatedPackagesMetadata;
   CONFIG.appMetadata.version = CONFIG.computedAppVersion;
   CONFIG.appMetadata.name = appName;
@@ -44,9 +44,9 @@ module.exports = function() {
       'package.json'
     )}`
   );
-  CONFIG.appMetadata._atomPackages = buildBundledPackagesMetadata();
-  CONFIG.appMetadata._atomMenu = buildPlatformMenuMetadata();
-  CONFIG.appMetadata._atomKeymaps = buildPlatformKeymapsMetadata();
+  CONFIG.appMetadata._atomiumPackages = buildBundledPackagesMetadata();
+  CONFIG.appMetadata._atomiumMenu = buildPlatformMenuMetadata();
+  CONFIG.appMetadata._atomiumKeymaps = buildPlatformKeymapsMetadata();
   CONFIG.appMetadata._deprecatedPackages = deprecatedPackagesMetadata;
   CONFIG.appMetadata.version = CONFIG.computedAppVersion;
   checkDeprecatedPackagesMetadata();
@@ -96,7 +96,7 @@ function buildBundledPackagesMetadata() {
     delete packageMetadata['readme'];
     delete packageMetadata['readmeFilename'];
 
-    const packageModuleCache = packageMetadata._atomModuleCache || {};
+    const packageModuleCache = packageMetadata._atomiumModuleCache || {};
     if (
       packageModuleCache.extensions &&
       packageModuleCache.extensions['.json']

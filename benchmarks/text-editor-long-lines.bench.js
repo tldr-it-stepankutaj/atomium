@@ -1,6 +1,6 @@
 const path = require('path');
 const fs = require('fs');
-const { TextEditor, TextBuffer } = require('atom');
+const { TextEditor, TextBuffer } = require('atomium');
 
 const SIZES_IN_KB = [512, 1024, 2048];
 const REPEATED_TEXT = fs
@@ -16,15 +16,15 @@ const TEXT = REPEATED_TEXT.repeat(
 module.exports = async ({ test }) => {
   const data = [];
 
-  const workspaceElement = atom.workspace.getElement();
+  const workspaceElement = atomium.workspace.getElement();
   document.body.appendChild(workspaceElement);
 
-  atom.packages.loadPackages();
-  await atom.packages.activate();
+  atomium.packages.loadPackages();
+  await atomium.packages.activate();
 
-  console.log(atom.getLoadSettings().resourcePath);
+  console.log(atomium.getLoadSettings().resourcePath);
 
-  for (let pane of atom.workspace.getPanes()) {
+  for (let pane of atomium.workspace.getPanes()) {
     pane.destroy();
   }
 
@@ -39,8 +39,8 @@ module.exports = async ({ test }) => {
       autoHeight: false,
       largeFileMode: true
     });
-    atom.grammars.assignLanguageMode(buffer, 'source.js');
-    atom.workspace.getActivePane().activateItem(editor);
+    atomium.grammars.assignLanguageMode(buffer, 'source.js');
+    atomium.workspace.getActivePane().activateItem(editor);
     let t1 = window.performance.now();
 
     data.push({

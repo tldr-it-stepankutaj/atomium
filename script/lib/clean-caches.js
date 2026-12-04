@@ -9,16 +9,16 @@ const CONFIG = require('../config');
 module.exports = function() {
   const cachePaths = [
     path.join(CONFIG.repositoryRootPath, 'electron'),
-    path.join(CONFIG.atomHomeDirPath, '.node-gyp'),
-    path.join(CONFIG.atomHomeDirPath, 'storage'),
-    path.join(CONFIG.atomHomeDirPath, '.apm'),
-    path.join(CONFIG.atomHomeDirPath, '.npm'),
-    path.join(CONFIG.atomHomeDirPath, 'compile-cache'),
-    path.join(CONFIG.atomHomeDirPath, 'snapshot-cache'),
-    path.join(CONFIG.atomHomeDirPath, 'atom-shell'),
-    path.join(CONFIG.atomHomeDirPath, 'electron'),
-    path.join(os.tmpdir(), 'atom-build'),
-    path.join(os.tmpdir(), 'atom-cached-atom-shells')
+    path.join(CONFIG.atomiumHomeDirPath, '.node-gyp'),
+    path.join(CONFIG.atomiumHomeDirPath, 'storage'),
+    path.join(CONFIG.atomiumHomeDirPath, '.apm'),
+    path.join(CONFIG.atomiumHomeDirPath, '.npm'),
+    path.join(CONFIG.atomiumHomeDirPath, 'compile-cache'),
+    path.join(CONFIG.atomiumHomeDirPath, 'snapshot-cache'),
+    path.join(CONFIG.atomiumHomeDirPath, 'atom-shell'),
+    path.join(CONFIG.atomiumHomeDirPath, 'electron'),
+    path.join(os.tmpdir(), 'atomium-build'),
+    path.join(os.tmpdir(), 'atomium-cached-atomium-shells')
   ];
 
   for (let path of cachePaths) {

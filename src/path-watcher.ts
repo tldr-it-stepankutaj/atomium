@@ -3,8 +3,8 @@ const fs = require('fs');
 const path = require('path');
 
 const { Emitter, Disposable, CompositeDisposable } = require('event-kit');
-const nsfw = require('@atom/nsfw');
-const watcher = require('@atom/watcher');
+const nsfw = require('@atomium/nsfw');
+const watcher = require('@atomium/watcher');
 const { NativeWatcherRegistry } = require('./native-watcher-registry');
 
 // Private: Associate native watcher action flags with descriptive String equivalents.
@@ -166,9 +166,9 @@ class NativeWatcher {
   }
 }
 
-// Private: Emulate a "filesystem watcher" by subscribing to Atom events like buffers being saved. This will miss
-// any changes made to files outside of Atom, but it also has no overhead.
-class AtomNativeWatcher extends NativeWatcher {
+// Private: Emulate a "filesystem watcher" by subscribing to Atomium events like buffers being saved. This will miss
+// any changes made to files outside of Atomium, but it also has no overhead.
+class AtomiumNativeWatcher extends NativeWatcher {
   async doStart() {
     const getRealPath = givenPath => {
       if (!givenPath) {
@@ -183,7 +183,7 @@ class AtomNativeWatcher extends NativeWatcher {
     };
 
     this.subs.add(
-      atom.workspace.observeTextEditors(async editor => {
+      atomium.workspace.observeTextEditors(async editor => {
         let realPath = await getRealPath(editor.getPath());
         if (!realPath || !realPath.startsWith(this.normalizedPath)) {
           return;
@@ -226,7 +226,7 @@ class AtomNativeWatcher extends NativeWatcher {
     );
 
     // Giant-ass brittle hack to hook files (and eventually directories) created from the TreeView.
-    const treeViewPackage = await atom.packages.getLoadedPackage('tree-view');
+    const treeViewPackage = await atomium.packages.getLoadedPackage('tree-view');
     if (!treeViewPackage) return;
     await treeViewPackage.activationPromise;
     const treeViewModule = treeViewPackage.mainModule;
@@ -235,7 +235,7 @@ class AtomNativeWatcher extends NativeWatcher {
 
     const isOpenInEditor = async eventPath => {
       const openPaths = await Promise.all(
-        atom.workspace
+        atomium.workspace
           .getTextEditors()
           .map(editor => getRealPath(editor.getPath()))
       );
@@ -334,7 +334,7 @@ class NSFWNativeWatcher extends NativeWatcher {
 // subscriptions.
 //
 // ```js
-// const {watchPath} = require('atom')
+// const {watchPath} = require('atomium')
 //
 // const disposable = await watchPath('/var/log', {}, events => {
 //   console.log(`Received batch of ${events.length} events.`)
@@ -426,7 +426,7 @@ class PathWatcher {
   // PathWatchers acquired through `watchPath` are already started.
   //
   // ```js
-  // const {watchPath} = require('atom')
+  // const {watchPath} = require('atomium')
   // const ROOT = path.join(__dirname, 'fixtures')
   // const FILE = path.join(ROOT, 'filename.txt')
   //
@@ -591,16 +591,16 @@ class PathWatcher {
   }
 }
 
-// Private: Globally tracked state used to de-duplicate related [PathWatchers]{PathWatcher} backed by emulated Atom
+// Private: Globally tracked state used to de-duplicate related [PathWatchers]{PathWatcher} backed by emulated Atomium
 // events or NSFW.
 class PathWatcherManager {
   // Private: Access the currently active manager instance, creating one if necessary.
   static active() {
     if (!this.activeManager) {
       this.activeManager = new PathWatcherManager(
-        atom.config.get('core.fileSystemWatcher')
+        atomium.config.get('core.fileSystemWatcher')
       );
-      this.sub = atom.config.onDidChange(
+      this.sub = atomium.config.onDidChange(
         'core.fileSystemWatcher',
         ({ newValue }) => {
           this.transitionTo(newValue);
@@ -664,8 +664,8 @@ class PathWatcherManager {
       });
     };
 
-    if (setting === 'atom') {
-      initLocal(AtomNativeWatcher);
+    if (setting === 'atomium') {
+      initLocal(AtomiumNativeWatcher);
     } else if (setting === 'experimental') {
       //
     } else if (setting === 'poll') {
@@ -766,7 +766,7 @@ class PathWatcherManager {
 // is a {Disposable}, so they can be managed by a {CompositeDisposable} if desired.
 //
 // ```js
-// const {watchPath} = require('atom')
+// const {watchPath} = require('atomium')
 //
 // const disposable = await watchPath('/var/log', {}, events => {
 //   console.log(`Received batch of ${events.length} events.`)
@@ -815,7 +815,7 @@ watchPath.status = function() {
   return PathWatcherManager.active().status();
 };
 
-// Private: Configure @atom/watcher ("experimental") directly.
+// Private: Configure @atomium/watcher ("experimental") directly.
 watchPath.configure = function(...args) {
   return watcher.configure(...args);
 };

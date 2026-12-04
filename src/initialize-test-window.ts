@@ -23,7 +23,7 @@ module.exports = async function({ blobStore }) {
     const path = require('path');
     const { ipcRenderer } = require('electron');
     const CompileCache = require('./compile-cache');
-    const AtomEnvironment = require('../src/atom-environment');
+    const AtomiumEnvironment = require('../src/atomium-environment');
     const ApplicationDelegate = require('../src/application-delegate');
     const Clipboard = require('../src/clipboard');
     const TextEditor = require('../src/text-editor');
@@ -82,7 +82,7 @@ module.exports = async function({ blobStore }) {
 
       // Copy: cmd-c / ctrl-c
       if ((event.metaKey || event.ctrlKey) && event.keyCode === 67) {
-        atom.clipboard.write(window.getSelection().toString());
+        atomium.clipboard.write(window.getSelection().toString());
       }
     };
 
@@ -103,12 +103,12 @@ module.exports = async function({ blobStore }) {
     const packageRoot = FindParentDir.sync(testPaths[0], 'package.json');
     if (packageRoot) {
       const packageMetadata = require(path.join(packageRoot, 'package.json'));
-      if (packageMetadata.atomTranspilers) {
+      if (packageMetadata.atomiumTranspilers) {
         CompileCache.addTranspilerConfigForPath(
           packageRoot,
           packageMetadata.name,
           packageMetadata,
-          packageMetadata.atomTranspilers
+          packageMetadata.atomiumTranspilers
         );
       }
     }
@@ -117,12 +117,12 @@ module.exports = async function({ blobStore }) {
 
     const clipboard = new Clipboard();
     TextEditor.setClipboard(clipboard);
-    TextEditor.viewForItem = item => atom.views.getView(item);
+    TextEditor.viewForItem = item => atomium.views.getView(item);
 
     const testRunner = requireModule(testRunnerPath);
     const legacyTestRunner = require(legacyTestRunnerPath);
     const buildDefaultApplicationDelegate = () => new ApplicationDelegate();
-    const buildAtomEnvironment = function(params) {
+    const buildAtomiumEnvironment = function(params) {
       params = cloneObject(params);
       if (!params.hasOwnProperty('clipboard')) {
         params.clipboard = clipboard;
@@ -133,17 +133,17 @@ module.exports = async function({ blobStore }) {
       if (!params.hasOwnProperty('onlyLoadBaseStyleSheets')) {
         params.onlyLoadBaseStyleSheets = true;
       }
-      const atomEnvironment = new AtomEnvironment(params);
-      atomEnvironment.initialize(params);
-      TextEditor.setScheduler(atomEnvironment.views);
-      return atomEnvironment;
+      const atomiumEnvironment = new AtomiumEnvironment(params);
+      atomiumEnvironment.initialize(params);
+      TextEditor.setScheduler(atomiumEnvironment.views);
+      return atomiumEnvironment;
     };
 
     const statusCode = await testRunner({
       logFile,
       headless,
       testPaths,
-      buildAtomEnvironment,
+      buildAtomiumEnvironment,
       buildDefaultApplicationDelegate,
       legacyTestRunner
     });

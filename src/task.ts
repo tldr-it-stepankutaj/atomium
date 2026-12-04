@@ -26,7 +26,7 @@ const Grim = require('grim');
 // In your package code:
 //
 // ```coffee
-// {Task} = require 'atom'
+// {Task} = require 'atomium'
 //
 // task = Task.once '/path/to/task-file.coffee', parameter1, parameter2, ->
 //   console.log 'task has finished'

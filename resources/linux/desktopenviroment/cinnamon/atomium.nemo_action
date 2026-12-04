@@ -1,0 +1,9 @@
+[Nemo Action]
+Active=true
+Name=Open in Atomium
+Comment=Open in Atomium
+#%U is the current selected file, this will also work on current directory
+Exec=atomium -n %U
+Icon-Name=atomium
+Selection=any
+Extensions=any

@@ -9,7 +9,7 @@ class AutoUpdater extends EventEmitter {
 
   quitAndInstall() {
     if (SquirrelUpdate.existsSync()) {
-      SquirrelUpdate.restartAtom();
+      SquirrelUpdate.restartAtomium();
     } else {
       require('electron').autoUpdater.quitAndInstall();
     }

@@ -54,14 +54,14 @@ describe('watchPath', function() {
 
   describe('watchPath()', function() {
     it('resolves the returned promise when the watcher begins listening', async function() {
-      const rootDir = await tempMkdir('atom-fsmanager-test-');
+      const rootDir = await tempMkdir('atomium-fsmanager-test-');
 
       const watcher = await watchPath(rootDir, {}, () => {});
       expect(watcher.constructor.name).toBe('PathWatcher');
     });
 
     it('reuses an existing native watcher and resolves getStartPromise immediately if attached to a running watcher', async function() {
-      const rootDir = await tempMkdir('atom-fsmanager-test-');
+      const rootDir = await tempMkdir('atomium-fsmanager-test-');
 
       const watcher0 = await watchPath(rootDir, {}, () => {});
       const watcher1 = await watchPath(rootDir, {}, () => {});
@@ -70,7 +70,7 @@ describe('watchPath', function() {
     });
 
     it("reuses existing native watchers even while they're still starting", async function() {
-      const rootDir = await tempMkdir('atom-fsmanager-test-');
+      const rootDir = await tempMkdir('atomium-fsmanager-test-');
 
       const [watcher0, watcher1] = await Promise.all([
         watchPath(rootDir, {}, () => {}),
@@ -80,7 +80,7 @@ describe('watchPath', function() {
     });
 
     it("doesn't attach new watchers to a native watcher that's stopping", async function() {
-      const rootDir = await tempMkdir('atom-fsmanager-test-');
+      const rootDir = await tempMkdir('atomium-fsmanager-test-');
 
       const watcher0 = await watchPath(rootDir, {}, () => {});
       const native0 = watcher0.native;
@@ -92,7 +92,7 @@ describe('watchPath', function() {
     });
 
     it('reuses an existing native watcher on a parent directory and filters events', async function() {
-      const rootDir = await tempMkdir('atom-fsmanager-test-').then(realpath);
+      const rootDir = await tempMkdir('atomium-fsmanager-test-').then(realpath);
       const rootFile = path.join(rootDir, 'rootfile.txt');
       const subDir = path.join(rootDir, 'subdir');
       const subFile = path.join(subDir, 'subfile.txt');
@@ -119,7 +119,7 @@ describe('watchPath', function() {
     });
 
     it('adopts existing child watchers and filters events appropriately to them', async function() {
-      const parentDir = await tempMkdir('atom-fsmanager-test-').then(realpath);
+      const parentDir = await tempMkdir('atomium-fsmanager-test-').then(realpath);
 
       // Create the directory tree
       const rootFile = path.join(parentDir, 'rootfile.txt');

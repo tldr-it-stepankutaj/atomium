@@ -71,7 +71,7 @@ module.exports = class TextEditorComponent {
       this.element = TextEditorElement.createTextEditorElement();
     }
     this.element.initialize(this);
-    this.virtualNode = $('atom-text-editor');
+    this.virtualNode = $('atomium-text-editor');
     this.virtualNode.domNode = this.element;
     this.refs = {};
 
@@ -517,7 +517,7 @@ module.exports = class TextEditorComponent {
     }
 
     return $(
-      'atom-text-editor',
+      'atomium-text-editor',
       {
         // See this.updateClassList() for construction of the class name
         style,
@@ -1793,10 +1793,10 @@ module.exports = class TextEditorComponent {
 
   didPaste(event) {
     // On Linux, Chromium translates a middle-button mouse click into a
-    // mousedown event *and* a paste event. Since Atom supports the middle mouse
+    // mousedown event *and* a paste event. Since Atomium supports the middle mouse
     // click as a way of closing a tab, we only want the mousedown event, not
     // the paste event. And since we don't use the `paste` event for any
-    // behavior in Atom, we can no-op the event to eliminate this issue.
+    // behavior in Atomium, we can no-op the event to eliminate this issue.
     // See https://github.com/atom/atom/pull/15183#issue-248432413.
     if (this.getPlatform() === 'linux') event.preventDefault();
   }
@@ -1965,7 +1965,7 @@ module.exports = class TextEditorComponent {
       if (
         platform === 'linux' &&
         this.isInputEnabled() &&
-        atom.config.get('editor.selectionClipboard')
+        atomium.config.get('editor.selectionClipboard')
       )
         model.insertText(clipboard.readText('selection'));
       return;
@@ -1984,7 +1984,7 @@ module.exports = class TextEditorComponent {
       return;
     }
 
-    const allowMultiCursor = atom.config.get('editor.multiCursorOnClick');
+    const allowMultiCursor = atomium.config.get('editor.multiCursorOnClick');
     const addOrRemoveSelection =
       allowMultiCursor && (metaKey || (ctrlKey && platform !== 'darwin'));
 
@@ -4962,7 +4962,7 @@ class HighlightComponent {
 class OverlayComponent {
   constructor(props) {
     this.props = props;
-    this.element = document.createElement('atom-overlay');
+    this.element = document.createElement('atomium-overlay');
     if (this.props.className != null)
       this.element.classList.add(this.props.className);
     this.element.appendChild(this.props.element);

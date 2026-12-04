@@ -1,1 +1,1 @@
-See the [Hacking on Atom Core](https://flight-manual.atomium.app/hacking-atom/sections/hacking-on-atom-core/#platform-windows) section in the [Atom Flight Manual](https://flight-manual.atomium.app).
+See the [Hacking on Atomium Core](https://flight-manual.atomium.app/hacking-atomium/sections/hacking-on-atomium-core/#platform-windows) section in the [Atomium Flight Manual](https://flight-manual.atomium.app).

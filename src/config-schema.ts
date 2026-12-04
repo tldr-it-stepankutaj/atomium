@@ -1,5 +1,5 @@
 // @ts-nocheck
-// This is loaded by atom-environment.coffee. See
+// This is loaded by atomium-environment.coffee. See
 // https://atomium.app/docs/api/latest/Config for more information about config
 // schemas.
 const configSchema = {
@@ -81,21 +81,21 @@ const configSchema = {
         type: 'string',
         default: 'prompt',
         description:
-          'When should Atomium register itself as the default handler for atom:// URIs',
+          'When should Atomium register itself as the default handler for atomium:// URIs',
         enum: [
           {
             value: 'prompt',
             description:
-              'Prompt to register Atomium as the default atom:// URI handler'
+              'Prompt to register Atomium as the default atomium:// URI handler'
           },
           {
             value: 'always',
             description:
-              'Always become the default atom:// URI handler automatically'
+              'Always become the default atomium:// URI handler automatically'
           },
           {
             value: 'never',
-            description: 'Never become the default atom:// URI handler'
+            description: 'Never become the default atomium:// URI handler'
           }
         ]
       },
@@ -119,7 +119,7 @@ const configSchema = {
         default: false,
         title: 'Close Deleted File Tabs',
         description:
-          'Close corresponding editors when a file is deleted outside Atom.'
+          'Close corresponding editors when a file is deleted outside Atomium.'
       },
       destroyEmptyPanes: {
         type: 'boolean',
@@ -313,7 +313,7 @@ const configSchema = {
         enum: ['no', 'yes', 'always'],
         default: 'yes',
         description:
-          "When selected 'no', a blank environment is loaded. When selected 'yes' and Atomium is started from the icon or `atom` by itself from the command line, restores the last state of all Atomium windows; otherwise a blank environment is loaded. When selected 'always', restores the last state of all Atomium windows always, no matter how Atomium is started."
+          "When selected 'no', a blank environment is loaded. When selected 'yes' and Atomium is started from the icon or `atomium` by itself from the command line, restores the last state of all Atomium windows; otherwise a blank environment is loaded. When selected 'always', restores the last state of all Atomium windows always, no matter how Atomium is started."
       },
       reopenProjectMenuCount: {
         description:
@@ -371,7 +371,7 @@ const configSchema = {
       },
       fileSystemWatcher: {
         description:
-          'Choose the underlying implementation used to watch for filesystem changes. Emulating changes will miss any events caused by applications other than Atom, but may help prevent crashes or freezes.',
+          'Choose the underlying implementation used to watch for filesystem changes. Emulating changes will miss any events caused by applications other than Atomium, but may help prevent crashes or freezes.',
         type: 'string',
         default: 'native',
         enum: [
@@ -388,7 +388,7 @@ const configSchema = {
             description: 'Polling'
           },
           {
-            value: 'atom',
+            value: 'atomium',
             description: 'Emulated with Atomium events'
           }
         ]
@@ -657,7 +657,7 @@ if (process.platform === 'darwin') {
     type: 'boolean',
     default: false,
     description:
-      'Use pre-Lion fullscreen on macOS. This does not create a new desktop space for the atom on fullscreen mode.'
+      'Use pre-Lion fullscreen on macOS. This does not create a new desktop space for the atomium on fullscreen mode.'
   };
 }
 

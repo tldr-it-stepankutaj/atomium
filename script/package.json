@@ -1,6 +1,6 @@
 {
-  "name": "atom-build-scripts",
-  "description": "Atom build scripts",
+  "name": "atomium-build-scripts",
+  "description": "Atomium build scripts",
   "dependencies": {
     "7zip-bin": "^5.2.0",
     "@atom/electron-winstaller": "0.0.1",

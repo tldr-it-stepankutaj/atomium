@@ -48,7 +48,7 @@ function transpileCsonPath(csonPath) {
   fs.writeFileSync(
     jsonPath,
     JSON.stringify(
-      CompileCache.addPathToCache(csonPath, CONFIG.atomHomeDirPath)
+      CompileCache.addPathToCache(csonPath, CONFIG.atomiumHomeDirPath)
     )
   );
   fs.unlinkSync(csonPath);

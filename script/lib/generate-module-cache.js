@@ -18,7 +18,7 @@ module.exports = function() {
   const newMetadata = JSON.parse(
     fs.readFileSync(path.join(CONFIG.intermediateAppPath, 'package.json'))
   );
-  for (let folder of newMetadata._atomModuleCache.folders) {
+  for (let folder of newMetadata._atomiumModuleCache.folders) {
     if (folder.paths.indexOf('') !== -1) {
       folder.paths = [
         '',

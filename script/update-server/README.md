@@ -1,6 +1,6 @@
-# Atom Update Test Server
+# Atomium Update Test Server
 
-This folder contains a simple implementation of Atom's update server to be used for testing the update process with local builds.
+This folder contains a simple implementation of Atomium's update server to be used for testing the update process with local builds.
 
 ## Prerequisites
 
@@ -19,23 +19,23 @@ On macOS, you will need to configure a "Mac Development" certificate for your lo
   security find-certificate -c 'Mac Developer'
   ```
 
-  If it returns a lot of information with "Mac Developer: your@apple-id-email.com" inside of it, your certificate is configured correctly and you're now ready to run an Atom build with the `--test-sign` parameter.
+  If it returns a lot of information with "Mac Developer: your@apple-id-email.com" inside of it, your certificate is configured correctly and you're now ready to run an Atomium build with the `--test-sign` parameter.
 
 ## How to use it
 
-1. Since you probably want to try upgrading an installed Atom release to a newer version, start your shell and set the `ATOM_RELEASE_VERSION` environment var to the version that you want the server to advertise as the latest version:
+1. Since you probably want to try upgrading an installed Atomium release to a newer version, start your shell and set the `ATOMIUM_RELEASE_VERSION` environment var to the version that you want the server to advertise as the latest version:
 
    **Windows**
    ```
-   set ATOM_RELEASE_VERSION="1.32.0-beta1"
+   set ATOMIUM_RELEASE_VERSION="1.32.0-beta1"
    ```
 
    **macOS**
    ```
-   export ATOM_RELEASE_VERSION="1.32.0-beta1"
+   export ATOMIUM_RELEASE_VERSION="1.32.0-beta1"
    ```
 
-2. Run a full build of Atom such that the necessary release artifacts are in the `out` folder:
+2. Run a full build of Atomium such that the necessary release artifacts are in the `out` folder:
 
    **Windows**
    ```
@@ -56,6 +56,6 @@ On macOS, you will need to configure a "Mac Development" certificate for your lo
 
    **NOTE:** You can customize the port by setting the `PORT` environment variable.
 
-4. Start Atom from the command line with the `ATOM_UPDATE_URL_PREFIX` environment variable set to `http://localhost:3456` (change this to reflect any `PORT` override you might have used)
+4. Start Atomium from the command line with the `ATOMIUM_UPDATE_URL_PREFIX` environment variable set to `http://localhost:3456` (change this to reflect any `PORT` override you might have used)
 
-5. Open the About page and try to update Atom.  The update server will write output to the console when requests are received.
+5. Open the About page and try to update Atomium.  The update server will write output to the console when requests are received.

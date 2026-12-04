@@ -27,7 +27,7 @@ module.exports = class AutoUpdateManager extends EventEmitter {
       '..',
       '..',
       'resources',
-      'atom.png'
+      'atomium.png'
     );
     this.updateUrlPrefix =
       require('../urls').updateUrlPrefix;
@@ -115,8 +115,8 @@ module.exports = class AutoUpdateManager extends EventEmitter {
   }
 
   emitWindowEvent(eventName, payload) {
-    for (let atomWindow of this.getWindows()) {
-      atomWindow.sendMessage(eventName, payload);
+    for (let atomiumWindow of this.getWindows()) {
+      atomiumWindow.sendMessage(eventName, payload);
     }
   }
 
@@ -196,6 +196,6 @@ module.exports = class AutoUpdateManager extends EventEmitter {
   }
 
   getWindows() {
-    return global.atomApplication.getAllWindows();
+    return global.atomiumApplication.getAllWindows();
   }
 };
