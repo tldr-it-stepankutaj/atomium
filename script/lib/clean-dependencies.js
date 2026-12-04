@@ -8,7 +8,6 @@ module.exports = function() {
   // dependencies only makes sense if dependencies have been installed at least
   // once.
   const fs = require('fs-extra');
-  const glob = require('glob');
 
   const apmDependenciesPath = path.join(CONFIG.apmRootPath, 'node_modules');
   console.log(`Cleaning ${apmDependenciesPath}`);
@@ -27,16 +26,4 @@ module.exports = function() {
   );
   console.log(`Cleaning ${scriptDependenciesPath}`);
   fs.removeSync(scriptDependenciesPath);
-
-  const bundledPackageDependenciesPaths = path.join(
-    CONFIG.repositoryRootPath,
-    'packages',
-    '**',
-    'node_modules'
-  );
-  for (const bundledPackageDependencyPath of glob.sync(
-    bundledPackageDependenciesPaths
-  )) {
-    fs.removeSync(bundledPackageDependencyPath);
-  }
 };
