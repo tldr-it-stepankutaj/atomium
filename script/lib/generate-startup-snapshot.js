@@ -47,6 +47,11 @@ module.exports = function(packagedAppPath) {
       return (
         requiredModulePath.endsWith('.node') ||
         coreModules.has(requiredModulePath) ||
+        // minimatch >= 9 uses syntax the snapshot parser (old acorn) cannot
+        // parse; tree-view loads it lazily when the package is activated.
+        requiredModuleRelativePath.includes(
+          path.join('node_modules', 'tree-view', 'node_modules', 'minimatch')
+        ) ||
         requiringModuleRelativePath.endsWith(
           path.join('node_modules/xregexp/xregexp-all.js')
         ) ||

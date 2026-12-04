@@ -14,6 +14,19 @@
       }
     });
   }
+  // `clipboard` and a few other main-process modules are no longer available
+  // in the renderer; keep `require('electron').clipboard` working for Atom
+  // code and packages by forwarding to @electron/remote (lazily as well).
+  for (const name of ['clipboard']) {
+    if (!Object.getOwnPropertyDescriptor(electron, name)) {
+      Object.defineProperty(electron, name, {
+        configurable: true,
+        get() {
+          return require('@electron/remote')[name];
+        }
+      });
+    }
+  }
   const path = require('path');
   const Module = require('module');
   const getWindowLoadSettings = require('../src/get-window-load-settings');
