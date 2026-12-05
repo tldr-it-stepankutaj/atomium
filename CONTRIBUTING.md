@@ -40,7 +40,7 @@ This project and everyone participating in it is governed by the [Atomium Code o
 
 We have an official message board with a detailed FAQ and where the community chimes in with helpful advice if you have questions.
 
-* [Github Discussions, the official Atomium message board](https://github.com/atom/atom/discussions)
+* [Github Discussions, the official Atomium message board](https://github.com/tldr-it-stepankutaj/atomium/discussions)
 * [Atomium FAQ](https://flight-manual.atomium.app/faq/)
 
 ## What should I know before I get started?
@@ -59,21 +59,21 @@ To get a sense for the packages that are bundled with Atomium, you can go to `Se
 
 Here's a list of the big ones:
 
-* [atom/atom](https://github.com/atom/atom) - Atomium Core! The core editor component is responsible for basic text editing (e.g. cursors, selections, scrolling), text indentation, wrapping, and folding, text rendering, editor rendering, file system operations (e.g. saving), and installation and auto-updating. You should also use this repository for feedback related to the [Atomium API](https://atomium.app/docs/api/latest) and for large, overarching design proposals.
-* [tree-view](https://github.com/atom/tree-view) - file and directory listing on the left of the UI.
-* [fuzzy-finder](https://github.com/atom/fuzzy-finder) - the quick file opener.
-* [find-and-replace](https://github.com/atom/find-and-replace) - all search and replace functionality.
-* [tabs](https://github.com/atom/tabs) - the tabs for open editors at the top of the UI.
-* [status-bar](https://github.com/atom/status-bar) - the status bar at the bottom of the UI.
-* [markdown-preview](https://github.com/atom/markdown-preview) - the rendered markdown pane item.
-* [settings-view](https://github.com/atom/settings-view) - the settings UI pane item.
-* [autocomplete-plus](https://github.com/atom/autocomplete-plus) - autocompletions shown while typing. Some languages have additional packages for autocompletion functionality, such as [autocomplete-html](https://github.com/atom/autocomplete-html).
-* [git-diff](https://github.com/atom/git-diff) - Git change indicators shown in the editor's gutter.
-* [language-javascript](https://github.com/atom/language-javascript) - all bundled languages are packages too, and each one has a separate package `language-[name]`. Use these for feedback on syntax highlighting issues that only appear for a specific language.
-* [one-dark-ui](https://github.com/atom/one-dark-ui) - the default UI styling for anything but the text editor. UI theme packages (i.e. packages with a `-ui` suffix) provide only styling and it's possible that a bundled package is responsible for a UI issue. There are other bundled UI themes, such as [one-light-ui](https://github.com/atom/one-light-ui).
-* [one-dark-syntax](https://github.com/atom/one-dark-syntax) - the default syntax highlighting styles applied for all languages. There are other bundled syntax themes, such as [solarized-dark-syntax](https://github.com/atom/solarized-dark-syntax). You should use these packages for reporting issues that appear in many languages, but disappear if you change to another syntax theme.
-* [apm](https://github.com/atom/apm) - the `apm` command line tool (Atomium Package Manager). You should use this repository for any contributions related to the `apm` tool and for publishing packages.
-* [atomium.app](https://github.com/atom/atom.io) - the repository for feedback on the [Atomium.app website](https://atomium.app) and the [Atomium.app package API](https://github.com/atom/atom/blob/master/docs/apm-rest-api.md) used by [apm](https://github.com/atom/apm).
+* [atom/atom](https://github.com/tldr-it-stepankutaj/atomium) - Atomium Core! The core editor component is responsible for basic text editing (e.g. cursors, selections, scrolling), text indentation, wrapping, and folding, text rendering, editor rendering, file system operations (e.g. saving), and installation and auto-updating. You should also use this repository for feedback related to the [Atomium API](https://atomium.app/docs/api/latest) and for large, overarching design proposals.
+* [tree-view](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-tree-view) - file and directory listing on the left of the UI.
+* [fuzzy-finder](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-fuzzy-finder) - the quick file opener.
+* [find-and-replace](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-find-and-replace) - all search and replace functionality.
+* [tabs](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-tabs) - the tabs for open editors at the top of the UI.
+* [status-bar](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-status-bar) - the status bar at the bottom of the UI.
+* [markdown-preview](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-markdown-preview) - the rendered markdown pane item.
+* [settings-view](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-settings-view) - the settings UI pane item.
+* [autocomplete-plus](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-autocomplete-plus) - autocompletions shown while typing. Some languages have additional packages for autocompletion functionality, such as [autocomplete-html](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-autocomplete-html).
+* [git-diff](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-git-diff) - Git change indicators shown in the editor's gutter.
+* [language-javascript](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-language-javascript) - all bundled languages are packages too, and each one has a separate package `language-[name]`. Use these for feedback on syntax highlighting issues that only appear for a specific language.
+* [one-dark-ui](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-one-dark-ui) - the default UI styling for anything but the text editor. UI theme packages (i.e. packages with a `-ui` suffix) provide only styling and it's possible that a bundled package is responsible for a UI issue. There are other bundled UI themes, such as [one-light-ui](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-one-light-ui).
+* [one-dark-syntax](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-one-dark-syntax) - the default syntax highlighting styles applied for all languages. There are other bundled syntax themes, such as [solarized-dark-syntax](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-solarized-dark-syntax). You should use these packages for reporting issues that appear in many languages, but disappear if you change to another syntax theme.
+* [apm](https://github.com/tldr-it-stepankutaj/apm) - the `apm` command line tool (Atomium Package Manager). You should use this repository for any contributions related to the `apm` tool and for publishing packages.
+* [atomium.app](https://github.com/atom/atom.io) - the repository for feedback on the [Atomium.app website](https://atomium.app) and the [Atomium.app package API](https://github.com/tldr-it-stepankutaj/atomium/blob/main/docs/apm-rest-api.md) used by [apm](https://github.com/tldr-it-stepankutaj/apm).
 
 There are many more, but this list should be a good starting point. For more information on how to work with Atomium's official packages, see [Contributing to Atomium Packages][contributing-to-official-atomium-packages].
 
@@ -91,11 +91,11 @@ There are a few conventions that have developed over time around packages:
     * Often themes that are designed to work together are given the same root name, for example: `one-dark-ui` and `one-dark-syntax`
     * UI themes style everything outside of the editor pane &mdash; all of the green areas in the [packages image above](#atomium-packages-image)
     * Syntax themes style just the items inside the editor pane, mostly syntax highlighting
-* Packages that add [autocomplete providers](https://github.com/atom/autocomplete-plus/wiki/Autocomplete-Providers) are named `autocomplete-[what-they-autocomplete]` &mdash; ex: [autocomplete-css](https://github.com/atom/autocomplete-css)
+* Packages that add [autocomplete providers](https://github.com/atom/autocomplete-plus/wiki/Autocomplete-Providers) are named `autocomplete-[what-they-autocomplete]` &mdash; ex: [autocomplete-css](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-autocomplete-css)
 
 ### Design Decisions
 
-When we make a significant decision in how we maintain the project and what we can or cannot support, we will document it in the [atom/design-decisions repository](https://github.com/atom/design-decisions). If you have a question around how we do things, check to see if it is documented there. If it is *not* documented there, please open a new topic on [Github Discussions, the official Atomium message board](https://github.com/atom/atom/discussions) and ask your question.
+When we make a significant decision in how we maintain the project and what we can or cannot support, we will document it in the [atom/design-decisions repository](https://github.com/atom/design-decisions). If you have a question around how we do things, check to see if it is documented there. If it is *not* documented there, please open a new topic on [Github Discussions, the official Atomium message board](https://github.com/tldr-it-stepankutaj/atomium/discussions) and ask your question.
 
 ## How Can I Contribute?
 
@@ -110,7 +110,7 @@ Before creating bug reports, please check [this list](#before-submitting-a-bug-r
 #### Before Submitting A Bug Report
 
 * **Check the [debugging guide](https://flight-manual.atomium.app/hacking-atomium/sections/debugging/).** You might be able to find the cause of the problem and fix things yourself. Most importantly, check if you can reproduce the problem [in the latest version of Atomium](https://flight-manual.atomium.app/hacking-atomium/sections/debugging/#update-to-the-latest-version), if the problem happens when you run Atomium in [safe mode](https://flight-manual.atomium.app/hacking-atomium/sections/debugging/#check-if-the-problem-shows-up-in-safe-mode), and if you can get the desired behavior by changing [Atomium's or packages' config settings](https://flight-manual.atomium.app/hacking-atomium/sections/debugging/#check-atomium-and-package-settings).
-* **Check the [faq](https://flight-manual.atomium.app/faq/) and the [discussions](https://github.com/atom/atom/discussions)** for a list of common questions and problems.
+* **Check the [faq](https://flight-manual.atomium.app/faq/) and the [discussions](https://github.com/tldr-it-stepankutaj/atomium/discussions)** for a list of common questions and problems.
 * **Determine [which repository the problem should be reported in](#atomium-and-packages)**.
 * **Perform a [cursory search](https://github.com/search?q=+is%3Aissue+user%3Aatom)** to see if the problem has already been reported. If it has **and the issue is still open**, add a comment to the existing issue instead of opening a new one.
 
@@ -125,7 +125,7 @@ Explain the problem and include additional details to help maintainers reproduce
 * **Provide specific examples to demonstrate the steps**. Include links to files or GitHub projects, or copy/pasteable snippets, which you use in those examples. If you're providing snippets in the issue, use [Markdown code blocks](https://help.github.com/articles/markdown-basics/#multiple-lines).
 * **Describe the behavior you observed after following the steps** and point out what exactly is the problem with that behavior.
 * **Explain which behavior you expected to see instead and why.**
-* **Include screenshots and animated GIFs** which show you following the described steps and clearly demonstrate the problem. If you use the keyboard while following the steps, **record the GIF with the [Keybinding Resolver](https://github.com/atom/keybinding-resolver) shown**. You can use [this tool](https://www.cockos.com/licecap/) to record GIFs on macOS and Windows, and [this tool](https://github.com/colinkeenan/silentcast) or [this tool](https://github.com/GNOME/byzanz) on Linux.
+* **Include screenshots and animated GIFs** which show you following the described steps and clearly demonstrate the problem. If you use the keyboard while following the steps, **record the GIF with the [Keybinding Resolver](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-keybinding-resolver) shown**. You can use [this tool](https://www.cockos.com/licecap/) to record GIFs on macOS and Windows, and [this tool](https://github.com/colinkeenan/silentcast) or [this tool](https://github.com/GNOME/byzanz) on Linux.
 * **If you're reporting that Atomium crashed**, include a crash report with a stack trace from the operating system. On macOS, the crash report will be available in `Console.app` under "Diagnostic and usage information" > "User diagnostic reports". Include the crash report in the issue in a [code block](https://help.github.com/articles/markdown-basics/#multiple-lines), a [file attachment](https://help.github.com/articles/file-attachments-on-issues-and-pull-requests/), or put it in a [gist](https://gist.github.com/) and provide link to that gist.
 * **If the problem is related to performance or memory**, include a [CPU profile capture](https://flight-manual.atomium.app/hacking-atomium/sections/debugging/#diagnose-runtime-performance) with your report.
 * **If Chrome's developer tools pane is shown without you triggering it**, that normally means that you have a syntax error in one of your themes or in your `styles.less`. Try running in [Safe Mode](https://flight-manual.atomium.app/hacking-atomium/sections/debugging/#using-safe-mode) and using a different theme or comment out the contents of your `styles.less` to see if that fixes the problem.
@@ -141,7 +141,7 @@ Provide more context by answering these questions:
 
 Include details about your configuration and environment:
 
-* **Which version of Atomium are you using?** You can get the exact version by running `atomium -v` in your terminal, or by starting Atomium and running the `Application: About` command from the [Command Palette](https://github.com/atom/command-palette).
+* **Which version of Atomium are you using?** You can get the exact version by running `atomium -v` in your terminal, or by starting Atomium and running the `Application: About` command from the [Command Palette](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-command-palette).
 * **What's the name and version of the OS you're using**?
 * **Are you running Atomium in a virtual machine?** If so, which VM software are you using and which operating systems and versions are used for the host and the guest?
 * **Which [packages](#atomium-and-packages) do you have installed?** You can get that list by running `apm list --installed`.
@@ -173,7 +173,7 @@ Enhancement suggestions are tracked as [GitHub issues](https://guides.github.com
 * **Include screenshots and animated GIFs** which help you demonstrate the steps or point out the part of Atomium which the suggestion is related to. You can use [this tool](https://www.cockos.com/licecap/) to record GIFs on macOS and Windows, and [this tool](https://github.com/colinkeenan/silentcast) or [this tool](https://github.com/GNOME/byzanz) on Linux.
 * **Explain why this enhancement would be useful** to most Atomium users and isn't something that can or should be implemented as a [community package](#atomium-and-packages).
 * **List some other text editors or applications where this enhancement exists.**
-* **Specify which version of Atomium you're using.** You can get the exact version by running `atomium -v` in your terminal, or by starting Atomium and running the `Application: About` command from the [Command Palette](https://github.com/atom/command-palette).
+* **Specify which version of Atomium you're using.** You can get the exact version by running `atomium -v` in your terminal, or by starting Atomium and running the `Application: About` command from the [Command Palette](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-command-palette).
 * **Specify the name and version of the OS you're using.**
 
 ### Your First Code Contribution
@@ -365,7 +365,7 @@ Please open an issue on `atom/atom` if you have suggestions for new labels, and 
 | `wontfix` | [search][search-atomium-repo-label-wontfix] | [search][search-atomium-org-label-wontfix] | The Atomium core team has decided not to fix these issues for now, either because they're working as intended or for some other reason. |
 | `invalid` | [search][search-atomium-repo-label-invalid] | [search][search-atomium-org-label-invalid] | Issues which aren't valid (e.g. user errors). |
 | `package-idea` | [search][search-atomium-repo-label-package-idea] | [search][search-atomium-org-label-package-idea] | Feature request which might be good candidates for new packages, instead of extending Atomium or core Atomium packages. |
-| `wrong-repo` | [search][search-atomium-repo-label-wrong-repo] | [search][search-atomium-org-label-wrong-repo] | Issues reported on the wrong repository (e.g. a bug related to the [Settings View package](https://github.com/atom/settings-view) was reported on [Atomium core](https://github.com/atom/atom)). |
+| `wrong-repo` | [search][search-atomium-repo-label-wrong-repo] | [search][search-atomium-org-label-wrong-repo] | Issues reported on the wrong repository (e.g. a bug related to the [Settings View package](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-settings-view) was reported on [Atomium core](https://github.com/tldr-it-stepankutaj/atomium)). |
 
 #### Topic Categories
 
@@ -379,7 +379,7 @@ Please open an issue on `atom/atom` if you have suggestions for new labels, and 
 | `security` | [search][search-atomium-repo-label-security] | [search][search-atomium-org-label-security] | Related to security. |
 | `ui` | [search][search-atomium-repo-label-ui] | [search][search-atomium-org-label-ui] | Related to visual design. |
 | `api` | [search][search-atomium-repo-label-api] | [search][search-atomium-org-label-api] | Related to Atomium's public APIs. |
-| `uncaught-exception` | [search][search-atomium-repo-label-uncaught-exception] | [search][search-atomium-org-label-uncaught-exception] | Issues about uncaught exceptions, normally created from the [Notifications package](https://github.com/atom/notifications). |
+| `uncaught-exception` | [search][search-atomium-repo-label-uncaught-exception] | [search][search-atomium-org-label-uncaught-exception] | Issues about uncaught exceptions, normally created from the [Notifications package](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-notifications). |
 | `crash` | [search][search-atomium-repo-label-crash] | [search][search-atomium-org-label-crash] | Reports of Atomium completely crashing. |
 | `auto-indent` | [search][search-atomium-repo-label-auto-indent] | [search][search-atomium-org-label-auto-indent] | Related to auto-indenting text. |
 | `encoding` | [search][search-atomium-repo-label-encoding] | [search][search-atomium-org-label-encoding] | Related to character encoding. |

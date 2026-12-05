@@ -3,6 +3,11 @@
   "productName": "Atomium",
   "version": "1.0.0",
   "description": "Atomium - a hackable text editor, continuing the Atomium project.",
+  "author": {
+    "name": "Stepan Kutaj",
+    "email": "stepan.kutaj@tldr-it.com",
+    "url": "https://www.tldr-it.com"
+  },
   "main": "./src/main-process/main.js",
   "repository": {
     "type": "git",

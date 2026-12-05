@@ -588,7 +588,7 @@ module.exports = class AtomiumApplication extends EventEmitter {
       shell.openExternal('http://flight-manual.atomium.app')
     );
     this.on('application:open-discussions', () =>
-      shell.openExternal('https://github.com/atom/atom/discussions')
+      shell.openExternal('https://github.com/tldr-it-stepankutaj/atomium/discussions')
     );
     this.on('application:open-faq', () =>
       shell.openExternal(require('../urls').faqUrl)
@@ -598,7 +598,7 @@ module.exports = class AtomiumApplication extends EventEmitter {
     );
     this.on('application:report-issue', () =>
       shell.openExternal(
-        'https://github.com/atom/atom/blob/master/CONTRIBUTING.md#reporting-bugs'
+        'https://github.com/tldr-it-stepankutaj/atomium/blob/main/CONTRIBUTING.md#reporting-bugs'
       )
     );
     this.on('application:search-issues', () =>

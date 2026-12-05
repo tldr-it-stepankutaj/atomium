@@ -1,6 +1,11 @@
 # Atomium
 
-Atomium is a hackable text editor for the 21st century, built on [Electron](https://github.com/electron/electron). It is a community fork of [Atom](https://github.com/atom/atom), which GitHub [archived in December 2022](https://github.blog/2022-06-08-sunsetting-atom/): the same editor and package architecture, back under a new name and rebuilt on a modern foundation (TypeScript, current Electron, N-API native modules, a static package registry).
+[![CI](https://github.com/tldr-it-stepankutaj/atomium/actions/workflows/ci.yml/badge.svg)](https://github.com/tldr-it-stepankutaj/atomium/actions/workflows/ci.yml)
+[![Release](https://github.com/tldr-it-stepankutaj/atomium/actions/workflows/release.yml/badge.svg)](https://github.com/tldr-it-stepankutaj/atomium/actions/workflows/release.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+[![last commit](https://img.shields.io/github/last-commit/tldr-it-stepankutaj/atomium?color=5B4FE9)](https://github.com/tldr-it-stepankutaj/atomium/commits/main)
+
+Atomium is a hackable text editor for the 21st century, built on [Electron](https://github.com/electron/electron). It is a community fork of [Atom](https://github.com/tldr-it-stepankutaj/atomium), which GitHub [archived in December 2022](https://github.blog/2022-06-08-sunsetting-atom/): the same editor and package architecture, back under a new name and rebuilt on a modern foundation (TypeScript, current Electron, N-API native modules, a static package registry).
 
 Atomium is an independent project released under the MIT license. It is not affiliated with GitHub.
 
@@ -69,10 +74,10 @@ repeat these steps to upgrade to future releases.
 
 ## Discussion
 
-* Discuss Atomium on [GitHub Discussions](https://github.com/atom/atom/discussions)
+* Discuss Atomium on [GitHub Discussions](https://github.com/tldr-it-stepankutaj/atomium/discussions)
 
 ## License
 
-[MIT](https://github.com/atom/atom/blob/master/LICENSE.md)
+[MIT](https://github.com/tldr-it-stepankutaj/atomium/blob/main/LICENSE.md)
 
 When using the Atomium or other GitHub logos, be sure to follow the [GitHub logo guidelines](https://github.com/logos).

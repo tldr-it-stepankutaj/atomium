@@ -5,8 +5,8 @@ const { Emitter } = require('event-kit');
 // You should not create a `Panel` directly, instead use {Workspace::addTopPanel}
 // and friends to add panels.
 //
-// Examples: [status-bar](https://github.com/atom/status-bar)
-// and [find-and-replace](https://github.com/atom/find-and-replace) both use
+// Examples: [status-bar](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-status-bar)
+// and [find-and-replace](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-find-and-replace) both use
 // panels.
 module.exports = class Panel {
   /*

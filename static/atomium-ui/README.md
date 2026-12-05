@@ -4,7 +4,7 @@ This is Atomium's UI library. Originally forked from Bootstrap `3.3.6`, then mer
 
 ## Components
 
-Here a list of [all components](atomium-ui.less). Open the [Styleguide](https://github.com/atom/styleguide) package (`cmd-ctrl-shift-g`) to see them in action and how to use them.
+Here a list of [all components](atomium-ui.less). Open the [Styleguide](https://github.com/tldr-it-stepankutaj/atomium-packages/tree/main/packages/atomium-styleguide) package (`cmd-ctrl-shift-g`) to see them in action and how to use them.
 
 ![Styleguide](https://cloud.githubusercontent.com/assets/378023/15767543/ccecf9bc-2983-11e6-9c5e-d228d39f52b0.png)
 

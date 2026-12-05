@@ -27,7 +27,7 @@ const platformMenu = __guard__(__guard__(require('../package.json'), x1 => x1._a
 //
 // ## Menu CSON Format
 //
-// Here is an example from the [tree-view](https://github.com/atom/tree-view/blob/master/menus/tree-view.cson):
+// Here is an example from the [tree-view](https://github.com/tldr-it-stepankutaj/atomium-packages/blob/main/packages/atomium-tree-view/menus/tree-view.cson):
 //
 // ```coffee
 // [
