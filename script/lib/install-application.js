@@ -3,7 +3,7 @@
 const fs = require('fs-extra');
 const handleTilde = require('./handle-tilde');
 const path = require('path');
-const template = require('lodash.template');
+const template = require('underscore').template;
 const startCase = require('lodash.startcase');
 const execSync = require('child_process').execSync;
 
@@ -68,11 +68,12 @@ module.exports = function(packagedAppPath, installDir) {
       console.log(
         `Administrator elevation required to install into "${installationDirPath}"`
       );
-      const fsAdmin = require('fs-admin');
       return new Promise((resolve, reject) => {
-        fsAdmin.recursiveCopy(packagedAppPath, installationDirPath, error => {
-          error ? reject(error) : resolve();
-        });
+        require('child_process').execFile(
+          'sudo',
+          ['cp', '-R', packagedAppPath, installationDirPath],
+          error => (error ? reject(error) : resolve())
+        );
       });
     }
   } else {

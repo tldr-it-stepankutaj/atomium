@@ -8,7 +8,7 @@ const includePathInPackagedApp = require('./include-path-in-packaged-app');
 const getLicenseText = require('./get-license-text');
 const path = require('path');
 const spawnSync = require('./spawn-sync');
-const template = require('lodash.template');
+const template = require('underscore').template;
 
 const CONFIG = require('../config');
 const HOST_ARCH = hostArch();

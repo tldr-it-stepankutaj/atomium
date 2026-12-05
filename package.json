@@ -125,7 +125,7 @@
     "atomium-line-ending-selector": "npm:@tldr-it-stepankutaj/atomium-line-ending-selector@1.0.1",
     "line-top-index": "0.3.1",
     "atomium-link": "npm:@tldr-it-stepankutaj/atomium-link@1.0.1",
-    "atomium-markdown-preview": "npm:@tldr-it-stepankutaj/atomium-markdown-preview@1.0.1",
+    "atomium-markdown-preview": "npm:@tldr-it-stepankutaj/atomium-markdown-preview@1.0.0",
     "atomium-metrics": "npm:@tldr-it-stepankutaj/atomium-metrics@1.0.1",
     "minimatch": "^3.0.3",
     "mocha": "6.2.3",

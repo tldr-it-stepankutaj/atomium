@@ -4,7 +4,7 @@ const assert = require('assert');
 const fs = require('fs-extra');
 const path = require('path');
 const spawnSync = require('./spawn-sync');
-const template = require('lodash.template');
+const template = require('underscore').template;
 
 const CONFIG = require('../config');
 

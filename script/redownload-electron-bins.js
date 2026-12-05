@@ -1,50 +1,21 @@
-const { spawn } = require('child_process');
+// Makes sure electron-mksnapshot holds the binaries of exactly the Electron
+// version in ../package.json (its own version only follows the latest patch).
+const { spawnSync } = require('child_process');
 
 const electronVersion = require('./config').appMetadata.electronVersion;
 
 if (process.env.ELECTRON_CUSTOM_VERSION !== electronVersion) {
-  const electronEnv = process.env.ELECTRON_CUSTOM_VERSION;
-  console.info(
-    `env var ELECTRON_CUSTOM_VERSION is not set,\n` +
-      `or doesn't match electronVersion in ../package.json.\n` +
-      `(is: "${electronEnv}", wanted: "${electronVersion}").\n` +
-      `Setting, and re-downloading chromedriver and mksnapshot.\n`
-  );
-
   process.env.ELECTRON_CUSTOM_VERSION = electronVersion;
-  const downloadChromedriverPath = require.resolve(
-    'electron-chromedriver/download-chromedriver.js'
-  );
   const downloadMksnapshotPath = require.resolve(
     'electron-mksnapshot/download-mksnapshot.js'
   );
-  const downloadChromedriver = spawn('node', [downloadChromedriverPath]);
-  const downloadMksnapshot = spawn('node', [downloadMksnapshotPath]);
-  var exitStatus;
-
-  downloadChromedriver.on('close', code => {
-    if (code === 0) {
-      exitStatus = 'success';
-    } else {
-      exitStatus = 'error';
-    }
-
-    console.info(
-      `info: Done re-downloading chromedriver. Status: ${exitStatus}`
+  const result = spawnSync('node', [downloadMksnapshotPath], {
+    encoding: 'utf8'
+  });
+  if (result.status !== 0) {
+    console.error(
+      `Re-downloading mksnapshot for Electron ${electronVersion} failed:\n${result.stderr}`
     );
-  });
-
-  downloadMksnapshot.on('close', code => {
-    if (code === 0) {
-      exitStatus = 'success';
-    } else {
-      exitStatus = 'error';
-    }
-
-    console.info(`info: Done re-downloading mksnapshot. Status: ${exitStatus}`);
-  });
-} else {
-  console.info(
-    'info: env var "ELECTRON_CUSTOM_VERSION" is already set correctly.\n(No need to re-download chromedriver or mksnapshot). Skipping.\n'
-  );
+    process.exit(1);
+  }
 }
