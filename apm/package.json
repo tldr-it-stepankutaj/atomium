@@ -7,8 +7,8 @@
   },
   "dependencies": {
     "atom-package-manager": "2.6.2",
-    "git-utils": "git+https://github.com/tldr-it-stepankutaj/atomium-libs.git#lib-git-utils",
-    "oniguruma": "git+https://github.com/tldr-it-stepankutaj/atomium-libs.git#lib-oniguruma"
+    "git-utils": "https://github.com/tldr-it-stepankutaj/atomium-libs/releases/download/v1.0.4/git-utils-1.0.0.tgz",
+    "oniguruma": "https://github.com/tldr-it-stepankutaj/atomium-libs/releases/download/v1.0.4/oniguruma-1.0.0.tgz"
   },
   "overrides": {
     "oniguruma": "$oniguruma",
