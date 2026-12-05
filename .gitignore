@@ -20,3 +20,4 @@ spec/fixtures/evil-files/
 out/
 /electron/
 .idea/
+package-lock.json
