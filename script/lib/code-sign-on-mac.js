@@ -4,7 +4,6 @@ const fs = require('fs-extra');
 const os = require('os');
 const path = require('path');
 const spawnSync = require('./spawn-sync');
-const osxSign = require('electron-osx-sign');
 const macEntitlementsPath = path.join(
   CONFIG.repositoryRootPath,
   'resources',
@@ -130,7 +129,7 @@ module.exports = async function(packagedAppPath) {
     console.log(`Code-signing application at ${packagedAppPath}`);
 
     try {
-      await osxSign.signAsync({
+      await require('electron-osx-sign').signAsync({
         app: packagedAppPath,
         entitlements: macEntitlementsPath,
         'entitlements-inherit': macEntitlementsPath,

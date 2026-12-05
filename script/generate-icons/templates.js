@@ -1,7 +1,8 @@
 'use strict';
 
-// SVG templates for the Atomium logo: an "A" built from nodes and bonds
-// (a molecule), drawn on a 100x100 grid.
+// SVG templates for the Atomium logo: an atom (a nucleus ring and two crossing
+// orbits, one of them open at both ends) drawn from the 512x512 source
+// resources/app-icons/src/atomium-mark.svg.
 
 const CHANNELS = {
   stable: { from: '#7C5CFF', to: '#4338CA', accent: '#5B4FE9' },
@@ -10,28 +11,15 @@ const CHANNELS = {
   nightly: { from: '#64748B', to: '#0F172A', accent: '#334155' }
 };
 
-// Geometry of the mark (100x100 box).
-const APEX = [50, 11];
-const LEFT = [18, 89];
-const RIGHT = [82, 89];
-const BAR_Y = 60;
-const barX = side => {
-  const t = (BAR_Y - APEX[1]) / (LEFT[1] - APEX[1]);
-  return side === 'left'
-    ? APEX[0] + (LEFT[0] - APEX[0]) * t
-    : APEX[0] + (RIGHT[0] - APEX[0]) * t;
-};
+// Orbit path in 512x512 units (two ellipses 294x159, rotated -45 and 45 degrees).
+const ORBITS = 'M347.79 23.49A294 159 -45 1 1 230.49 73.33M179.42 401.2A294 159 45 1 1 266.64 459.41';
 
-// The mark as SVG elements in 100x100 units; `color` fills bonds and nodes.
+// The mark as SVG elements in a 100x100 box (the 512 drawing is scaled to 80
+// units and centred); `color` is the stroke colour.
 function mark(color, extra = '') {
-  const [lx, rx] = [barX('left'), barX('right')];
-  return `<g ${extra} stroke="${color}" stroke-width="7" stroke-linecap="round" fill="${color}">
-    <path d="M${LEFT[0]} ${LEFT[1]} L${APEX[0]} ${APEX[1]} L${RIGHT[0]} ${RIGHT[1]} M${lx.toFixed(2)} ${BAR_Y} L${rx.toFixed(2)} ${BAR_Y}" fill="none"/>
-    <circle cx="${APEX[0]}" cy="${APEX[1]}" r="9" stroke="none"/>
-    <circle cx="${LEFT[0]}" cy="${LEFT[1]}" r="8" stroke="none"/>
-    <circle cx="${RIGHT[0]}" cy="${RIGHT[1]}" r="8" stroke="none"/>
-    <circle cx="${lx.toFixed(2)}" cy="${BAR_Y}" r="5.5" stroke="none"/>
-    <circle cx="${rx.toFixed(2)}" cy="${BAR_Y}" r="5.5" stroke="none"/>
+  return `<g ${extra} transform="translate(10 10) scale(0.15625)" fill="none" stroke="${color}" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="256" cy="256" r="60"/>
+    <path d="${ORBITS}"/>
   </g>`;
 }
 

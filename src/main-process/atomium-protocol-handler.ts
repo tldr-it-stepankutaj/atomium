@@ -32,7 +32,7 @@ module.exports = class AtomiumProtocolHandler {
   // Creates the 'atomium' custom protocol handler.
   registerAtomiumProtocol() {
     protocol.registerFileProtocol('atomium', (request, callback) => {
-      const relativePath = path.normalize(request.url.substr(7));
+      const relativePath = path.normalize(request.url.substr('atomium://'.length));
 
       let filePath;
       if (relativePath.indexOf('assets/') === 0) {
@@ -42,10 +42,20 @@ module.exports = class AtomiumProtocolHandler {
       }
 
       if (!filePath) {
-        for (let loadPath of this.loadPaths) {
-          filePath = path.join(loadPath, relativePath);
-          const stat = fs.statSyncNoException(filePath);
-          if (stat && stat.isFile()) break;
+        // Bundled packages are installed as `atomium-<name>`, so also try
+        // that folder for URLs written as atomium://<name>/...
+        const parts = relativePath.split(path.sep);
+        const candidates = [relativePath];
+        if (parts[0] && !parts[0].startsWith('atomium-')) {
+          candidates.push(['atomium-' + parts[0], ...parts.slice(1)].join(path.sep));
+        }
+        search: for (let candidate of candidates) {
+          for (let loadPath of this.loadPaths) {
+            const candidatePath = path.join(loadPath, candidate);
+            const stat = fs.statSyncNoException(candidatePath);
+            filePath = candidatePath;
+            if (stat && stat.isFile()) break search;
+          }
         }
       }
 

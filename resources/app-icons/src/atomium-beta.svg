@@ -12,12 +12,8 @@
   </defs>
   <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)" filter="url(#shadow)"/>
   <rect x="100" y="100" width="824" height="453.20000000000005" rx="185" fill="url(#gloss)"/>
-  <svg x="264.8" y="264.8" width="494.4" height="494.4" viewBox="0 0 100 100"><g  stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="#FFFFFF">
-    <path d="M18 89 L50 11 L82 89 M29.90 60 L70.10 60" fill="none"/>
-    <circle cx="50" cy="11" r="9" stroke="none"/>
-    <circle cx="18" cy="89" r="8" stroke="none"/>
-    <circle cx="82" cy="89" r="8" stroke="none"/>
-    <circle cx="29.90" cy="60" r="5.5" stroke="none"/>
-    <circle cx="70.10" cy="60" r="5.5" stroke="none"/>
+  <svg x="264.8" y="264.8" width="494.4" height="494.4" viewBox="0 0 100 100"><g  transform="translate(10 10) scale(0.15625)" fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="256" cy="256" r="60"/>
+    <path d="M347.79 23.49A294 159 -45 1 1 230.49 73.33M179.42 401.2A294 159 45 1 1 266.64 459.41"/>
   </g></svg>
 </svg>

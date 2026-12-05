@@ -1020,6 +1020,16 @@ module.exports = class PackageManager {
   }
 
   normalizePackageMetadata(metadata) {
+    // Published copies are named @tldr-it-stepankutaj/atomium-<name> (GitHub Packages needs a
+    // scope); Atomium identifies a package by its plain name.
+    if (
+      metadata != null &&
+      typeof metadata.name === 'string' &&
+      metadata.name.startsWith('@tldr-it-stepankutaj/')
+    ) {
+      metadata.name = metadata.name.replace(/^@[^/]+\//, '');
+    }
+
     if (metadata != null) {
       normalizePackageData =
         normalizePackageData || require('normalize-package-data');

@@ -90,6 +90,10 @@ function buildBundledPackagesMetadata() {
       );
     }
 
+    // Published copies are named @<owner>/atomium-<name> (GitHub Packages needs a scope),
+    // but Atomium identifies a package by its plain name (= the node_modules folder).
+    packageMetadata.name = packageName;
+
     delete packageMetadata['_from'];
     delete packageMetadata['_id'];
     delete packageMetadata['dist'];

@@ -6,12 +6,8 @@
   <path d="M190 80 H650 L850 280 V930 a40 40 0 0 1 -40 40 H190 a40 40 0 0 1 -40 -40 V120 a40 40 0 0 1 40 -40 Z" fill="url(#page)" filter="url(#shadow)"/>
   <path d="M650 80 V240 a40 40 0 0 0 40 40 H850 Z" fill="#DADCE6"/>
   <rect x="312" y="400" width="400" height="400" rx="92" fill="url(#bg)"/>
-  <svg x="372" y="460" width="280" height="280" viewBox="0 0 100 100"><g  stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="#FFFFFF">
-    <path d="M18 89 L50 11 L82 89 M29.90 60 L70.10 60" fill="none"/>
-    <circle cx="50" cy="11" r="9" stroke="none"/>
-    <circle cx="18" cy="89" r="8" stroke="none"/>
-    <circle cx="82" cy="89" r="8" stroke="none"/>
-    <circle cx="29.90" cy="60" r="5.5" stroke="none"/>
-    <circle cx="70.10" cy="60" r="5.5" stroke="none"/>
+  <svg x="372" y="460" width="280" height="280" viewBox="0 0 100 100"><g  transform="translate(10 10) scale(0.15625)" fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="256" cy="256" r="60"/>
+    <path d="M347.79 23.49A294 159 -45 1 1 230.49 73.33M179.42 401.2A294 159 45 1 1 266.64 459.41"/>
   </g></svg>
 </svg>

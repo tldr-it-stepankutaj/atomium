@@ -49,6 +49,14 @@ module.exports = class AutoUpdateManager extends EventEmitter {
       ({ autoUpdater } = require('electron'));
     }
 
+    // There is no public update feed yet: without an explicitly configured
+    // ATOMIUM_UPDATE_URL_PREFIX report updates as unsupported instead of
+    // failing every "Check now" with an error.
+    if (!process.env.ATOMIUM_UPDATE_URL_PREFIX) {
+      this.setState(UnsupportedState);
+      return;
+    }
+
     autoUpdater.on('error', (event, message) => {
       this.setState(ErrorState, message);
       this.emitWindowEvent('update-error');

@@ -2,7 +2,7 @@
   "name": "atomium-bundled-apm",
   "description": "Atomium's bundled apm",
   "dependencies": {
-    "atom-package-manager": "2.6.2",
+    "atom-package-manager": "git+https://github.com/tldr-it-stepankutaj/apm.git",
     "git-utils": "npm:@tldr-it-stepankutaj/atomium-git-utils@1.0.0",
     "oniguruma": "npm:@tldr-it-stepankutaj/atomium-oniguruma@1.0.0"
   },
