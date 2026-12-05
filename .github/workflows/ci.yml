@@ -26,11 +26,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-      - name: GitHub Packages auth (read @tldr-it-stepankutaj/* packages)
+      - name: GitHub Packages auth (packages + private apm git dependency)
         shell: bash
         env:
           NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_TOKEN || github.token }}
-        run: echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> "$HOME/.npmrc"
+        run: |
+          echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> "$HOME/.npmrc"
+          # the private apm repo is a git dependency; npm tries ssh, so rewrite to https + token
+          git config --global url."https://x-access-token:${NODE_AUTH_TOKEN}@github.com/".insteadOf "ssh://git@github.com/"
+          git config --global --add url."https://x-access-token:${NODE_AUTH_TOKEN}@github.com/".insteadOf "git@github.com:"
+          git config --global --add url."https://x-access-token:${NODE_AUTH_TOKEN}@github.com/".insteadOf "https://github.com/"
       - run: script/bootstrap --ci
       - run: script/lint
       - run: npm run typecheck
@@ -58,11 +63,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libsecret-1-dev libx11-dev libxkbfile-dev \
             libgtk-3-dev libnss3 libasound2-dev xvfb fakeroot rpm
-      - name: GitHub Packages auth (read @tldr-it-stepankutaj/* packages)
+      - name: GitHub Packages auth (packages + private apm git dependency)
         shell: bash
         env:
           NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_TOKEN || github.token }}
-        run: echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> "$HOME/.npmrc"
+        run: |
+          echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> "$HOME/.npmrc"
+          # the private apm repo is a git dependency; npm tries ssh, so rewrite to https + token
+          git config --global url."https://x-access-token:${NODE_AUTH_TOKEN}@github.com/".insteadOf "ssh://git@github.com/"
+          git config --global --add url."https://x-access-token:${NODE_AUTH_TOKEN}@github.com/".insteadOf "git@github.com:"
+          git config --global --add url."https://x-access-token:${NODE_AUTH_TOKEN}@github.com/".insteadOf "https://github.com/"
       - name: Build
         run: node script/build --ci
       - name: Core main-process tests
