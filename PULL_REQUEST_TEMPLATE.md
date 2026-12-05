@@ -1,10 +1,20 @@
-⚛👋 Hello there! Welcome. Please follow the steps below to tell us about your contribution.
+<!-- PR title: Conventional Commits, e.g. `fix(scope): short summary` (see CONTRIBUTING.md) -->
 
-1. Copy the correct template for your contribution
-  - 🐛 Are you fixing a bug? Copy the template from <https://bit.ly/atomium-bugfix-pr>
-  - 📈 Are you improving performance? Copy the template from <https://bit.ly/atomium-perf-pr>
-  - 📝 Are you updating documentation? Copy the template from <https://bit.ly/atomium-docs-pr>
-  - 💻 Are you changing functionality? Copy the template from <https://bit.ly/atomium-behavior-pr>
-2. Replace this text with the contents of the template
-3. Fill in all sections of the template
-4. Click "Create pull request"
+## Summary
+
+<!-- What does this change and why? Link the issue it closes: Fixes #123 -->
+
+## Changes
+
+-
+
+## How it was tested
+
+<!-- Specs added/updated, manual steps, platforms (macOS / Linux / Windows) -->
+
+## Checklist
+
+- [ ] `script/lint` and `npm run typecheck` pass
+- [ ] Specs added or updated for behavior changes
+- [ ] `CHANGELOG.md` updated (user-visible changes)
+- [ ] Docs updated if needed

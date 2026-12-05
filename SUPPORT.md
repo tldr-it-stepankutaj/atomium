@@ -1,9 +1,14 @@
 # Atomium Support
 
-If you're looking for support for Atomium there are a lot of options, check out:
+- **Questions and ideas** – [GitHub Discussions](https://github.com/tldr-it-stepankutaj/atomium/discussions)
+- **Bugs and feature requests** – [GitHub Issues](https://github.com/tldr-it-stepankutaj/atomium/issues)
+  (please use the templates and include your Atomium version, OS and steps to reproduce)
+- **Package problems** – the bundled packages live in
+  [atomium-packages](https://github.com/tldr-it-stepankutaj/atomium-packages/issues); the `apm` command in
+  [apm](https://github.com/tldr-it-stepankutaj/apm/issues); native libraries in
+  [atomium-libs](https://github.com/tldr-it-stepankutaj/atomium-libs/issues)
+- **Security vulnerabilities** – do not open a public issue, see [SECURITY.md](SECURITY.md)
 
-* User Documentation &mdash; [The Atomium Flight Manual](https://flight-manual.atomium.app)
-* Developer Documentation &mdash; [Atomium API Documentation](https://atomium.app/docs/api/latest)
-* Message Board &mdash; [Github Discussions, the official Atomium message board](https://github.com/tldr-it-stepankutaj/atomium/discussions)
-
-On Atoms Github Discussions board, there are a bunch of helpful community members that should be willing to point you in the right direction.
+Please do not file issues to ask questions; Discussions get answers faster and help others find them.
+The original Atom documentation (the Flight Manual) is archived upstream and is still a useful reference
+for the editor and package API, but some of it no longer applies to Atomium.

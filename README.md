@@ -5,79 +5,90 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 [![last commit](https://img.shields.io/github/last-commit/tldr-it-stepankutaj/atomium?color=5B4FE9)](https://github.com/tldr-it-stepankutaj/atomium/commits/main)
 
-Atomium is a hackable text editor for the 21st century, built on [Electron](https://github.com/electron/electron). It is a community fork of [Atom](https://github.com/tldr-it-stepankutaj/atomium), which GitHub [archived in December 2022](https://github.blog/2022-06-08-sunsetting-atom/): the same editor and package architecture, back under a new name and rebuilt on a modern foundation (TypeScript, current Electron, N-API native modules, a static package registry).
+Atomium is a hackable text editor for the 21st century, built on [Electron](https://github.com/electron/electron).
+It is a community fork of [Atom](https://github.com/atom/atom), which GitHub
+[archived in December 2022](https://github.blog/2022-06-08-sunsetting-atom/): the same editor and package
+architecture, back under a new name and rebuilt on a modern foundation (TypeScript, current Electron,
+N-API native modules, a static package registry).
+
+- **Hackable** – almost everything is a package; themes, languages and UI can all be changed or replaced.
+- **Private** – no telemetry, no crash upload, no accounts.
+- **Modern** – Electron 45, TypeScript, Tree-sitter and TextMate grammars.
 
 Atomium is an independent project released under the MIT license. It is not affiliated with GitHub.
 
-Visit [atomium.app](https://atomium.app) to learn more, or open an issue or discussion in the [repository](https://github.com/tldr-it-stepankutaj/atomium).
-
-This project adheres to the Contributor Covenant [code of conduct](CODE_OF_CONDUCT.md).
-By participating, you are expected to uphold this code. Please report unacceptable behavior to the maintainers by opening an issue.
-
-## Documentation
-
-If you want to read about using Atomium or developing packages in Atomium, the [Atomium Flight Manual](https://flight-manual.atomium.app) is free and available online. You can find the source to the manual in [atom/flight-manual.atomium.app](https://github.com/atom/flight-manual.atomium.app).
-
-The [API reference](https://atomium.app/docs/api) for developing packages is also documented on Atomium.app.
-
 ## Installing
 
-### Prerequisites
-- [Git](https://git-scm.com)
+Download the latest build from the [releases page](https://github.com/tldr-it-stepankutaj/atomium/releases/latest).
+Files are named `atomium-<version>-<platform>-<arch>.<ext>`; `SHA256SUMS.txt` lists their checksums.
+
+> Release builds are **not code-signed yet**. macOS Gatekeeper and Windows SmartScreen will warn on first launch
+> (macOS: right-click the app → *Open*; Windows: *More info* → *Run anyway*).
+> Atomium does not update itself; install a newer release over the old one. Bundled packages can be updated
+> from *Settings → Updates* or with `apm upgrade`.
 
 ### macOS
 
-Download the latest [Atomium release](https://github.com/tldr-it-stepankutaj/atomium/releases/latest).
-
-Atomium will automatically update when a new release is available.
+Open `atomium-<version>-mac-arm64.dmg` and drag **Atomium** to **Applications**
+(a `.zip` with the same app is available too).
 
 ### Windows
 
-Download the latest [Atomium installer](https://github.com/tldr-it-stepankutaj/atomium/releases/latest). `AtomiumSetup.exe` is 32-bit. For 64-bit systems, download `AtomiumSetup-x64.exe`.
+Run `AtomiumSetup-<version>-x64.exe`, or unpack `atomium-<version>-windows-x64.zip` (portable, no installer).
 
-Atomium will automatically update when a new release is available.
+### Linux (64-bit)
 
-You can also download `atomium-windows.zip` (32-bit) or `atomium-x64-windows.zip` (64-bit) from the [releases page](https://github.com/tldr-it-stepankutaj/atomium/releases/latest).
-The `.zip` version will not automatically update.
-
-Using [Chocolatey](https://chocolatey.org)? Run `cinst Atomium` to install the latest version of Atomium.
-
-### Linux
-
-Atomium is only available for 64-bit Linux systems.
-
-Configure your distribution's package manager to install and update Atomium by following the [Linux installation instructions](https://flight-manual.atomium.app/getting-started/sections/installing-atomium/#platform-linux) in the Flight Manual.  You will also find instructions on how to install Atomium's official Linux packages without using a package repository, though you will not get automatic updates after installing Atomium this way.
-
-#### Archive extraction
-
-An archive is available for people who don't want to install `atomium` as root.
-
-This version enables you to install multiple Atomium versions in parallel. It has been built on Ubuntu 64-bit,
-but should be compatible with other Linux distributions.
-
-1. Install dependencies (on Ubuntu):
 ```sh
-sudo apt install git libasound2 libcurl4 libgbm1 libgcrypt20 libgtk-3-0 libnotify4 libnss3 libglib2.0-bin xdg-utils libx11-xcb1 libxcb-dri3-0 libxss1 libxtst6 libxkbfile1
+sudo apt install ./atomium-<version>-linux-amd64.deb          # Debian, Ubuntu
+sudo dnf install ./atomium-<version>-linux-x86_64.rpm         # Fedora, RHEL
 ```
-2. Download `atomium-amd64.tar.gz` from the [Atomium releases page](https://github.com/tldr-it-stepankutaj/atomium/releases/latest).
-3. Run `tar xf atomium-amd64.tar.gz` in the directory where you want to extract the Atomium folder.
-4. Launch Atomium using the installed `atomium` command from the newly extracted directory.
 
-The Linux version does not currently automatically update so you will need to
-repeat these steps to upgrade to future releases.
+Or, without root, extract `atomium-<version>-linux-amd64.tar.gz` and run `atomium` from the extracted folder.
+The archive needs (Ubuntu names): `git libasound2 libcurl4 libgbm1 libgcrypt20 libgtk-3-0 libnotify4 libnss3
+libglib2.0-bin xdg-utils libx11-xcb1 libxcb-dri3-0 libxss1 libxtst6 libxkbfile1`.
 
-## Building
+## Packages
 
-* [Linux](https://flight-manual.atomium.app/hacking-atomium/sections/hacking-on-atomium-core/#platform-linux)
-* [macOS](https://flight-manual.atomium.app/hacking-atomium/sections/hacking-on-atomium-core/#platform-mac)
-* [Windows](https://flight-manual.atomium.app/hacking-atomium/sections/hacking-on-atomium-core/#platform-windows)
+Atomium's functionality lives in packages. The bundled ones are maintained in
+[atomium-packages](https://github.com/tldr-it-stepankutaj/atomium-packages) and are named `atomium-<name>`.
+Install more with the editor (*Settings → Install*) or the `apm` command
+([apm](https://github.com/tldr-it-stepankutaj/apm)). Old community packages that rely on `engines.atom`,
+`atom-text-editor` selectors or the `atom` global are not compatible.
 
-## Discussion
+## Building from source
 
-* Discuss Atomium on [GitHub Discussions](https://github.com/tldr-it-stepankutaj/atomium/discussions)
+Requirements: Node 26, Python 3, a C++ toolchain, and a GitHub token with `read:packages` in `~/.npmrc` (bundled
+packages and native libraries are published to GitHub Packages, see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+```sh
+script/build            # output goes to out/
+script/build --create-dmg --compress-artifacts     # macOS: dmg + zip (needs `pip install dmgbuild`)
+script/test --core-main                            # tests run against the built app
+```
+
+`script/build-local.sh` is a one-shot local build. More in [CONTRIBUTING.md](CONTRIBUTING.md) and `CLAUDE.md`.
+
+## Releases
+
+Pushing a tag `vX.Y.Z` builds installers for macOS, Linux and Windows
+(`.github/workflows/release.yml`) and publishes a GitHub Release. See the [changelog](CHANGELOG.md).
+
+## Related repositories
+
+| Repository | Purpose |
+| --- | --- |
+| [atomium](https://github.com/tldr-it-stepankutaj/atomium) | the editor (this repository) |
+| [atomium-packages](https://github.com/tldr-it-stepankutaj/atomium-packages) | bundled packages, themes and grammars |
+| [atomium-libs](https://github.com/tldr-it-stepankutaj/atomium-libs) | native libraries (text-buffer, oniguruma, tree-sitter, ...) |
+| [apm](https://github.com/tldr-it-stepankutaj/apm) | package manager CLI |
+
+## Community and support
+
+See [SUPPORT.md](SUPPORT.md). Ask questions in
+[GitHub Discussions](https://github.com/tldr-it-stepankutaj/atomium/discussions); report bugs as
+[issues](https://github.com/tldr-it-stepankutaj/atomium/issues); security problems follow [SECURITY.md](SECURITY.md).
+This project adheres to the Contributor Covenant [code of conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
-[MIT](https://github.com/tldr-it-stepankutaj/atomium/blob/main/LICENSE.md)
-
-When using the Atomium or other GitHub logos, be sure to follow the [GitHub logo guidelines](https://github.com/logos).
+[MIT](LICENSE.md). Copyright (c) 2011-2022 GitHub Inc. (original Atom), 2022-present the Atomium contributors.
