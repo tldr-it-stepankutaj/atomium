@@ -660,12 +660,10 @@ describe('AtomiumApplication', function() {
             parseCommandLine(['atomium://package-without-url-main/test'])
           );
           assert.notStrictEqual(uw, w0);
+          // `.ts` when running from a source checkout, `.js` in a built app
           assert.strictEqual(
-            uw.loadSettings.windowInitializationScript,
-            path.resolve(
-              __dirname,
-              '../../src/initialize-application-window.js'
-            )
+            uw.loadSettings.windowInitializationScript.replace(/\.(js|ts)$/, ''),
+            path.resolve(__dirname, '../../src/initialize-application-window')
           );
 
           uw.emit('window:loaded');

@@ -53,6 +53,7 @@ module.exports = function(packagePath, ci, stdioOptions, options = {}) {
   // vscode-ripgrep has no binding.gyp, its postinstall downloads the rg binary.
   const ripgrep = path.join(packagePath, 'node_modules', 'vscode-ripgrep');
   if (fs.existsSync(ripgrep) && !fs.existsSync(path.join(ripgrep, 'bin'))) {
+    patchRipgrepWindowsUnzip(ripgrep);
     toRebuild.push('vscode-ripgrep');
   }
   if (toRebuild.length > 0) run(['rebuild', '--loglevel=error', ...toRebuild]);
@@ -94,4 +95,19 @@ function fixBrokenPackageMains(nodeModulesPath) {
       fs.writeFileSync(manifest, JSON.stringify(metadata, null, 2) + '\n');
     }
   }
+}
+
+// vscode-ripgrep unzips its Windows download with PowerShell's Expand-Archive,
+// which fails on current runners ("Cannot find an overload for
+// ExtractToDirectory"). Windows ships bsdtar, which unpacks zip files too.
+function patchRipgrepWindowsUnzip(ripgrepDir) {
+  if (process.platform !== 'win32') return;
+  const file = path.join(ripgrepDir, 'lib', 'download.js');
+  if (!fs.existsSync(file)) return;
+  const source = fs.readFileSync(file, 'utf8');
+  const patched = source.replace(
+    'await unzipWindows(zipPath, destinationDir);',
+    'await untar(zipPath, destinationDir);'
+  );
+  if (patched !== source) fs.writeFileSync(file, patched);
 }
