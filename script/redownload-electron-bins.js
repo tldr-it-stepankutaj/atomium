@@ -1,6 +1,9 @@
 // Makes sure electron-mksnapshot holds the binaries of exactly the Electron
 // version in ../package.json (its own version only follows the latest patch).
 const { spawnSync } = require('child_process');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
 
 const electronVersion = require('./config').appMetadata.electronVersion;
 
@@ -18,4 +21,43 @@ if (process.env.ELECTRON_CUSTOM_VERSION !== electronVersion) {
     );
     process.exit(1);
   }
+  repairIncompleteExtraction(path.dirname(downloadMksnapshotPath));
+}
+
+// Node 26 can extract only part of the archive (the `mksnapshot` binary alone,
+// without `mksnapshot_args`, `v8_context_snapshot_generator`, ...), which makes
+// mksnapshot fail later with a bare "Error running mksnapshot". When that
+// happens, unpack the cached archive again with the system tool.
+function repairIncompleteExtraction(packageDir) {
+  const binDir = path.join(packageDir, 'bin');
+  if (fs.existsSync(path.join(binDir, 'mksnapshot_args'))) return;
+
+  const zipName = `mksnapshot-v${electronVersion}-${process.platform}-${process.arch}.zip`;
+  const cacheRoots = [
+    process.env.ELECTRON_CACHE,
+    path.join(os.homedir(), 'Library', 'Caches', 'electron'),
+    path.join(os.homedir(), '.cache', 'electron'),
+    process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'electron', 'Cache')
+  ].filter(Boolean);
+
+  for (const root of cacheRoots) {
+    if (!fs.existsSync(root)) continue;
+    for (const entry of fs.readdirSync(root)) {
+      const zip = path.join(root, entry, zipName);
+      if (!fs.existsSync(zip)) continue;
+      fs.rmSync(binDir, { recursive: true, force: true });
+      fs.mkdirSync(binDir, { recursive: true });
+      const tool = process.platform === 'win32' ? 'tar' : 'unzip';
+      const args = process.platform === 'win32' ? ['-xf', zip, '-C', binDir] : ['-q', '-o', zip, '-d', binDir];
+      const unpacked = spawnSync(tool, args, { encoding: 'utf8' });
+      if (unpacked.status === 0 && fs.existsSync(path.join(binDir, 'mksnapshot_args'))) {
+        for (const name of ['mksnapshot', 'v8_context_snapshot_generator']) {
+          try { fs.chmodSync(path.join(binDir, name), 0o755); } catch (error) {}
+        }
+        return;
+      }
+    }
+  }
+  console.error(`mksnapshot for Electron ${electronVersion} is incomplete and could not be repaired (${zipName} not found in the Electron cache).`);
+  process.exit(1);
 }

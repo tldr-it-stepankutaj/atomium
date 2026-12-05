@@ -40,6 +40,7 @@ if (global.isGeneratingSnapshot) {
   require('atomium-language-c');
   require('atomium-language-html');
   require('atomium-language-javascript');
+  require('atomium-language-json');
   require('atomium-language-ruby');
   require('atomium-language-rust-bundled');
   require('atomium-language-typescript');
