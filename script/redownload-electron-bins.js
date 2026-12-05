@@ -20,6 +20,10 @@ const downloaded =
   fs.readFileSync(versionMarker, 'utf8').trim() === electronVersion;
 
 if (!downloaded) {
+  main();
+}
+
+async function main() {
   process.env.ELECTRON_CUSTOM_VERSION = electronVersion;
   const result = spawnSync('node', [downloadMksnapshotPath], {
     encoding: 'utf8'
@@ -30,7 +34,7 @@ if (!downloaded) {
     );
     process.exit(1);
   }
-  repairIncompleteExtraction(packageDir);
+  await repairIncompleteExtraction(packageDir);
   fs.mkdirSync(path.dirname(versionMarker), { recursive: true });
   fs.writeFileSync(versionMarker, electronVersion);
 }
@@ -39,7 +43,7 @@ if (!downloaded) {
 // without `mksnapshot_args`, `v8_context_snapshot_generator`, ...), which makes
 // mksnapshot fail later with a bare "Error running mksnapshot". When that
 // happens, unpack the cached archive again with the system tool.
-function repairIncompleteExtraction(packageDir) {
+async function repairIncompleteExtraction(packageDir) {
   const binDir = path.join(packageDir, 'bin');
   if (fs.existsSync(path.join(binDir, 'mksnapshot_args'))) return;
 
@@ -51,24 +55,47 @@ function repairIncompleteExtraction(packageDir) {
     process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'electron', 'Cache')
   ].filter(Boolean);
 
+  const candidates = [];
   for (const root of cacheRoots) {
     if (!fs.existsSync(root)) continue;
     for (const entry of fs.readdirSync(root)) {
       const zip = path.join(root, entry, zipName);
-      if (!fs.existsSync(zip)) continue;
-      fs.rmSync(binDir, { recursive: true, force: true });
-      fs.mkdirSync(binDir, { recursive: true });
-      const tool = process.platform === 'win32' ? 'tar' : 'unzip';
-      const args = process.platform === 'win32' ? ['-xf', zip, '-C', binDir] : ['-q', '-o', zip, '-d', binDir];
-      const unpacked = spawnSync(tool, args, { encoding: 'utf8' });
-      if (unpacked.status === 0 && fs.existsSync(path.join(binDir, 'mksnapshot_args'))) {
-        for (const name of ['mksnapshot', 'v8_context_snapshot_generator']) {
-          try { fs.chmodSync(path.join(binDir, name), 0o755); } catch (error) {}
-        }
-        return;
-      }
+      if (fs.existsSync(zip)) candidates.push(zip);
     }
   }
-  console.error(`mksnapshot for Electron ${electronVersion} is incomplete and could not be repaired (${zipName} not found in the Electron cache).`);
+
+  // The Electron cache may be somewhere unexpected (e.g. on Windows runners):
+  // fetch the release asset directly instead.
+  if (candidates.length === 0) {
+    const url = `https://github.com/electron/electron/releases/download/v${electronVersion}/${zipName}`;
+    const downloadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mksnapshot-'));
+    const zip = path.join(downloadDir, zipName);
+    const response = await fetch(url);
+    if (!response.ok) {
+      console.error(`Downloading ${url} failed: HTTP ${response.status}`);
+      process.exit(1);
+    }
+    fs.writeFileSync(zip, Buffer.from(await response.arrayBuffer()));
+    candidates.push(zip);
+  }
+
+  for (const zip of candidates) {
+    fs.rmSync(binDir, { recursive: true, force: true });
+    fs.mkdirSync(binDir, { recursive: true });
+    // Windows ships bsdtar, which reads zip archives; Git's GNU tar (first in
+    // PATH under bash) does not.
+    const tool = process.platform === 'win32'
+      ? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe')
+      : 'unzip';
+    const args = process.platform === 'win32' ? ['-xf', zip, '-C', binDir] : ['-q', '-o', zip, '-d', binDir];
+    const unpacked = spawnSync(tool, args, { encoding: 'utf8' });
+    if (unpacked.status === 0 && fs.existsSync(path.join(binDir, 'mksnapshot_args'))) {
+      for (const name of ['mksnapshot', 'v8_context_snapshot_generator']) {
+        try { fs.chmodSync(path.join(binDir, name), 0o755); } catch (error) {}
+      }
+      return;
+    }
+  }
+  console.error(`mksnapshot for Electron ${electronVersion} is incomplete and could not be repaired (${zipName} could not be extracted).`);
   process.exit(1);
 }
