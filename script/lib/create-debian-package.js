@@ -130,7 +130,7 @@ module.exports = function(packagedAppPath) {
       'control.in'
     )
   );
-  const controlFileContents = template(controlFileTemplate)({
+  const controlFileContents = template(controlFileTemplate.toString())({
     appFileName: atomiumExecutableName,
     version: appVersion,
     arch: arch,
@@ -153,7 +153,7 @@ module.exports = function(packagedAppPath) {
       'atomium.desktop.in'
     )
   );
-  const desktopEntryContents = template(desktopEntryTemplate)({
+  const desktopEntryContents = template(desktopEntryTemplate.toString())({
     appName: CONFIG.appName,
     appFileName: atomiumExecutableName,
     description: appDescription,

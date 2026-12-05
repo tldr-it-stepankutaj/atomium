@@ -331,7 +331,7 @@ function generateAtomiumCmdForChannel(bundledResourcesPath) {
   const atomiumCmdTemplate = fs.readFileSync(
     path.join(CONFIG.repositoryRootPath, 'resources', 'win', 'atomium.cmd')
   );
-  const atomiumCmdContents = template(atomiumCmdTemplate)({
+  const atomiumCmdContents = template(atomiumCmdTemplate.toString())({
     atomiumExeName: CONFIG.executableName
   });
   fs.writeFileSync(

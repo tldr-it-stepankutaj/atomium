@@ -174,7 +174,7 @@ module.exports = function(packagedAppPath, installDir) {
           'atomium.desktop.in'
         )
       );
-      const desktopEntryContents = template(desktopEntryTemplate)({
+      const desktopEntryContents = template(desktopEntryTemplate.toString())({
         appName,
         appFileName: atomiumExecutableName,
         description: appDescription,

@@ -75,7 +75,7 @@ module.exports = function(packagedAppPath) {
       'atomium.spec.in'
     )
   );
-  const rpmPackageSpecsContents = template(rpmPackageSpecsTemplate)({
+  const rpmPackageSpecsContents = template(rpmPackageSpecsTemplate.toString())({
     appName: appName,
     appFileName: atomiumExecutableName,
     apmFileName: apmExecutableName,
@@ -95,7 +95,7 @@ module.exports = function(packagedAppPath) {
       'atomium.desktop.in'
     )
   );
-  const desktopEntryContents = template(desktopEntryTemplate)({
+  const desktopEntryContents = template(desktopEntryTemplate.toString())({
     appName: appName,
     appFileName: atomiumExecutableName,
     description: appDescription,
