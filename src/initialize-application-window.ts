@@ -27,7 +27,6 @@ if (global.isGeneratingSnapshot) {
   require('atomium-deprecation-cop');
   require('atomium-dev-live-reload');
   require('atomium-encoding-selector');
-  require('atomium-dalek');
   require('atomium-find-and-replace');
   require('atomium-fuzzy-finder');
   require('atomium-github');
