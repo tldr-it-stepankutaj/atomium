@@ -104,7 +104,7 @@ function fixBrokenPackageMains(nodeModulesPath) {
 
 // vscode-ripgrep unzips its Windows download with PowerShell's Expand-Archive,
 // which fails on current runners ("Cannot find an overload for
-// ExtractToDirectory"). Windows ships bsdtar, which unpacks zip files too.
+// ExtractToDirectory"). Windows ships bsdtar (System32\\tar.exe), which unpacks zip files too.
 function patchRipgrepWindowsUnzip(ripgrepDir) {
   if (process.platform !== 'win32') return;
   const file = path.join(ripgrepDir, 'lib', 'download.js');
@@ -112,7 +112,11 @@ function patchRipgrepWindowsUnzip(ripgrepDir) {
   const source = fs.readFileSync(file, 'utf8');
   const patched = source.replace(
     'await unzipWindows(zipPath, destinationDir);',
-    'await untar(zipPath, destinationDir);'
+    // Call bsdtar by its full path: under Git bash `tar` is GNU tar, which reads
+    // `C:\\...` as `host:path` ("Cannot connect to C: resolve failed").
+    "await require('child_process').execFileSync(" +
+      "require('path').join(process.env.SystemRoot || 'C:/Windows', 'System32', 'tar.exe')," +
+      " ['-xf', zipPath, '-C', destinationDir]);"
   );
   if (patched !== source) fs.writeFileSync(file, patched);
 }

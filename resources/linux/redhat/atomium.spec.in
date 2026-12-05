@@ -24,6 +24,8 @@ Recommends: /usr/bin/lsb_release
 <%= description %>
 
 %install
+# Recent rpm runs %install in a per-package subdirectory of BUILD; the sources are in BUILD itself.
+cd "%{_builddir}"
 mkdir -p "%{buildroot}/<%= installDir %>/share/<%= appFileName %>/"
 cp -r "<%= appName %>"/* "%{buildroot}/<%= installDir %>/share/<%= appFileName %>/"
 mkdir -p "%{buildroot}/<%= installDir %>/bin/"
