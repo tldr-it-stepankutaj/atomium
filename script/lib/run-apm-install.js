@@ -37,6 +37,7 @@ module.exports = function(packagePath, ci, stdioOptions, options = {}) {
 
   const installArgs = [ci ? 'ci' : 'install', '--ignore-scripts', '--loglevel=error'];
   run(installArgs);
+  fixBrokenPackageMains(path.join(packagePath, 'node_modules'));
 
   // Only JavaScript is needed (e.g. a temporary install to run a package's
   // transpiler): skip native builds of the package's dependencies.
@@ -74,4 +75,23 @@ function nativeModulesWithoutPrebuilds(nodeModulesPath) {
     if (fs.existsSync(path.join(dir, 'binding.gyp')) && !fs.existsSync(path.join(dir, 'prebuilds'))) names.push(name);
   }
   return names;
+}
+
+// isbinaryfile@2.0.4 (used by scandal) declares `"main": "./lib/panino.js"`, a
+// file that does not exist. Node falls back to index.js but prints DEP0128 on
+// every start of the build, so point `main` at the real file.
+function fixBrokenPackageMains(nodeModulesPath) {
+  const candidates = [
+    path.join(nodeModulesPath, 'isbinaryfile'),
+    path.join(nodeModulesPath, 'scandal', 'node_modules', 'isbinaryfile')
+  ];
+  for (const dir of candidates) {
+    const manifest = path.join(dir, 'package.json');
+    if (!fs.existsSync(manifest)) continue;
+    const metadata = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+    if (metadata.main && !fs.existsSync(path.join(dir, metadata.main)) && fs.existsSync(path.join(dir, 'index.js'))) {
+      metadata.main = './index.js';
+      fs.writeFileSync(manifest, JSON.stringify(metadata, null, 2) + '\n');
+    }
+  }
 }
