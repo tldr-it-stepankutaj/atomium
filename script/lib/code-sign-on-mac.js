@@ -1,152 +1,113 @@
-const downloadFileFromGithub = require('./download-file-from-github');
-const CONFIG = require('../config');
-const fs = require('fs-extra');
-const os = require('os');
+'use strict';
+
+// Signs the packaged app with a "Developer ID Application" certificate
+// (hardened runtime + secure timestamp, which notarization requires).
+// Uses the system `codesign`; no npm dependencies.
+//
+// Environment:
+//   ATOMIUM_MAC_SIGN_IDENTITY        certificate name or SHA-1 (default "Developer ID Application")
+//   ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN  keychain holding the certificate (default: search list)
+
+const fs = require('fs');
 const path = require('path');
 const spawnSync = require('./spawn-sync');
-const macEntitlementsPath = path.join(
+
+const CONFIG = require('../config');
+
+const entitlementsPath = path.join(
   CONFIG.repositoryRootPath,
   'resources',
   'mac',
   'entitlements.plist'
 );
 
-module.exports = async function(packagedAppPath) {
-  if (
-    !process.env.ATOMIUM_MAC_CODE_SIGNING_CERT_DOWNLOAD_URL &&
-    !process.env.ATOMIUM_MAC_CODE_SIGNING_CERT_PATH
-  ) {
-    console.log(
-      'Skipping code signing because the ATOMIUM_MAC_CODE_SIGNING_CERT_DOWNLOAD_URL environment variable is not defined'
-        .gray
-    );
-    return;
-  }
+const MACHO_MAGIC = new Set([
+  0xfeedface, 0xfeedfacf, 0xcefaedfe, 0xcffaedfe, 0xcafebabe, 0xbebafeca
+]);
 
-  let certPath = process.env.ATOMIUM_MAC_CODE_SIGNING_CERT_PATH;
-  if (!certPath) {
-    certPath = path.join(os.tmpdir(), 'mac.p12');
-    downloadFileFromGithub(
-      process.env.ATOMIUM_MAC_CODE_SIGNING_CERT_DOWNLOAD_URL,
-      certPath
-    );
-  }
+function isMachO(file) {
+  let fd;
   try {
-    console.log(
-      `Ensuring keychain ${process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN} exists`
-    );
-    try {
-      spawnSync(
-        'security',
-        ['show-keychain-info', process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN],
-        { stdio: 'inherit' }
-      );
-    } catch (err) {
-      console.log(
-        `Creating keychain ${process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN}`
-      );
-      // The keychain doesn't exist, try to create it
-      spawnSync(
-        'security',
-        [
-          'create-keychain',
-          '-p',
-          process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN_PASSWORD,
-          process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN
-        ],
-        { stdio: 'inherit' }
-      );
-
-      // List the keychain to "activate" it.  Somehow this seems
-      // to be needed otherwise the signing operation fails
-      spawnSync(
-        'security',
-        ['list-keychains', '-s', process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN],
-        { stdio: 'inherit' }
-      );
-
-      // Make sure it doesn't time out before we use it
-      spawnSync(
-        'security',
-        [
-          'set-keychain-settings',
-          '-t',
-          '3600',
-          '-u',
-          process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN
-        ],
-        { stdio: 'inherit' }
-      );
-    }
-
-    console.log(
-      `Unlocking keychain ${process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN}`
-    );
-    const unlockArgs = ['unlock-keychain'];
-    // For signing on local workstations, password could be entered interactively
-    if (process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN_PASSWORD) {
-      unlockArgs.push(
-        '-p',
-        process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN_PASSWORD
-      );
-    }
-    unlockArgs.push(process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN);
-    spawnSync('security', unlockArgs, { stdio: 'inherit' });
-
-    console.log(
-      `Importing certificate at ${certPath} into ${
-        process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN
-      } keychain`
-    );
-    spawnSync('security', [
-      'import',
-      certPath,
-      '-P',
-      process.env.ATOMIUM_MAC_CODE_SIGNING_CERT_PASSWORD,
-      '-k',
-      process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN,
-      '-T',
-      '/usr/bin/codesign'
-    ]);
-
-    console.log(
-      'Running incantation to suppress dialog when signing on macOS Sierra'
-    );
-    try {
-      spawnSync('security', [
-        'set-key-partition-list',
-        '-S',
-        'apple-tool:,apple:',
-        '-s',
-        '-k',
-        process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN_PASSWORD,
-        process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN
-      ]);
-    } catch (e) {
-      console.log("Incantation failed... maybe this isn't Sierra?");
-    }
-
-    console.log(`Code-signing application at ${packagedAppPath}`);
-
-    try {
-      await require('electron-osx-sign').signAsync({
-        app: packagedAppPath,
-        entitlements: macEntitlementsPath,
-        'entitlements-inherit': macEntitlementsPath,
-        identity: 'Developer ID Application: GitHub',
-        keychain: process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN,
-        platform: 'darwin',
-        hardenedRuntime: true
-      });
-      console.info('Application signing complete');
-    } catch (err) {
-      console.error('Applicaiton singing failed');
-      console.error(err);
-    }
+    fd = fs.openSync(file, 'r');
+    const buffer = Buffer.alloc(4);
+    if (fs.readSync(fd, buffer, 0, 4, 0) < 4) return false;
+    return MACHO_MAGIC.has(buffer.readUInt32BE(0));
+  } catch (error) {
+    return false;
   } finally {
-    if (!process.env.ATOMIUM_MAC_CODE_SIGNING_CERT_PATH) {
-      console.log(`Deleting certificate at ${certPath}`);
-      fs.removeSync(certPath);
-    }
+    if (fd !== undefined) fs.closeSync(fd);
   }
+}
+
+// Everything that needs its own signature: nested bundles (.app, .framework) and
+// Mach-O files (executables, dylibs, .node addons). Symlinks are never followed.
+function collectSignables(root) {
+  const found = [];
+  (function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isSymbolicLink()) continue;
+      if (entry.isDirectory()) {
+        if (/\.(app|framework|xpc|appex)$/.test(entry.name)) found.push(full);
+        walk(full);
+      } else if (entry.isFile() && isMachO(full)) {
+        found.push(full);
+      }
+    }
+  })(root);
+  return found;
+}
+
+function codesign(target, { entitlements = true } = {}) {
+  const args = [
+    '--force',
+    '--timestamp',
+    '--options',
+    'runtime',
+    '--sign',
+    process.env.ATOMIUM_MAC_SIGN_IDENTITY || 'Developer ID Application'
+  ];
+  if (process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN) {
+    args.push('--keychain', process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN);
+  }
+  if (entitlements) args.push('--entitlements', entitlementsPath);
+  args.push(target);
+  spawnSync('codesign', args, { stdio: 'inherit' });
+}
+
+function signApp(packagedAppPath) {
+  console.log(`Code-signing application at ${packagedAppPath}`);
+  // Deepest paths first, so every container is signed after its contents.
+  const targets = collectSignables(packagedAppPath).sort(
+    (a, b) => b.split(path.sep).length - a.split(path.sep).length
+  );
+  for (const target of targets) codesign(target);
+  codesign(packagedAppPath);
+  spawnSync(
+    'codesign',
+    ['--verify', '--deep', '--strict', '--verbose=2', packagedAppPath],
+    { stdio: 'inherit' }
+  );
+  console.log('Application signing complete');
+}
+
+// Signs a disk image (no entitlements, no hardened runtime needed on a .dmg).
+function signFile(file) {
+  console.log(`Code-signing ${file}`);
+  const args = [
+    '--force',
+    '--timestamp',
+    '--sign',
+    process.env.ATOMIUM_MAC_SIGN_IDENTITY || 'Developer ID Application'
+  ];
+  if (process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN) {
+    args.push('--keychain', process.env.ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN);
+  }
+  args.push(file);
+  spawnSync('codesign', args, { stdio: 'inherit' });
+}
+
+module.exports = async function(packagedAppPath) {
+  signApp(packagedAppPath);
 };
+module.exports.signFile = signFile;

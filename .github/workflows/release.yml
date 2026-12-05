@@ -29,6 +29,10 @@ jobs:
             flags: --create-windows-installer --compress-artifacts
     runs-on: ${{ matrix.os }}
     timeout-minutes: 180
+    env:
+      # macOS signing is enabled only when these secrets exist
+      MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
+      MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -59,8 +63,29 @@ jobs:
       - name: Set release version from tag
         shell: bash
         run: echo "ATOMIUM_RELEASE_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+      - name: Import macOS signing certificate
+        if: runner.os == 'macOS' && env.MAC_CERT_P12 != ''
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/atomium-signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(uuidgen)"
+          echo "$MAC_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -P "$MAC_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          rm -f "$RUNNER_TEMP/cert.p12"
+          security find-identity -v -p codesigning "$KEYCHAIN"
+          echo "ATOMIUM_MAC_CODE_SIGNING_KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
+          echo "SIGN_FLAGS=--code-sign" >> "$GITHUB_ENV"
       - name: Build and package
-        run: node script/build --ci ${{ matrix.flags }}
+        shell: bash
+        env:
+          AC_USER: ${{ secrets.APPLE_ID }}
+          AC_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          AC_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: node script/build --ci ${{ matrix.flags }} ${SIGN_FLAGS:-}
       - uses: actions/upload-artifact@v4
         with:
           name: atomium-${{ runner.os }}
