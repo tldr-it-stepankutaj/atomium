@@ -59,7 +59,6 @@ describe('AtomiumWindow', function() {
           '*':
             core:
               automaticallyUpdate: false
-              telemetryConsent: "no"
             welcome:
               showOnStartup: false
         `;

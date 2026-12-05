@@ -187,17 +187,10 @@
       return documentRegisterElement(type, options);
     };
 
-    const { userSettings, appVersion } = getWindowLoadSettings();
-    const uploadToServer =
-      userSettings &&
-      userSettings.core &&
-      userSettings.core.telemetryConsent === 'limited';
+    const { appVersion } = getWindowLoadSettings();
     const releaseChannel = getReleaseChannel(appVersion);
 
-    startCrashReporter({
-      uploadToServer,
-      releaseChannel
-    });
+    startCrashReporter({ releaseChannel });
 
     const CSON = useSnapshot
       ? snapshotResult.customRequire('../node_modules/season/lib/cson.js')

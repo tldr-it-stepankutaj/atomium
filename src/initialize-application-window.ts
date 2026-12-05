@@ -27,7 +27,6 @@ if (global.isGeneratingSnapshot) {
   require('atomium-deprecation-cop');
   require('atomium-dev-live-reload');
   require('atomium-encoding-selector');
-  require('atomium-exception-reporting');
   require('atomium-dalek');
   require('atomium-find-and-replace');
   require('atomium-fuzzy-finder');
@@ -47,7 +46,6 @@ if (global.isGeneratingSnapshot) {
   require('atomium-line-ending-selector');
   require('atomium-link');
   require('atomium-markdown-preview');
-  require('atomium-metrics');
   require('atomium-notifications');
   require('atomium-open-on-github');
   require('atomium-package-generator');
