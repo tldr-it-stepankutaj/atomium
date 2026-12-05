@@ -53,6 +53,12 @@ if [ ! -d script/node_modules ]; then
   (cd script && npm install --loglevel=error)
 fi
 
+# 4b) apm (bundled package manager CLI, installed from git into apm/node_modules)
+if [ ! -d apm/node_modules/atom-package-manager ]; then
+  step "Installing apm"
+  node -e "require('./script/lib/install-apm')(false)"
+fi
+
 # 5) Compile native addons (nslog, ... - the app crashes on start without them)
 step "Compiling native addons"
 node -e "require('./script/lib/run-apm-install')(process.cwd(), false)"

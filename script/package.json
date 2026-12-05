@@ -49,7 +49,7 @@
   },
   "allowScripts": {
     "electron-mksnapshot": false,
-    "leveldown": false,
+    "leveldown": true,
     "electron-winstaller": true
   }
 }

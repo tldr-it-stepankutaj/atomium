@@ -35,7 +35,7 @@ module.exports = function(packagePath, ci, stdioOptions, options = {}) {
       shell: process.platform === 'win32'
     });
 
-  const installArgs = [ci ? 'ci' : 'install', '--ignore-scripts'];
+  const installArgs = [ci ? 'ci' : 'install', '--ignore-scripts', '--loglevel=error'];
   run(installArgs);
 
   // Only JavaScript is needed (e.g. a temporary install to run a package's
@@ -49,7 +49,12 @@ module.exports = function(packagePath, ci, stdioOptions, options = {}) {
   // Our N-API libs ship `prebuilds/` (ABI stable, loaded via node-gyp-build), so
   // only addons without prebuilds are compiled against the Electron headers.
   const toRebuild = nativeModulesWithoutPrebuilds(path.join(packagePath, 'node_modules'));
-  if (toRebuild.length > 0) run(['rebuild', ...toRebuild]);
+  // vscode-ripgrep has no binding.gyp, its postinstall downloads the rg binary.
+  const ripgrep = path.join(packagePath, 'node_modules', 'vscode-ripgrep');
+  if (fs.existsSync(ripgrep) && !fs.existsSync(path.join(ripgrep, 'bin'))) {
+    toRebuild.push('vscode-ripgrep');
+  }
+  if (toRebuild.length > 0) run(['rebuild', '--loglevel=error', ...toRebuild]);
 };
 
 function nativeModulesWithoutPrebuilds(nodeModulesPath) {
