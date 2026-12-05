@@ -11,7 +11,7 @@ const apm = async function({ dependencies, packageDependencies }) {
     });
 
     const promises = coreDependencies.map(async dependency => {
-      return fetch(`https://atomium.app/api/packages/${dependency}`)
+      return fetch(`https://api.atomium.app/api/packages/${dependency}`)
         .then(res => res.json())
         .then(res => res)
         .catch(ex => console.log(ex.message));

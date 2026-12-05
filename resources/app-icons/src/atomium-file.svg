@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#4338CA"/></linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F2F6"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    <filter id="shadow" x="-15%" y="-10%" width="130%" height="130%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity="0.25"/></filter></defs>
+  <path d="M190 80 H650 L850 280 V930 a40 40 0 0 1 -40 40 H190 a40 40 0 0 1 -40 -40 V120 a40 40 0 0 1 40 -40 Z" fill="url(#page)" filter="url(#shadow)"/>
+  <path d="M650 80 V240 a40 40 0 0 0 40 40 H850 Z" fill="#DADCE6"/>
+  <rect x="312" y="400" width="400" height="400" rx="92" fill="url(#bg)"/>
+  <svg x="372" y="460" width="280" height="280" viewBox="0 0 100 100"><g  stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="#FFFFFF">
+    <path d="M18 89 L50 11 L82 89 M29.90 60 L70.10 60" fill="none"/>
+    <circle cx="50" cy="11" r="9" stroke="none"/>
+    <circle cx="18" cy="89" r="8" stroke="none"/>
+    <circle cx="82" cy="89" r="8" stroke="none"/>
+    <circle cx="29.90" cy="60" r="5.5" stroke="none"/>
+    <circle cx="70.10" cy="60" r="5.5" stroke="none"/>
+  </g></svg>
+</svg>

@@ -1,22 +1,13 @@
 # Atomium
 
-[![Build status](https://dev.azure.com/github/Atomium/_apis/build/status/Atomium%20Production%20Branches?branchName=master)](https://dev.azure.com/github/Atomium/_build/latest?definitionId=32&branchName=master)
+Atomium is a hackable text editor for the 21st century, built on [Electron](https://github.com/electron/electron). It is a community fork of [Atom](https://github.com/atom/atom), which GitHub [archived in December 2022](https://github.blog/2022-06-08-sunsetting-atom/): the same editor and package architecture, back under a new name and rebuilt on a modern foundation (TypeScript, current Electron, N-API native modules, a static package registry).
 
-> Atomium and all repositories under Atomium will be archived on December 15, 2022. Learn more in our [official announcement](https://github.blog/2022-06-08-sunsetting-atom/)
+Atomium is an independent project released under the MIT license. It is not affiliated with GitHub.
 
-Atomium is a hackable text editor for the 21st century, built on [Electron](https://github.com/electron/electron), and based on everything we love about our favorite editors. We designed it to be deeply customizable, but still approachable using the default configuration.
-
-![Atomium](https://user-images.githubusercontent.com/378023/49132477-f4b77680-f31f-11e8-8357-ac6491761c6c.png)
-
-![Atomium Screenshot](https://user-images.githubusercontent.com/378023/49132478-f4b77680-f31f-11e8-9e10-e8454d8d9b7e.png)
-
-Visit [atomium.app](https://atomium.app) to learn more or visit the [Atomium forum](https://github.com/atom/atom/discussions).
-
-Follow [@AtomiumEditor](https://twitter.com/atomeditor) on Twitter for important
-announcements.
+Visit [atomium.app](https://atomium.app) to learn more, or open an issue or discussion in the [repository](https://github.com/tldr-it-stepankutaj/atomium).
 
 This project adheres to the Contributor Covenant [code of conduct](CODE_OF_CONDUCT.md).
-By participating, you are expected to uphold this code. Please report unacceptable behavior to atom@github.com.
+By participating, you are expected to uphold this code. Please report unacceptable behavior to the maintainers by opening an issue.
 
 ## Documentation
 
@@ -31,17 +22,17 @@ The [API reference](https://atomium.app/docs/api) for developing packages is als
 
 ### macOS
 
-Download the latest [Atomium release](https://github.com/atom/atom/releases/latest).
+Download the latest [Atomium release](https://github.com/tldr-it-stepankutaj/atomium/releases/latest).
 
 Atomium will automatically update when a new release is available.
 
 ### Windows
 
-Download the latest [Atomium installer](https://github.com/atom/atom/releases/latest). `AtomiumSetup.exe` is 32-bit. For 64-bit systems, download `AtomiumSetup-x64.exe`.
+Download the latest [Atomium installer](https://github.com/tldr-it-stepankutaj/atomium/releases/latest). `AtomiumSetup.exe` is 32-bit. For 64-bit systems, download `AtomiumSetup-x64.exe`.
 
 Atomium will automatically update when a new release is available.
 
-You can also download `atomium-windows.zip` (32-bit) or `atomium-x64-windows.zip` (64-bit) from the [releases page](https://github.com/atom/atom/releases/latest).
+You can also download `atomium-windows.zip` (32-bit) or `atomium-x64-windows.zip` (64-bit) from the [releases page](https://github.com/tldr-it-stepankutaj/atomium/releases/latest).
 The `.zip` version will not automatically update.
 
 Using [Chocolatey](https://chocolatey.org)? Run `cinst Atomium` to install the latest version of Atomium.
@@ -63,7 +54,7 @@ but should be compatible with other Linux distributions.
 ```sh
 sudo apt install git libasound2 libcurl4 libgbm1 libgcrypt20 libgtk-3-0 libnotify4 libnss3 libglib2.0-bin xdg-utils libx11-xcb1 libxcb-dri3-0 libxss1 libxtst6 libxkbfile1
 ```
-2. Download `atomium-amd64.tar.gz` from the [Atomium releases page](https://github.com/atom/atom/releases/latest).
+2. Download `atomium-amd64.tar.gz` from the [Atomium releases page](https://github.com/tldr-it-stepankutaj/atomium/releases/latest).
 3. Run `tar xf atomium-amd64.tar.gz` in the directory where you want to extract the Atomium folder.
 4. Launch Atomium using the installed `atomium` command from the newly extracted directory.
 
