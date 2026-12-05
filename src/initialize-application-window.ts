@@ -29,7 +29,6 @@ if (global.isGeneratingSnapshot) {
   require('atomium-encoding-selector');
   require('atomium-find-and-replace');
   require('atomium-fuzzy-finder');
-  require('atomium-github');
   require('atomium-git-diff');
   require('atomium-go-to-line');
   require('atomium-grammar-selector');
