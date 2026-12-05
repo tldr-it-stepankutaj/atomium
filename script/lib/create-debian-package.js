@@ -15,7 +15,7 @@ module.exports = function(packagedAppPath) {
   const apmExecutableName =
     CONFIG.channel === 'stable' ? 'apm' : `apm-${CONFIG.channel}`;
   const appDescription = CONFIG.appMetadata.description;
-  const appVersion = CONFIG.appMetadata.version;
+  const appVersion = CONFIG.computedAppVersion;
   let arch;
   if (process.arch === 'ia32') {
     arch = 'i386';
@@ -29,7 +29,7 @@ module.exports = function(packagedAppPath) {
 
   const outputDebianPackageFilePath = path.join(
     CONFIG.buildOutputPath,
-    `atomium-${arch}.deb`
+    `atomium-${appVersion}-linux-${arch}.deb`
   );
   const debianPackageDirPath = path.join(
     os.tmpdir(),

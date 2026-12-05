@@ -87,4 +87,25 @@ function folderIcon() {
 </svg>`;
 }
 
-module.exports = { CHANNELS, mark, appIcon, tile, fileIcon, folderIcon };
+// Background of the macOS .dmg window (660x400 points). The icon of the app
+// sits at (180, 205) and the Applications shortcut at (480, 205); Finder draws
+// black labels, so the background stays light.
+function dmgBackground(width = 660, height = 400) {
+  const accent = CHANNELS.stable.accent;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 660 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6F3FF"/><stop offset="1" stop-color="#DCD3FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="660" height="400" fill="url(#bg)"/>
+  <g transform="translate(150 20) scale(3.6)" opacity="0.10">${mark(accent)}</g>
+  <text x="330" y="62" text-anchor="middle" fill="${accent}" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="1">Atomium</text>
+  <g stroke="${accent}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.85">
+    <path d="M262 205 H398"/><path d="M372 179 L398 205 L372 231"/>
+  </g>
+  <text x="330" y="356" text-anchor="middle" fill="${accent}" opacity="0.8" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15">Drag Atomium to the Applications folder to install</text>
+</svg>`;
+}
+
+module.exports = { CHANNELS, mark, appIcon, tile, fileIcon, folderIcon, dmgBackground };

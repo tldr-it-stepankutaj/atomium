@@ -14,20 +14,21 @@ module.exports = function(packagedAppPath) {
   if (process.platform === 'darwin' && fs.existsSync(CONFIG.symbolsPath)) {
     const symbolsArchivePath = path.join(
       CONFIG.buildOutputPath,
-      'atomium-mac-symbols.zip'
+      `atomium-${CONFIG.computedAppVersion}-mac-${process.arch}-symbols.zip`
     );
     compress(CONFIG.symbolsPath, symbolsArchivePath);
   }
 };
 
 function getArchiveName() {
+  const V = CONFIG.computedAppVersion;
   switch (process.platform) {
     case 'darwin':
-      return 'atomium-mac.zip';
+      return `atomium-${V}-mac-${process.arch}.zip`;
     case 'win32':
-      return `atomium-${process.arch === 'x64' ? 'x64-' : ''}windows.zip`;
+      return `atomium-${V}-windows-${process.arch}.zip`;
     default:
-      return `atomium-${getLinuxArchiveArch()}.tar.gz`;
+      return `atomium-${V}-linux-${getLinuxArchiveArch()}.tar.gz`;
   }
 }
 

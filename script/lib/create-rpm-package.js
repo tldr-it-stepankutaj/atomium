@@ -18,7 +18,7 @@ module.exports = function(packagedAppPath) {
   const appDescription = CONFIG.appMetadata.description;
   // RPM versions can't have dashes or tildes in them.
   // (Ref.: https://twiki.cern.ch/twiki/bin/view/Main/RPMAndDebVersioning)
-  const appVersion = CONFIG.appMetadata.version.replace(/-/g, '.');
+  const appVersion = CONFIG.computedAppVersion.replace(/-/g, '.');
   const policyFileName = `atomium-${CONFIG.channel}.policy`;
 
   const rpmPackageDirPath = path.join(CONFIG.homeDirPath, 'rpmbuild');
@@ -137,7 +137,7 @@ module.exports = function(packagedAppPath) {
     );
     const outputRpmPackageFilePath = path.join(
       CONFIG.buildOutputPath,
-      `atomium.${generatedArch}.rpm`
+      `atomium-${appVersion}-linux-${generatedArch}.rpm`
     );
     console.log(
       `Copying "${generatedPackageFilePath}" into "${outputRpmPackageFilePath}"`

@@ -5,20 +5,16 @@ const fs = require('fs');
 const glob = require('glob');
 const path = require('path');
 
-require('./register-typescript');
 const CONFIG = require('../config');
 
 module.exports = packagedAppPath => {
-  const archSuffix = process.arch === 'ia32' ? '' : '-' + process.arch;
-  const updateUrlPrefix =
-    require('../../src/urls').updateUrlPrefix;
   const options = {
     name: CONFIG.channelName,
     title: CONFIG.appName,
     exe: CONFIG.executableName,
     appDirectory: packagedAppPath,
-    authors: 'GitHub Inc.',
-    iconUrl: `https://raw.githubusercontent.com/atom/atom/master/resources/app-icons/${
+    authors: CONFIG.appMetadata.author.name,
+    iconUrl: `https://raw.githubusercontent.com/tldr-it-stepankutaj/atomium/main/resources/app-icons/${
       CONFIG.channel
     }/atomium.ico`,
     loadingGif: path.join(
@@ -29,10 +25,7 @@ module.exports = packagedAppPath => {
     ),
     outputDirectory: CONFIG.buildOutputPath,
     noMsi: true,
-    remoteReleases: `${updateUrlPrefix}/api/updates${archSuffix}?version=${
-      CONFIG.computedAppVersion
-    }`,
-    setupExe: `AtomiumSetup${process.arch === 'x64' ? '-x64' : ''}.exe`,
+    setupExe: `AtomiumSetup-${CONFIG.computedAppVersion}-${process.arch}.exe`,
     setupIcon: path.join(
       CONFIG.repositoryRootPath,
       'resources',

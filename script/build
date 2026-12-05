@@ -22,6 +22,7 @@ const argv = yargs
   .describe('existing-binaries', 'Use existing Atomium binaries (skip clean/transpile/cache)')
   .describe('code-sign', 'Code-sign executables (macOS and Windows only)')
   .describe('test-sign', 'Test-sign executables (macOS only)')
+  .describe('create-dmg', 'Create a .dmg disk image (macOS only, needs `pip install dmgbuild`)')
   .describe('create-windows-installer', 'Create installer (Windows only)')
   .describe('create-debian-package', 'Create .deb package (Linux only)')
   .describe('create-rpm-package', 'Create .rpm package (Linux only)')
@@ -38,6 +39,7 @@ const codeSignOnMac = require('./lib/code-sign-on-mac')
 const codeSignOnWindows = require('./lib/code-sign-on-windows')
 const compressArtifacts = require('./lib/compress-artifacts')
 const copyAssets = require('./lib/copy-assets')
+const createDmg = require('./lib/create-dmg')
 const createDebianPackage = require('./lib/create-debian-package')
 const createRpmPackage = require('./lib/create-rpm-package')
 const createWindowsInstaller = require('./lib/create-windows-installer')
@@ -103,6 +105,11 @@ if (!argv.generateApiDocs) {
           } else {
             console.log('Skipping code-signing. Specify the --code-sign option to perform code-signing'.gray)
           }
+          if (argv.createDmg) {
+            createDmg(packagedAppPath)
+          } else {
+            console.log('Skipping creating dmg. Specify the --create-dmg option to create it.'.gray)
+          }
           break
         }
         case 'win32': {
@@ -113,7 +120,7 @@ if (!argv.generateApiDocs) {
           if (argv.codeSign) {
             const executablesToSign = [ path.join(packagedAppPath, CONFIG.executableName) ]
             if (argv.createWindowsInstaller) {
-              executablesToSign.push(path.join(__dirname, 'node_modules', '@atomium', 'electron-winstaller', 'vendor', 'Squirrel.exe'))
+              executablesToSign.push(path.join(__dirname, 'node_modules', 'electron-winstaller', 'vendor', 'Squirrel.exe'))
             }
             codeSignOnWindows(executablesToSign)
           } else {

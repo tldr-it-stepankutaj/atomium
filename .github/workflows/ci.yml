@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
 
 concurrency:
@@ -26,6 +26,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
+      - name: GitHub Packages auth (read @tldr-it-stepankutaj/* packages)
+        shell: bash
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_TOKEN || github.token }}
+        run: echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> "$HOME/.npmrc"
       - run: script/bootstrap --ci
       - run: script/lint
       - run: npm run typecheck
@@ -53,6 +58,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libsecret-1-dev libx11-dev libxkbfile-dev \
             libgtk-3-dev libnss3 libasound2-dev xvfb fakeroot rpm
+      - name: GitHub Packages auth (read @tldr-it-stepankutaj/* packages)
+        shell: bash
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_TOKEN || github.token }}
+        run: echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> "$HOME/.npmrc"
       - name: Build
         run: node script/build --ci
       - name: Core main-process tests
