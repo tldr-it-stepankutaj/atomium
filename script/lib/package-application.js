@@ -258,7 +258,7 @@ function buildAsarUnpackGlobExpression() {
     // The github package loads lib/renderer.html and lib/worker.js via file://
     // from app.asar.unpacked (see getPackageRoot() in github/lib/helpers.js),
     // so the whole package must be unpacked, not only bin/.
-    path.join('**', 'node_modules', 'github', '**'),
+    path.join('**', 'node_modules', 'atomium-github', '**'),
     path.join('**', 'node_modules', 'vscode-ripgrep', 'bin', '**'),
     path.join('**', 'resources', 'atomium.png')
   ];

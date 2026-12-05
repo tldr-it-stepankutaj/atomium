@@ -568,8 +568,8 @@ h2 {
       const activeThemeNames = atomium.themes.getActiveThemeNames();
       expect(console.warn.callCount).toBe(2);
       expect(activeThemeNames.length).toBe(2);
-      expect(activeThemeNames).toContain('one-dark-ui');
-      expect(activeThemeNames).toContain('one-dark-syntax');
+      expect(activeThemeNames).toContain('atomium-one-dark-ui');
+      expect(activeThemeNames).toContain('atomium-one-dark-syntax');
     });
   });
 
@@ -602,8 +602,8 @@ h2 {
       it('uses the default dark UI and syntax themes', function() {
         const activeThemeNames = atomium.themes.getActiveThemeNames();
         expect(activeThemeNames.length).toBe(2);
-        expect(activeThemeNames).toContain('one-dark-ui');
-        expect(activeThemeNames).toContain('one-dark-syntax');
+        expect(activeThemeNames).toContain('atomium-one-dark-ui');
+        expect(activeThemeNames).toContain('atomium-one-dark-syntax');
       });
     });
 
@@ -620,7 +620,7 @@ h2 {
       it('uses the default one-dark UI theme', function() {
         const activeThemeNames = atomium.themes.getActiveThemeNames();
         expect(activeThemeNames.length).toBe(2);
-        expect(activeThemeNames).toContain('one-dark-ui');
+        expect(activeThemeNames).toContain('atomium-one-dark-ui');
         expect(activeThemeNames).toContain('atomium-light-syntax');
       });
     });
@@ -639,7 +639,7 @@ h2 {
         const activeThemeNames = atomium.themes.getActiveThemeNames();
         expect(activeThemeNames.length).toBe(2);
         expect(activeThemeNames).toContain('atomium-light-ui');
-        expect(activeThemeNames).toContain('one-dark-syntax');
+        expect(activeThemeNames).toContain('atomium-one-dark-syntax');
       });
     });
   });

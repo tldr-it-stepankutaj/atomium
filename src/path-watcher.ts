@@ -226,7 +226,7 @@ class AtomiumNativeWatcher extends NativeWatcher {
     );
 
     // Giant-ass brittle hack to hook files (and eventually directories) created from the TreeView.
-    const treeViewPackage = await atomium.packages.getLoadedPackage('tree-view');
+    const treeViewPackage = await atomium.packages.getLoadedPackage('atomium-tree-view');
     if (!treeViewPackage) return;
     await treeViewPackage.activationPromise;
     const treeViewModule = treeViewPackage.mainModule;

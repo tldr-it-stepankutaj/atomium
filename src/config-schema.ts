@@ -101,7 +101,7 @@ const configSchema = {
       },
       themes: {
         type: 'array',
-        default: ['one-dark-ui', 'one-dark-syntax'],
+        default: ['atomium-one-dark-ui', 'atomium-one-dark-syntax'],
         items: {
           type: 'string'
         },

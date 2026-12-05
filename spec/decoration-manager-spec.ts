@@ -12,7 +12,7 @@ describe('DecorationManager', function() {
     markerLayer2 = editor.addMarkerLayer();
     decorationManager = new DecorationManager(editor);
 
-    waitsForPromise(() => atomium.packages.activatePackage('language-javascript'));
+    waitsForPromise(() => atomium.packages.activatePackage('atomium-language-javascript'));
   });
 
   afterEach(() => buffer.destroy());

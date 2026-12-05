@@ -105,7 +105,7 @@ describe('TextEditorRegistry', function() {
 
   describe('.maintainConfig(editor)', function() {
     it('does not update the editor when config settings change for unrelated scope selectors', async function() {
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
 
       const editor2 = new TextEditor();
 
@@ -158,7 +158,7 @@ describe('TextEditorRegistry', function() {
     });
 
     it("updates the editor's settings when its grammar changes", async function() {
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
 
       registry.maintainConfig(editor);
       await initialPackageActivation;
@@ -188,7 +188,7 @@ describe('TextEditorRegistry', function() {
     });
 
     it("preserves editor settings that haven't changed between previous and current language modes", async function() {
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
 
       registry.maintainConfig(editor);
       await initialPackageActivation;
@@ -208,7 +208,7 @@ describe('TextEditorRegistry', function() {
     });
 
     it('updates editor settings that have changed between previous and current language modes', async function() {
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
 
       registry.maintainConfig(editor);
       await initialPackageActivation;
@@ -231,7 +231,7 @@ describe('TextEditorRegistry', function() {
     });
 
     it("returns a disposable that can be used to stop the registry from updating the editor's config", async function() {
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
 
       const previousSubscriptionCount = getSubscriptionCount(editor);
       const disposable = registry.maintainConfig(editor);
@@ -297,7 +297,7 @@ describe('TextEditorRegistry', function() {
     describe('when the "tabType" config setting is "auto"', function() {
       it("enables or disables soft tabs based on the editor's content", async function() {
         await initialPackageActivation;
-        await atomium.packages.activatePackage('language-javascript');
+        await atomium.packages.activatePackage('atomium-language-javascript');
         atomium.grammars.assignLanguageMode(editor, 'source.js');
         atomium.config.set('editor.tabType', 'auto');
         await initialPackageActivation;

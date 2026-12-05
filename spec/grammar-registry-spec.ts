@@ -20,10 +20,10 @@ describe('GrammarRegistry', () => {
   describe('.assignLanguageMode(buffer, languageId)', () => {
     it('assigns to the buffer a language mode with the given language id', async () => {
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-css/grammars/css.cson')
+        require.resolve('atomium-language-css/grammars/css.cson')
       );
 
       const buffer = new TextBuffer();
@@ -52,7 +52,7 @@ describe('GrammarRegistry', () => {
     describe('when no languageId is passed', () => {
       it('makes the buffer use the null grammar', () => {
         grammarRegistry.loadGrammarSync(
-          require.resolve('language-css/grammars/css.cson')
+          require.resolve('atomium-language-css/grammars/css.cson')
         );
 
         const buffer = new TextBuffer();
@@ -74,11 +74,11 @@ describe('GrammarRegistry', () => {
     it('allows a TextMate grammar to be assigned directly, even when Tree-sitter is permitted', () => {
       grammarRegistry.loadGrammarSync(
         require.resolve(
-          'language-javascript/grammars/tree-sitter-javascript.cson'
+          'atomium-language-javascript/grammars/tree-sitter-javascript.cson'
         )
       );
       const tmGrammar = grammarRegistry.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
 
       const buffer = new TextBuffer();
@@ -94,11 +94,11 @@ describe('GrammarRegistry', () => {
       });
 
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
       grammarRegistry.loadGrammarSync(
         require.resolve(
-          'language-javascript/grammars/tree-sitter-javascript.cson'
+          'atomium-language-javascript/grammars/tree-sitter-javascript.cson'
         )
       );
 
@@ -114,11 +114,11 @@ describe('GrammarRegistry', () => {
       atomium.config.set('core.useTreeSitterParsers', true);
 
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
       grammarRegistry.loadGrammarSync(
         require.resolve(
-          'language-javascript/grammars/tree-sitter-javascript.cson'
+          'atomium-language-javascript/grammars/tree-sitter-javascript.cson'
         )
       );
 
@@ -136,10 +136,10 @@ describe('GrammarRegistry', () => {
   describe('.autoAssignLanguageMode(buffer)', () => {
     it('assigns to the buffer a language mode based on the best available grammar', () => {
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-css/grammars/css.cson')
+        require.resolve('atomium-language-css/grammars/css.cson')
       );
 
       const buffer = new TextBuffer();
@@ -159,10 +159,10 @@ describe('GrammarRegistry', () => {
       const buffer = new TextBuffer();
 
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-c/grammars/c.cson')
+        require.resolve('atomium-language-c/grammars/c.cson')
       );
 
       buffer.setPath('test.js');
@@ -183,13 +183,13 @@ describe('GrammarRegistry', () => {
       grammarRegistry.maintainLanguageMode(buffer);
 
       const textMateGrammar = grammarRegistry.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
       expect(buffer.getLanguageMode().grammar).toBe(textMateGrammar);
 
       grammarRegistry.loadGrammarSync(
         require.resolve(
-          'language-javascript/grammars/tree-sitter-javascript.cson'
+          'atomium-language-javascript/grammars/tree-sitter-javascript.cson'
         )
       );
       expect(buffer.getLanguageMode().grammar).toBe(textMateGrammar);
@@ -206,13 +206,13 @@ describe('GrammarRegistry', () => {
 
       const treeSitterGrammar = grammarRegistry.loadGrammarSync(
         require.resolve(
-          'language-javascript/grammars/tree-sitter-javascript.cson'
+          'atomium-language-javascript/grammars/tree-sitter-javascript.cson'
         )
       );
       expect(buffer.getLanguageMode().grammar).toBe(treeSitterGrammar);
 
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
       expect(buffer.getLanguageMode().grammar).toBe(treeSitterGrammar);
     });
@@ -224,7 +224,7 @@ describe('GrammarRegistry', () => {
       grammarRegistry.maintainLanguageMode(buffer);
 
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-css/grammars/css.cson')
+        require.resolve('atomium-language-css/grammars/css.cson')
       );
       expect(grammarRegistry.assignLanguageMode(buffer, 'source.css')).toBe(
         true
@@ -232,7 +232,7 @@ describe('GrammarRegistry', () => {
       expect(buffer.getLanguageMode().getLanguageId()).toBe('source.css');
 
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
       expect(buffer.getLanguageMode().getLanguageId()).toBe('source.css');
     });
@@ -240,7 +240,7 @@ describe('GrammarRegistry', () => {
     it('returns a disposable that can be used to stop the registry from updating the buffer', async () => {
       const buffer = new TextBuffer();
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
 
       const previousSubscriptionCount = buffer.emitter.getTotalListenerCount();
@@ -274,7 +274,7 @@ describe('GrammarRegistry', () => {
     it("doesn't do anything when called a second time with the same buffer", async () => {
       const buffer = new TextBuffer();
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
       const disposable1 = grammarRegistry.maintainLanguageMode(buffer);
       const disposable2 = grammarRegistry.maintainLanguageMode(buffer);
@@ -298,7 +298,7 @@ describe('GrammarRegistry', () => {
     it('does not retain the buffer after the buffer is destroyed', () => {
       const buffer = new TextBuffer();
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
 
       const disposable = grammarRegistry.maintainLanguageMode(buffer);
@@ -318,7 +318,7 @@ describe('GrammarRegistry', () => {
     it('does not retain the buffer when the grammar registry is destroyed', () => {
       const buffer = new TextBuffer();
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
 
       grammarRegistry.maintainLanguageMode(buffer);
@@ -342,14 +342,14 @@ describe('GrammarRegistry', () => {
     });
 
     it('selects the text.plain grammar over the null grammar', async () => {
-      await atomium.packages.activatePackage('language-text');
+      await atomium.packages.activatePackage('atomium-language-text');
       expect(atomium.grammars.selectGrammar('test.txt').scopeName).toBe(
         'text.plain'
       );
     });
 
     it('selects a grammar based on the file path case insensitively', async () => {
-      await atomium.packages.activatePackage('language-coffee-script');
+      await atomium.packages.activatePackage('atomium-language-coffee-script');
       expect(atomium.grammars.selectGrammar('/tmp/source.coffee').scopeName).toBe(
         'source.coffee'
       );
@@ -371,7 +371,7 @@ describe('GrammarRegistry', () => {
       });
 
       it('normalizes back slashes to forward slashes when matching the fileTypes', async () => {
-        await atomium.packages.activatePackage('language-git');
+        await atomium.packages.activatePackage('atomium-language-git');
         expect(
           atomium.grammars.selectGrammar('something\\.git\\config').scopeName
         ).toBe('source.git-config');
@@ -379,9 +379,9 @@ describe('GrammarRegistry', () => {
     });
 
     it("can use the filePath to load the correct grammar based on the grammar's filetype", async () => {
-      await atomium.packages.activatePackage('language-git');
-      await atomium.packages.activatePackage('language-javascript');
-      await atomium.packages.activatePackage('language-ruby');
+      await atomium.packages.activatePackage('atomium-language-git');
+      await atomium.packages.activatePackage('atomium-language-javascript');
+      await atomium.packages.activatePackage('atomium-language-ruby');
 
       expect(atomium.grammars.selectGrammar('file.js').name).toBe('JavaScript'); // based on extension (.js)
       expect(
@@ -395,16 +395,16 @@ describe('GrammarRegistry', () => {
     });
 
     it("uses the filePath's shebang line if the grammar cannot be determined by the extension or basename", async () => {
-      await atomium.packages.activatePackage('language-javascript');
-      await atomium.packages.activatePackage('language-ruby');
+      await atomium.packages.activatePackage('atomium-language-javascript');
+      await atomium.packages.activatePackage('atomium-language-ruby');
 
       const filePath = require.resolve('./fixtures/shebang');
       expect(atomium.grammars.selectGrammar(filePath).name).toBe('Ruby');
     });
 
     it('uses the number of newlines in the first line regex to determine the number of lines to test against', async () => {
-      await atomium.packages.activatePackage('language-property-list');
-      await atomium.packages.activatePackage('language-coffee-script');
+      await atomium.packages.activatePackage('atomium-language-property-list');
+      await atomium.packages.activatePackage('atomium-language-coffee-script');
 
       let fileContent = 'first-line\n<html>';
       expect(
@@ -424,7 +424,7 @@ describe('GrammarRegistry', () => {
     });
 
     it("doesn't read the file when the file contents are specified", async () => {
-      await atomium.packages.activatePackage('language-ruby');
+      await atomium.packages.activatePackage('atomium-language-ruby');
 
       const filePath = require.resolve('./fixtures/shebang');
       const filePathContents = fs.readFileSync(filePath, 'utf8');
@@ -466,7 +466,7 @@ describe('GrammarRegistry', () => {
     });
 
     it('favors non-bundled packages when breaking scoring ties', async () => {
-      await atomium.packages.activatePackage('language-ruby');
+      await atomium.packages.activatePackage('atomium-language-ruby');
       await atomium.packages.activatePackage(
         path.join(__dirname, 'fixtures', 'packages', 'package-with-rb-filetype')
       );
@@ -496,7 +496,7 @@ describe('GrammarRegistry', () => {
 
     describe('when the user has custom grammar file types', () => {
       it('considers the custom file types as well as those defined in the grammar', async () => {
-        await atomium.packages.activatePackage('language-ruby');
+        await atomium.packages.activatePackage('atomium-language-ruby');
         atomium.config.set('core.customFileTypes', {
           'source.ruby': ['Cheffile']
         });
@@ -507,8 +507,8 @@ describe('GrammarRegistry', () => {
       });
 
       it('favors user-defined file types over built-in ones of equal length', async () => {
-        await atomium.packages.activatePackage('language-ruby');
-        await atomium.packages.activatePackage('language-coffee-script');
+        await atomium.packages.activatePackage('atomium-language-ruby');
+        await atomium.packages.activatePackage('atomium-language-coffee-script');
 
         atomium.config.set('core.customFileTypes', {
           'source.coffee': ['Rakefile'],
@@ -523,8 +523,8 @@ describe('GrammarRegistry', () => {
       });
 
       it('favors user-defined file types over grammars with matching first-line-regexps', async () => {
-        await atomium.packages.activatePackage('language-ruby');
-        await atomium.packages.activatePackage('language-javascript');
+        await atomium.packages.activatePackage('atomium-language-ruby');
+        await atomium.packages.activatePackage('atomium-language-javascript');
 
         atomium.config.set('core.customFileTypes', {
           'source.ruby': ['bootstrap']
@@ -537,8 +537,8 @@ describe('GrammarRegistry', () => {
     });
 
     it('favors a grammar with a matching file type over one with m matching first line pattern', async () => {
-      await atomium.packages.activatePackage('language-ruby');
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-ruby');
+      await atomium.packages.activatePackage('atomium-language-javascript');
       expect(
         atomium.grammars.selectGrammar('foo.rb', '#!/usr/bin/env node').scopeName
       ).toBe('source.ruby');
@@ -551,11 +551,11 @@ describe('GrammarRegistry', () => {
         });
 
         grammarRegistry.loadGrammarSync(
-          require.resolve('language-javascript/grammars/javascript.cson')
+          require.resolve('atomium-language-javascript/grammars/javascript.cson')
         );
         grammarRegistry.loadGrammarSync(
           require.resolve(
-            'language-javascript/grammars/tree-sitter-javascript.cson'
+            'atomium-language-javascript/grammars/tree-sitter-javascript.cson'
           )
         );
 
@@ -568,11 +568,11 @@ describe('GrammarRegistry', () => {
         atomium.config.set('core.useTreeSitterParsers', true);
 
         grammarRegistry.loadGrammarSync(
-          require.resolve('language-javascript/grammars/javascript.cson')
+          require.resolve('atomium-language-javascript/grammars/javascript.cson')
         );
         grammarRegistry.loadGrammarSync(
           require.resolve(
-            'language-javascript/grammars/tree-sitter-javascript.cson'
+            'atomium-language-javascript/grammars/tree-sitter-javascript.cson'
           )
         );
 
@@ -584,7 +584,7 @@ describe('GrammarRegistry', () => {
         atomium.config.set('core.useTreeSitterParsers', true);
         grammarRegistry.loadGrammarSync(
           require.resolve(
-            'language-javascript/grammars/tree-sitter-javascript.cson'
+            'atomium-language-javascript/grammars/tree-sitter-javascript.cson'
           )
         );
 
@@ -597,13 +597,13 @@ describe('GrammarRegistry', () => {
       it('recognizes C++ header files', () => {
         atomium.config.set('core.useTreeSitterParsers', true);
         grammarRegistry.loadGrammarSync(
-          require.resolve('language-c/grammars/tree-sitter-c.cson')
+          require.resolve('atomium-language-c/grammars/tree-sitter-c.cson')
         );
         grammarRegistry.loadGrammarSync(
-          require.resolve('language-c/grammars/tree-sitter-cpp.cson')
+          require.resolve('atomium-language-c/grammars/tree-sitter-cpp.cson')
         );
         grammarRegistry.loadGrammarSync(
-          require.resolve('language-coffee-script/grammars/coffeescript.cson')
+          require.resolve('atomium-language-coffee-script/grammars/coffeescript.cson')
         );
 
         let grammar = grammarRegistry.selectGrammar(
@@ -646,13 +646,13 @@ describe('GrammarRegistry', () => {
       it('recognizes C++ files that do not match the content regex (regression)', () => {
         atomium.config.set('core.useTreeSitterParsers', true);
         grammarRegistry.loadGrammarSync(
-          require.resolve('language-c/grammars/tree-sitter-c.cson')
+          require.resolve('atomium-language-c/grammars/tree-sitter-c.cson')
         );
         grammarRegistry.loadGrammarSync(
-          require.resolve('language-c/grammars/c++.cson')
+          require.resolve('atomium-language-c/grammars/c++.cson')
         );
         grammarRegistry.loadGrammarSync(
-          require.resolve('language-c/grammars/tree-sitter-cpp.cson')
+          require.resolve('atomium-language-c/grammars/tree-sitter-cpp.cson')
         );
 
         let grammar = grammarRegistry.selectGrammar(
@@ -667,7 +667,7 @@ describe('GrammarRegistry', () => {
       it('does not apply content regexes from grammars without filetype or first line matches', () => {
         atomium.config.set('core.useTreeSitterParsers', true);
         grammarRegistry.loadGrammarSync(
-          require.resolve('language-c/grammars/tree-sitter-cpp.cson')
+          require.resolve('atomium-language-c/grammars/tree-sitter-cpp.cson')
         );
 
         let grammar = grammarRegistry.selectGrammar(
@@ -685,10 +685,10 @@ describe('GrammarRegistry', () => {
       it('recognizes shell scripts with shebang lines', () => {
         atomium.config.set('core.useTreeSitterParsers', true);
         grammarRegistry.loadGrammarSync(
-          require.resolve('language-shellscript/grammars/shell-unix-bash.cson')
+          require.resolve('atomium-language-shellscript/grammars/shell-unix-bash.cson')
         );
         grammarRegistry.loadGrammarSync(
-          require.resolve('language-shellscript/grammars/tree-sitter-bash.cson')
+          require.resolve('atomium-language-shellscript/grammars/tree-sitter-bash.cson')
         );
 
         let grammar = grammarRegistry.selectGrammar(
@@ -730,11 +730,11 @@ describe('GrammarRegistry', () => {
         atomium.config.set('core.useTreeSitterParsers', true);
         grammarRegistry.loadGrammarSync(
           require.resolve(
-            'language-javascript/grammars/tree-sitter-javascript.cson'
+            'atomium-language-javascript/grammars/tree-sitter-javascript.cson'
           )
         );
         grammarRegistry.loadGrammarSync(
-          require.resolve('language-typescript/grammars/tree-sitter-flow.cson')
+          require.resolve('atomium-language-typescript/grammars/tree-sitter-flow.cson')
         );
 
         let grammar = grammarRegistry.selectGrammar(
@@ -786,7 +786,7 @@ describe('GrammarRegistry', () => {
 
   describe('.removeGrammar(grammar)', () => {
     it("removes the grammar, so it won't be returned by selectGrammar", async () => {
-      await atomium.packages.activatePackage('language-css');
+      await atomium.packages.activatePackage('atomium-language-css');
       const grammar = atomium.grammars.selectGrammar('foo.css');
       atomium.grammars.removeGrammar(grammar);
       expect(atomium.grammars.selectGrammar('foo.css').name).not.toBe(
@@ -811,7 +811,7 @@ describe('GrammarRegistry', () => {
     });
 
     it('adds an injection point to the grammar with the given id', async () => {
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
       atomium.grammars.addInjectionPoint('javascript', injectionPoint);
       const grammar = atomium.grammars.grammarForId('javascript');
       expect(grammar.injectionPoints).toContain(injectionPoint);
@@ -820,7 +820,7 @@ describe('GrammarRegistry', () => {
     describe('when called before a grammar with the given id is loaded', () => {
       it('adds the injection point once the grammar is loaded', async () => {
         atomium.grammars.addInjectionPoint('javascript', injectionPoint);
-        await atomium.packages.activatePackage('language-javascript');
+        await atomium.packages.activatePackage('atomium-language-javascript');
         const grammar = atomium.grammars.grammarForId('javascript');
         expect(grammar.injectionPoints).toContain(injectionPoint);
       });
@@ -833,13 +833,13 @@ describe('GrammarRegistry', () => {
       const buffer2 = new TextBuffer();
 
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-c/grammars/c.cson')
+        require.resolve('atomium-language-c/grammars/c.cson')
       );
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-html/grammars/html.cson')
+        require.resolve('atomium-language-html/grammars/html.cson')
       );
       grammarRegistry.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
 
       grammarRegistry.maintainLanguageMode(buffer1);
@@ -856,10 +856,10 @@ describe('GrammarRegistry', () => {
       );
 
       grammarRegistryCopy.loadGrammarSync(
-        require.resolve('language-c/grammars/c.cson')
+        require.resolve('atomium-language-c/grammars/c.cson')
       );
       grammarRegistryCopy.loadGrammarSync(
-        require.resolve('language-html/grammars/html.cson')
+        require.resolve('atomium-language-html/grammars/html.cson')
       );
 
       expect(buffer1Copy.getLanguageMode().getLanguageId()).toBe(null);
@@ -871,7 +871,7 @@ describe('GrammarRegistry', () => {
       expect(buffer2Copy.getLanguageMode().getLanguageId()).toBe(null);
 
       grammarRegistryCopy.loadGrammarSync(
-        require.resolve('language-javascript/grammars/javascript.cson')
+        require.resolve('atomium-language-javascript/grammars/javascript.cson')
       );
       expect(buffer1Copy.getLanguageMode().getLanguageId()).toBe('source.c');
       expect(buffer2Copy.getLanguageMode().getLanguageId()).toBe('source.js');
@@ -880,7 +880,7 @@ describe('GrammarRegistry', () => {
 
   describe('when working with grammars', () => {
     beforeEach(async () => {
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
     });
 
     it('returns only Tree-sitter grammars by default', async () => {

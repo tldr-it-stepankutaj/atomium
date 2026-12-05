@@ -310,7 +310,7 @@ describe('AtomiumEnvironment', () => {
     });
 
     it('serializes the text editor registry', async () => {
-      await atomium.packages.activatePackage('language-text');
+      await atomium.packages.activatePackage('atomium-language-text');
       const editor = await atomium.workspace.open('sample.js');
       expect(atomium.grammars.assignLanguageMode(editor, 'text.plain')).toBe(true);
 
@@ -325,7 +325,7 @@ describe('AtomiumEnvironment', () => {
       atomium2.initialize({ document, window });
 
       await atomium2.deserialize(atomium.serialize());
-      await atomium2.packages.activatePackage('language-text');
+      await atomium2.packages.activatePackage('atomium-language-text');
       const editor2 = atomium2.workspace.getActiveTextEditor();
       expect(
         editor2

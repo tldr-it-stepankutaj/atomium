@@ -12,27 +12,27 @@ const TreeSitterLanguageMode = require('../src/tree-sitter-language-mode');
 const Random = require('../script/node_modules/random-seed');
 const { getRandomBufferRange, buildRandomLines } = require('./helpers/random');
 
-const cGrammarPath = require.resolve('language-c/grammars/tree-sitter-c.cson');
+const cGrammarPath = require.resolve('atomium-language-c/grammars/tree-sitter-c.cson');
 const pythonGrammarPath = require.resolve(
-  'language-python/grammars/tree-sitter-python.cson'
+  'atomium-language-python/grammars/tree-sitter-python.cson'
 );
 const jsGrammarPath = require.resolve(
-  'language-javascript/grammars/tree-sitter-javascript.cson'
+  'atomium-language-javascript/grammars/tree-sitter-javascript.cson'
 );
 const jsdocGrammarPath = require.resolve(
-  'language-javascript/grammars/tree-sitter-jsdoc.cson'
+  'atomium-language-javascript/grammars/tree-sitter-jsdoc.cson'
 );
 const htmlGrammarPath = require.resolve(
-  'language-html/grammars/tree-sitter-html.cson'
+  'atomium-language-html/grammars/tree-sitter-html.cson'
 );
 const ejsGrammarPath = require.resolve(
-  'language-html/grammars/tree-sitter-ejs.cson'
+  'atomium-language-html/grammars/tree-sitter-ejs.cson'
 );
 const rubyGrammarPath = require.resolve(
-  'language-ruby/grammars/tree-sitter-ruby.cson'
+  'atomium-language-ruby/grammars/tree-sitter-ruby.cson'
 );
 const rustGrammarPath = require.resolve(
-  'language-rust-bundled/grammars/tree-sitter-rust.cson'
+  'atomium-language-rust-bundled/grammars/tree-sitter-rust.cson'
 );
 
 describe('TreeSitterLanguageMode', () => {
@@ -980,7 +980,7 @@ describe('TreeSitterLanguageMode', () => {
       });
 
       it('reports scopes from shallower layers when they are at the start or end of an injection', async () => {
-        await atomium.packages.activatePackage('language-javascript');
+        await atomium.packages.activatePackage('atomium-language-javascript');
 
         editor.setGrammar(atomium.grammars.grammarForScopeName('source.js'));
         editor.setText('/** @babel */\n{\n}');

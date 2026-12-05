@@ -18,7 +18,7 @@ describe('TextEditor', () => {
     buffer = editor.buffer;
     editor.update({ autoIndent: false });
     lineLengths = buffer.getLines().map(line => line.length);
-    await atomium.packages.activatePackage('language-javascript');
+    await atomium.packages.activatePackage('atomium-language-javascript');
   });
 
   it('generates unique ids for each editor', async () => {
@@ -4264,7 +4264,7 @@ describe('TextEditor', () => {
         });
 
         it('indents the new line to the correct level when editor.autoIndent is true and using an off-side rule language', async () => {
-          await atomium.packages.activatePackage('language-coffee-script');
+          await atomium.packages.activatePackage('atomium-language-coffee-script');
           editor.update({ autoIndent: true });
           atomium.grammars.assignLanguageMode(editor, 'source.coffee');
           editor.setText('if true\n  return trueelse\n  return false');
@@ -4278,7 +4278,7 @@ describe('TextEditor', () => {
 
       describe('when a newline is appended on a line that matches the decreaseNextIndentPattern', () => {
         it('indents the new line to the correct level when editor.autoIndent is true', async () => {
-          await atomium.packages.activatePackage('language-go');
+          await atomium.packages.activatePackage('atomium-language-go');
           editor.update({ autoIndent: true });
           atomium.grammars.assignLanguageMode(editor, 'source.go');
           editor.setText('fmt.Printf("some%s",\n	"thing")'); // eslint-disable-line no-tabs
@@ -6835,7 +6835,7 @@ describe('TextEditor', () => {
       const events = [];
       editor.onDidTokenize(event => events.push(event));
 
-      await atomium.packages.activatePackage('language-c');
+      await atomium.packages.activatePackage('atomium-language-c');
       expect(
         atomium.grammars.assignLanguageMode(editor.getBuffer(), 'source.c')
       ).toBe(true);
@@ -6847,7 +6847,7 @@ describe('TextEditor', () => {
       const events = [];
       editor.onDidChangeGrammar(grammar => events.push(grammar));
 
-      await atomium.packages.activatePackage('language-c');
+      await atomium.packages.activatePackage('atomium-language-c');
       expect(
         atomium.grammars.assignLanguageMode(editor.getBuffer(), 'source.c')
       ).toBe(true);
@@ -7381,12 +7381,12 @@ describe('TextEditor', () => {
   describe("when the editor's grammar has an injection selector", () => {
     beforeEach(async () => {
       atomium.config.set('core.useTreeSitterParsers', false);
-      await atomium.packages.activatePackage('language-text');
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-text');
+      await atomium.packages.activatePackage('atomium-language-javascript');
     });
 
     it("includes the grammar's patterns when the selector matches the current scope in other grammars", async () => {
-      await atomium.packages.activatePackage('language-hyperlink');
+      await atomium.packages.activatePackage('atomium-language-hyperlink');
 
       const grammar = atomium.grammars.selectGrammar('text.js');
       const { line, tags } = grammar.tokenizeLine(
@@ -7427,7 +7427,7 @@ describe('TextEditor', () => {
           }
         ]);
 
-        await atomium.packages.activatePackage('language-hyperlink');
+        await atomium.packages.activatePackage('atomium-language-hyperlink');
         tokens = editor.tokensForScreenRow(0);
         expect(tokens).toEqual([
           {
@@ -7501,7 +7501,7 @@ describe('TextEditor', () => {
             }
           ]);
 
-          await atomium.packages.activatePackage('language-sql');
+          await atomium.packages.activatePackage('atomium-language-sql');
           tokens = editor.tokensForScreenRow(0);
           expect(tokens).toEqual([
             {
@@ -8184,7 +8184,7 @@ describe('TextEditor', () => {
     it('returns the result of scopeDescriptorForBufferPosition() when textmate language mode is used', async () => {
       atomium.config.set('core.useTreeSitterParsers', false);
       editor = await atomium.workspace.open('sample.js', { autoIndent: false });
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
 
       let buffer = editor.getBuffer();
 
@@ -8211,7 +8211,7 @@ describe('TextEditor', () => {
 
     it('returns the result of syntaxTreeScopeDescriptorForBufferPosition() when tree-sitter language mode is used', async () => {
       editor = await atomium.workspace.open('sample.js', { autoIndent: false });
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
 
       let buffer = editor.getBuffer();
 
@@ -8318,7 +8318,7 @@ describe('TextEditor', () => {
 
   describe('.toggleLineCommentsInSelection()', () => {
     beforeEach(async () => {
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
       editor = await atomium.workspace.open('sample.js');
     });
 
@@ -8479,7 +8479,7 @@ describe('TextEditor', () => {
   describe('.toggleLineCommentsForBufferRows', () => {
     describe('xml', () => {
       beforeEach(async () => {
-        await atomium.packages.activatePackage('language-xml');
+        await atomium.packages.activatePackage('atomium-language-xml');
         editor = await atomium.workspace.open('test.xml');
         editor.setText('<!-- test -->');
       });
@@ -8558,8 +8558,8 @@ describe('TextEditor', () => {
 
     describe('less', () => {
       beforeEach(async () => {
-        await atomium.packages.activatePackage('language-less');
-        await atomium.packages.activatePackage('language-css');
+        await atomium.packages.activatePackage('atomium-language-less');
+        await atomium.packages.activatePackage('atomium-language-css');
         editor = await atomium.workspace.open('sample.less');
       });
 
@@ -8571,7 +8571,7 @@ describe('TextEditor', () => {
 
     describe('css', () => {
       beforeEach(async () => {
-        await atomium.packages.activatePackage('language-css');
+        await atomium.packages.activatePackage('atomium-language-css');
         editor = await atomium.workspace.open('css.css');
       });
 
@@ -8631,7 +8631,7 @@ describe('TextEditor', () => {
 
     describe('coffeescript', () => {
       beforeEach(async () => {
-        await atomium.packages.activatePackage('language-coffee-script');
+        await atomium.packages.activatePackage('atomium-language-coffee-script');
         editor = await atomium.workspace.open('coffee.coffee');
       });
 
@@ -8672,7 +8672,7 @@ describe('TextEditor', () => {
 
     describe('javascript', () => {
       beforeEach(async () => {
-        await atomium.packages.activatePackage('language-javascript');
+        await atomium.packages.activatePackage('atomium-language-javascript');
         editor = await atomium.workspace.open('sample.js');
       });
 
@@ -8733,7 +8733,7 @@ describe('TextEditor', () => {
 
   describe('folding', () => {
     beforeEach(async () => {
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
     });
 
     it('maintains cursor buffer position when a folding/unfolding', async () => {

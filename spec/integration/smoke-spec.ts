@@ -20,7 +20,7 @@ describe('Smoke Test', () => {
         welcome: { showOnStartup: false },
         core: {
           telemetryConsent: 'no',
-          disabledPackages: ['github']
+          disabledPackages: ['atomium-github']
         }
       }
     });

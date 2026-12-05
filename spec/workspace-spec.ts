@@ -1583,8 +1583,8 @@ describe('Workspace', () => {
 
   describe('the grammar-used hook', () => {
     it('fires when opening a file or changing the grammar of an open file', async () => {
-      await atomium.packages.activatePackage('language-javascript');
-      await atomium.packages.activatePackage('language-coffee-script');
+      await atomium.packages.activatePackage('atomium-language-javascript');
+      await atomium.packages.activatePackage('atomium-language-coffee-script');
 
       const observeTextEditorsSpy = jasmine.createSpy('observeTextEditors');
       const javascriptGrammarUsed = jasmine.createSpy('javascript');
@@ -1619,8 +1619,8 @@ describe('Workspace', () => {
 
   describe('the root-scope-used hook', () => {
     it('fires when opening a file or changing the grammar of an open file', async () => {
-      await atomium.packages.activatePackage('language-javascript');
-      await atomium.packages.activatePackage('language-coffee-script');
+      await atomium.packages.activatePackage('atomium-language-javascript');
+      await atomium.packages.activatePackage('atomium-language-coffee-script');
 
       const observeTextEditorsSpy = jasmine.createSpy('observeTextEditors');
       const javascriptGrammarUsed = jasmine.createSpy('javascript');
@@ -1952,7 +1952,7 @@ describe('Workspace', () => {
 
   describe('when an editor is copied because its pane is split', () => {
     it('sets up the new editor to be configured by the text editor registry', async () => {
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
 
       const editor = await workspace.open('a');
 
@@ -1967,13 +1967,13 @@ describe('Workspace', () => {
   });
 
   it('stores the active grammars used by all the open editors', () => {
-    waitsForPromise(() => atomium.packages.activatePackage('language-javascript'));
+    waitsForPromise(() => atomium.packages.activatePackage('atomium-language-javascript'));
 
     waitsForPromise(() =>
-      atomium.packages.activatePackage('language-coffee-script')
+      atomium.packages.activatePackage('atomium-language-coffee-script')
     );
 
-    waitsForPromise(() => atomium.packages.activatePackage('language-todo'));
+    waitsForPromise(() => atomium.packages.activatePackage('atomium-language-todo'));
 
     waitsForPromise(() => atomium.workspace.open('sample.coffee'));
 
@@ -1993,9 +1993,9 @@ describe('Workspace', () => {
         })
       });
 
-      atomium2.packages.loadPackage('language-javascript');
-      atomium2.packages.loadPackage('language-coffee-script');
-      atomium2.packages.loadPackage('language-todo');
+      atomium2.packages.loadPackage('atomium-language-javascript');
+      atomium2.packages.loadPackage('atomium-language-coffee-script');
+      atomium2.packages.loadPackage('atomium-language-todo');
       atomium2.project.deserialize(atomium.project.serialize());
       atomium2.workspace.deserialize(
         atomium.workspace.serialize(),
@@ -3888,9 +3888,9 @@ describe('Workspace', () => {
         cGrammarUsed
       );
 
-      await atomium.packages.activatePackage('language-ruby');
-      await atomium.packages.activatePackage('language-javascript');
-      await atomium.packages.activatePackage('language-c');
+      await atomium.packages.activatePackage('atomium-language-ruby');
+      await atomium.packages.activatePackage('atomium-language-javascript');
+      await atomium.packages.activatePackage('atomium-language-c');
       await atomium.workspace.open('sample-with-comments.js');
 
       // Hooks are triggered when opening new editors

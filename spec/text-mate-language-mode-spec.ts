@@ -15,7 +15,7 @@ describe('TextMateLanguageMode', () => {
     // enable async tokenization
     TextMateLanguageMode.prototype.chunkSize = 5;
     jasmine.unspy(TextMateLanguageMode.prototype, 'tokenizeInBackground');
-    await atomium.packages.activatePackage('language-javascript');
+    await atomium.packages.activatePackage('atomium-language-javascript');
   });
 
   afterEach(() => {
@@ -429,7 +429,7 @@ describe('TextMateLanguageMode', () => {
 
     describe('when the buffer contains hard-tabs', () => {
       beforeEach(async () => {
-        atomium.packages.activatePackage('language-coffee-script');
+        atomium.packages.activatePackage('atomium-language-coffee-script');
 
         buffer = atomium.project.bufferForPathSync('sample-with-tabs.coffee');
         languageMode = new TextMateLanguageMode({
@@ -483,14 +483,14 @@ describe('TextMateLanguageMode', () => {
         fullyTokenize(editor.getBuffer().getLanguageMode());
         tokenizationCount = 0;
 
-        await atomium.packages.activatePackage('language-coffee-script');
+        await atomium.packages.activatePackage('atomium-language-coffee-script');
         fullyTokenize(editor.getBuffer().getLanguageMode());
         expect(tokenizationCount).toBe(1);
       });
 
       it('retokenizes the buffer', async () => {
-        await atomium.packages.activatePackage('language-ruby-on-rails');
-        await atomium.packages.activatePackage('language-ruby');
+        await atomium.packages.activatePackage('atomium-language-ruby-on-rails');
+        await atomium.packages.activatePackage('atomium-language-ruby');
 
         buffer = atomium.project.bufferForPathSync();
         buffer.setText("<div class='name'><%= User.find(2).full_name %></div>");
@@ -506,7 +506,7 @@ describe('TextMateLanguageMode', () => {
           scopes: ['text.html.ruby']
         });
 
-        await atomium.packages.activatePackage('language-html');
+        await atomium.packages.activatePackage('atomium-language-html');
         fullyTokenize(languageMode);
         expect(languageMode.tokenizedLines[0].tokens[0]).toEqual({
           value: '<',
@@ -834,7 +834,7 @@ describe('TextMateLanguageMode', () => {
     }); // ensure we don't infinitely loop (regression test)
 
     it('does not report columns beyond the length of the line', async () => {
-      await atomium.packages.activatePackage('language-coffee-script');
+      await atomium.packages.activatePackage('atomium-language-coffee-script');
 
       buffer = new TextBuffer({ text: '# hello\n# world' });
       languageMode = new TextMateLanguageMode({
@@ -1001,7 +1001,7 @@ describe('TextMateLanguageMode', () => {
     describe('javascript', () => {
       beforeEach(async () => {
         editor = await atomium.workspace.open('sample.js', { autoIndent: false });
-        await atomium.packages.activatePackage('language-javascript');
+        await atomium.packages.activatePackage('atomium-language-javascript');
       });
 
       it('bases indentation off of the previous non-blank line', () => {
@@ -1029,8 +1029,8 @@ describe('TextMateLanguageMode', () => {
     describe('css', () => {
       beforeEach(async () => {
         editor = await atomium.workspace.open('css.css', { autoIndent: true });
-        await atomium.packages.activatePackage('language-source');
-        await atomium.packages.activatePackage('language-css');
+        await atomium.packages.activatePackage('atomium-language-source');
+        await atomium.packages.activatePackage('atomium-language-css');
       });
 
       it('does not return negative values (regression)', () => {
@@ -1264,7 +1264,7 @@ describe('TextMateLanguageMode', () => {
     });
 
     it('works with multi-line comments', async () => {
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
       const editor = await atomium.workspace.open('sample-with-comments.js', {
         autoIndent: false
       });
@@ -1364,7 +1364,7 @@ describe('TextMateLanguageMode', () => {
 
     it('works for coffee-script', async () => {
       const editor = await atomium.workspace.open('coffee.coffee');
-      await atomium.packages.activatePackage('language-coffee-script');
+      await atomium.packages.activatePackage('atomium-language-coffee-script');
       buffer = editor.buffer;
       languageMode = editor.languageMode;
 
@@ -1384,7 +1384,7 @@ describe('TextMateLanguageMode', () => {
 
     it('works for javascript', async () => {
       const editor = await atomium.workspace.open('sample.js');
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
       buffer = editor.buffer;
       languageMode = editor.languageMode;
 
@@ -1415,7 +1415,7 @@ describe('TextMateLanguageMode', () => {
     });
 
     it('searches upward and downward for surrounding comment lines and folds them as a single fold', async () => {
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
       const editor = await atomium.workspace.open('sample-with-comments.js');
       editor.buffer.insert(
         [1, 0],

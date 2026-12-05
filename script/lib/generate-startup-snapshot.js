@@ -51,7 +51,7 @@ module.exports = function(packagedAppPath) {
         // minimatch >= 9 uses syntax the snapshot parser (old acorn) cannot
         // parse; tree-view loads it lazily when the package is activated.
         requiredModuleRelativePath.includes(
-          path.join('node_modules', 'tree-view', 'node_modules', 'minimatch')
+          path.join('node_modules', 'atomium-tree-view', 'node_modules', 'minimatch')
         ) ||
         // winattr >= 4 is ESM-only (unresolvable by the CommonJS resolver);
         // text-buffer requires it lazily and only on Windows.
@@ -72,7 +72,7 @@ module.exports = function(packagedAppPath) {
           path.join(
             '..',
             'node_modules',
-            'markdown-preview',
+            'atomium-markdown-preview',
             'node_modules',
             'yaml-front-matter'
           )
@@ -81,7 +81,7 @@ module.exports = function(packagedAppPath) {
           path.join(
             '..',
             'node_modules',
-            'markdown-preview',
+            'atomium-markdown-preview',
             'node_modules',
             'cheerio'
           )
@@ -90,7 +90,7 @@ module.exports = function(packagedAppPath) {
           path.join(
             '..',
             'node_modules',
-            'markdown-preview',
+            'atomium-markdown-preview',
             'node_modules',
             'marked'
           )
@@ -188,7 +188,7 @@ module.exports = function(packagedAppPath) {
           path.join(
             '..',
             'node_modules',
-            'settings-view',
+            'atomium-settings-view',
             'node_modules',
             'glob',
             'glob.js'
@@ -197,7 +197,7 @@ module.exports = function(packagedAppPath) {
           path.join(
             '..',
             'node_modules',
-            'spell-check',
+            'atomium-spell-check',
             'lib',
             'locale-checker.js'
           ) ||
@@ -205,7 +205,7 @@ module.exports = function(packagedAppPath) {
           path.join(
             '..',
             'node_modules',
-            'spell-check',
+            'atomium-spell-check',
             'lib',
             'system-checker.js'
           ) ||

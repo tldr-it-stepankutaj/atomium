@@ -11,59 +11,59 @@ require('./compile-cache');
 require('./module-cache');
 
 if (global.isGeneratingSnapshot) {
-  require('about');
-  require('archive-view');
-  require('autocomplete-atomium-api');
-  require('autocomplete-css');
-  require('autocomplete-html');
-  require('autocomplete-plus');
-  require('autocomplete-snippets');
-  require('autoflow');
-  require('autosave');
-  require('background-tips');
-  require('bookmarks');
-  require('bracket-matcher');
-  require('command-palette');
-  require('deprecation-cop');
-  require('dev-live-reload');
-  require('encoding-selector');
-  require('exception-reporting');
-  require('dalek');
-  require('find-and-replace');
-  require('fuzzy-finder');
-  require('github');
-  require('git-diff');
-  require('go-to-line');
-  require('grammar-selector');
-  require('image-view');
-  require('incompatible-packages');
-  require('keybinding-resolver');
-  require('language-c');
-  require('language-html');
-  require('language-javascript');
-  require('language-ruby');
-  require('language-rust-bundled');
-  require('language-typescript');
-  require('line-ending-selector');
-  require('link');
-  require('markdown-preview');
-  require('metrics');
-  require('notifications');
-  require('open-on-github');
-  require('package-generator');
-  require('settings-view');
-  require('snippets');
-  require('spell-check');
-  require('status-bar');
-  require('styleguide');
-  require('symbols-view');
-  require('tabs');
-  require('timecop');
-  require('tree-view');
-  require('update-package-dependencies');
-  require('welcome');
-  require('whitespace');
-  require('wrap-guide');
+  require('atomium-about');
+  require('atomium-archive-view');
+  require('atomium-autocomplete-atomium-api');
+  require('atomium-autocomplete-css');
+  require('atomium-autocomplete-html');
+  require('atomium-autocomplete-plus');
+  require('atomium-autocomplete-snippets');
+  require('atomium-autoflow');
+  require('atomium-autosave');
+  require('atomium-background-tips');
+  require('atomium-bookmarks');
+  require('atomium-bracket-matcher');
+  require('atomium-command-palette');
+  require('atomium-deprecation-cop');
+  require('atomium-dev-live-reload');
+  require('atomium-encoding-selector');
+  require('atomium-exception-reporting');
+  require('atomium-dalek');
+  require('atomium-find-and-replace');
+  require('atomium-fuzzy-finder');
+  require('atomium-github');
+  require('atomium-git-diff');
+  require('atomium-go-to-line');
+  require('atomium-grammar-selector');
+  require('atomium-image-view');
+  require('atomium-incompatible-packages');
+  require('atomium-keybinding-resolver');
+  require('atomium-language-c');
+  require('atomium-language-html');
+  require('atomium-language-javascript');
+  require('atomium-language-ruby');
+  require('atomium-language-rust-bundled');
+  require('atomium-language-typescript');
+  require('atomium-line-ending-selector');
+  require('atomium-link');
+  require('atomium-markdown-preview');
+  require('atomium-metrics');
+  require('atomium-notifications');
+  require('atomium-open-on-github');
+  require('atomium-package-generator');
+  require('atomium-settings-view');
+  require('atomium-snippets');
+  require('atomium-spell-check');
+  require('atomium-status-bar');
+  require('atomium-styleguide');
+  require('atomium-symbols-view');
+  require('atomium-tabs');
+  require('atomium-timecop');
+  require('atomium-tree-view');
+  require('atomium-update-package-dependencies');
+  require('atomium-welcome');
+  require('atomium-whitespace');
+  require('atomium-wrap-guide');
 }
 
 const clipboard = new Clipboard();
@@ -74,6 +74,12 @@ global.atomium = new AtomiumEnvironment({
   clipboard,
   applicationDelegate: new ApplicationDelegate(),
   enablePersistence: true
+});
+
+// Legacy alias: external npm packages written for Atom (atom-select-list, ...) use the `atom` global.
+Object.defineProperty(global, 'atom', {
+  configurable: true,
+  get: () => global.atomium
 });
 
 TextEditor.setScheduler(global.atomium.views);

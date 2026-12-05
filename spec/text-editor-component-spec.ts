@@ -913,7 +913,7 @@ describe('TextEditorComponent', () => {
     });
 
     it('adds the data-grammar attribute and updates it when the grammar changes', async () => {
-      await atomium.packages.activatePackage('language-javascript');
+      await atomium.packages.activatePackage('atomium-language-javascript');
 
       const { editor, element, component } = buildComponent();
       expect(element.dataset.grammar).toBe('text plain null-grammar');

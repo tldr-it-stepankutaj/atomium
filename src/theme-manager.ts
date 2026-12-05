@@ -153,19 +153,19 @@ module.exports = class ThemeManager {
         'atomium-dark-ui',
         'atomium-light-syntax',
         'atomium-light-ui',
-        'base16-tomorrow-dark-theme',
-        'base16-tomorrow-light-theme',
-        'solarized-dark-syntax',
-        'solarized-light-syntax'
+        'atomium-base16-tomorrow-dark-theme',
+        'atomium-base16-tomorrow-light-theme',
+        'atomium-solarized-dark-syntax',
+        'atomium-solarized-light-syntax'
       ];
       themeNames = _.intersection(themeNames, builtInThemeNames);
       if (themeNames.length === 0) {
-        themeNames = ['one-dark-syntax', 'one-dark-ui'];
+        themeNames = ['atomium-one-dark-syntax', 'atomium-one-dark-ui'];
       } else if (themeNames.length === 1) {
         if (themeNames[0].endsWith('-ui')) {
-          themeNames.unshift('one-dark-syntax');
+          themeNames.unshift('atomium-one-dark-syntax');
         } else {
-          themeNames.push('one-dark-ui');
+          themeNames.push('atomium-one-dark-ui');
         }
       }
     }
