@@ -162,7 +162,7 @@
     "symbols-view": "https://github.com/tldr-it-stepankutaj/atomium-packages/releases/download/v1.0.4/symbols-view-1.0.0.tgz",
     "tabs": "https://github.com/tldr-it-stepankutaj/atomium-packages/releases/download/v1.0.4/tabs-1.0.0.tgz",
     "temp": "0.9.4",
-    "text-buffer": "https://github.com/tldr-it-stepankutaj/atomium-libs/releases/download/v1.0.4/text-buffer-1.0.0.tgz",
+    "text-buffer": "https://github.com/tldr-it-stepankutaj/atomium-libs/releases/download/v1.0.4/text-buffer-1.0.1.tgz",
     "timecop": "https://github.com/tldr-it-stepankutaj/atomium-packages/releases/download/v1.0.4/timecop-1.0.0.tgz",
     "tree-sitter": "https://github.com/tldr-it-stepankutaj/atomium-libs/releases/download/v1.0.4/tree-sitter-1.0.0.tgz",
     "tree-view": "https://github.com/tldr-it-stepankutaj/atomium-packages/releases/download/v1.0.4/tree-view-1.0.0.tgz",
