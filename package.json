@@ -167,7 +167,7 @@
     "temp": "0.9.4",
     "text-buffer": "npm:@tldr-it-stepankutaj/atomium-text-buffer@1.0.0",
     "atomium-timecop": "npm:@tldr-it-stepankutaj/atomium-timecop@1.0.2",
-    "tree-sitter": "npm:@tldr-it-stepankutaj/atomium-tree-sitter@1.0.2",
+    "tree-sitter": "npm:@tldr-it-stepankutaj/atomium-tree-sitter@1.0.1",
     "atomium-tree-view": "npm:@tldr-it-stepankutaj/atomium-tree-view@1.0.2",
     "atomium-update-package-dependencies": "npm:@tldr-it-stepankutaj/atomium-update-package-dependencies@1.0.2",
     "vscode-ripgrep": "1.13.2",
