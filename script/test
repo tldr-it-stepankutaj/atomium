@@ -13,8 +13,7 @@ const argv = require('yargs')
     describe:
       'Skip main process tests if they would otherwise run on your platform',
     boolean: true,
-    default: false,
-    conflicts: 'core-main'
+    default: false
   })
   .option('core-renderer', {
     describe: 'Run core renderer process tests',
@@ -462,7 +461,7 @@ function requestedTestSuites(platform) {
     suites.push(runBenchmarkTests);
   }
 
-  if (argv.skipMainProcessTests) {
+  if (argv.skipMain) {
     suites = suites.filter(suite => suite !== runCoreMainProcessTests);
   }
 

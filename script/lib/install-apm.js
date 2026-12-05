@@ -14,6 +14,11 @@ module.exports = function(ci) {
   childProcess.execFileSync(
     CONFIG.getLocalNpmBinPath(),
     ['--install-strategy=shallow', '--loglevel=error', ci ? 'ci' : 'install'],
-    { env: process.env, cwd: CONFIG.apmRootPath }
+    {
+      env: process.env,
+      cwd: CONFIG.apmRootPath,
+      // Node >= 22 refuses to spawn .cmd files without a shell (EINVAL)
+      shell: process.platform === 'win32'
+    }
   );
 };
