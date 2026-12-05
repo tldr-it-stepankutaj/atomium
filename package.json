@@ -96,7 +96,7 @@
     "atomium-language-hyperlink": "npm:@tldr-it-stepankutaj/atomium-language-hyperlink@1.0.2",
     "atomium-language-java": "npm:@tldr-it-stepankutaj/atomium-language-java@1.0.2",
     "atomium-language-javascript": "npm:@tldr-it-stepankutaj/atomium-language-javascript@1.0.2",
-    "atomium-language-json": "npm:@tldr-it-stepankutaj/atomium-language-json@1.0.2",
+    "atomium-language-json": "npm:@tldr-it-stepankutaj/atomium-language-json@1.0.3",
     "atomium-language-less": "npm:@tldr-it-stepankutaj/atomium-language-less@1.0.2",
     "atomium-language-make": "npm:@tldr-it-stepankutaj/atomium-language-make@1.0.2",
     "atomium-language-mustache": "npm:@tldr-it-stepankutaj/atomium-language-mustache@1.0.2",
