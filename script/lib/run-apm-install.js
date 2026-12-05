@@ -73,7 +73,12 @@ function nativeModulesWithoutPrebuilds(nodeModulesPath) {
   }
   for (const name of candidates) {
     const dir = path.join(nodeModulesPath, name);
-    if (fs.existsSync(path.join(dir, 'binding.gyp')) && !fs.existsSync(path.join(dir, 'prebuilds'))) names.push(name);
+    if (!fs.existsSync(path.join(dir, 'binding.gyp'))) continue;
+    // A lib is only skipped when it ships a prebuild for *this* platform; the
+    // published tarballs currently contain darwin-arm64 only, so Linux/Windows
+    // must compile them (otherwise "No native build was found" at startup).
+    const prebuilt = path.join(dir, 'prebuilds', `${process.platform}-${process.env.npm_config_arch || process.arch}`);
+    if (!fs.existsSync(prebuilt)) names.push(name);
   }
   return names;
 }
