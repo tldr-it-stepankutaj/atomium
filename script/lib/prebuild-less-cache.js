@@ -2,7 +2,7 @@
 
 const fs = require('fs');
 const klawSync = require('klaw-sync');
-const glob = require('glob');
+const glob = require('./glob-compat');
 const path = require('path');
 const LessCache = require('less-cache');
 

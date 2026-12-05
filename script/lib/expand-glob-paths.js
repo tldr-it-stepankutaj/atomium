@@ -1,6 +1,6 @@
 'use strict';
 
-const glob = require('glob');
+const glob = require('./glob-compat');
 
 module.exports = function(globPaths) {
   return Promise.all(globPaths.map(g => expandGlobPath(g))).then(paths =>

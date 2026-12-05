@@ -6,7 +6,7 @@
 
 const CompileCache = require('../../src/compile-cache');
 const fs = require('fs');
-const glob = require('glob');
+const glob = require('./glob-compat');
 const path = require('path');
 
 const CONFIG = require('../config');

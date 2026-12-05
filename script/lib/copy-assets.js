@@ -6,7 +6,7 @@
 const path = require('path');
 const fs = require('fs-extra');
 const CONFIG = require('../config');
-const glob = require('glob');
+const glob = require('./glob-compat');
 const includePathInPackagedApp = require('./include-path-in-packaged-app');
 
 module.exports = function() {

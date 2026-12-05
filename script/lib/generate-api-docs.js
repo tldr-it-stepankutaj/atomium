@@ -3,7 +3,7 @@
 const donna = require('donna');
 const tello = require('tello');
 const joanna = require('joanna');
-const glob = require('glob');
+const glob = require('./glob-compat');
 const fs = require('fs-extra');
 const path = require('path');
 
