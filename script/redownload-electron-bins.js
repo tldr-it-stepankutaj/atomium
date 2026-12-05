@@ -7,11 +7,20 @@ const path = require('path');
 
 const electronVersion = require('./config').appMetadata.electronVersion;
 
-if (process.env.ELECTRON_CUSTOM_VERSION !== electronVersion) {
+const downloadMksnapshotPath = require.resolve(
+  'electron-mksnapshot/download-mksnapshot.js'
+);
+const packageDir = path.dirname(downloadMksnapshotPath);
+// install-script-dependencies.js exports ELECTRON_CUSTOM_VERSION before `npm ci`,
+// so the variable cannot tell whether the binaries were downloaded already; a
+// marker file next to them does.
+const versionMarker = path.join(packageDir, 'bin', '.electron-version');
+const downloaded =
+  fs.existsSync(versionMarker) &&
+  fs.readFileSync(versionMarker, 'utf8').trim() === electronVersion;
+
+if (!downloaded) {
   process.env.ELECTRON_CUSTOM_VERSION = electronVersion;
-  const downloadMksnapshotPath = require.resolve(
-    'electron-mksnapshot/download-mksnapshot.js'
-  );
   const result = spawnSync('node', [downloadMksnapshotPath], {
     encoding: 'utf8'
   });
@@ -21,7 +30,9 @@ if (process.env.ELECTRON_CUSTOM_VERSION !== electronVersion) {
     );
     process.exit(1);
   }
-  repairIncompleteExtraction(path.dirname(downloadMksnapshotPath));
+  repairIncompleteExtraction(packageDir);
+  fs.mkdirSync(path.dirname(versionMarker), { recursive: true });
+  fs.writeFileSync(versionMarker, electronVersion);
 }
 
 // Node 26 can extract only part of the archive (the `mksnapshot` binary alone,
