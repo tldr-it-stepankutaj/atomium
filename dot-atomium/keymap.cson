@@ -17,16 +17,13 @@
 #   'ctrl-shift-p': 'core:move-up'
 #   'ctrl-p': 'core:move-down'
 #
-# You can find more information about keymaps in these guides:
-# * http://flight-manual.atomium.app/using-atomium/sections/basic-customization/#customizing-keybindings
-# * http://flight-manual.atomium.app/behind-atomium/sections/keymaps-in-depth/
+# You can find more information about keymaps in the documentation:
+# * https://atomium.app/docs
 #
 # If you're having trouble with your keybindings not working, try the
-# Keybinding Resolver: `Cmd+.` on macOS and `Ctrl+.` on other platforms. See the
-# Debugging Guide for more information:
-# * http://flight-manual.atomium.app/hacking-atomium/sections/debugging/#check-the-keybindings
+# Keybinding Resolver: `Cmd+.` on macOS and `Ctrl+.` on other platforms.
 #
 # This file uses CoffeeScript Object Notation (CSON).
 # If you are unfamiliar with CSON, you can read more about it in the
-# Atomium Flight Manual:
-# http://flight-manual.atomium.app/using-atomium/sections/basic-customization/#configuring-with-cson
+# documentation:
+# https://atomium.app/docs

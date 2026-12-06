@@ -9,6 +9,7 @@ const baseUrl = (
 module.exports = {
   baseUrl,
   updateUrlPrefix: process.env.ATOMIUM_UPDATE_URL_PREFIX || baseUrl,
+  docsUrl: `${baseUrl}/docs`,
   releasesUrl: `${baseUrl}/releases`,
   // Where the editor looks for new versions (the GitHub Releases API); override with ATOMIUM_RELEASES_API_URL.
   releasesApiUrl:
