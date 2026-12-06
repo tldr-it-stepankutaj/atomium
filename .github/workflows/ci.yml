@@ -41,7 +41,11 @@ jobs:
           git config --global url."https://x-access-token:${NODE_AUTH_TOKEN}@github.com/".insteadOf "ssh://git@github.com/"
           git config --global --add url."https://x-access-token:${NODE_AUTH_TOKEN}@github.com/".insteadOf "git@github.com:"
           git config --global --add url."https://x-access-token:${NODE_AUTH_TOKEN}@github.com/".insteadOf "https://github.com/"
-      - run: script/bootstrap --ci
+      - name: Bootstrap dependencies
+        env:
+          # vscode-ripgrep downloads its binary from api.github.com; authenticate to avoid shared-runner rate limits.
+          GITHUB_TOKEN: ${{ github.token }}
+        run: script/bootstrap --ci
       - run: script/lint
       - run: npm run typecheck
 

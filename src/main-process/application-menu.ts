@@ -125,7 +125,7 @@ module.exports = class ApplicationMenu {
       ({ id }) => id === 'Downloading Update'
     );
     const installUpdateItem = items.find(
-      ({ id }) => id === 'Restart and Install Update'
+      ({ id }) => id === 'Install Update'
     );
 
     if (

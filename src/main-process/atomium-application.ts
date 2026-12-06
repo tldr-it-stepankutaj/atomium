@@ -437,7 +437,11 @@ module.exports = class AtomiumApplication extends EventEmitter {
   // Public: Removes the {AtomiumWindow} from the global window list.
   removeWindow(window) {
     this.windowStack.removeWindow(window);
-    if (this.getAllWindows().length === 0 && process.platform !== 'darwin') {
+    if (
+      this.getAllWindows().length === 0 &&
+      process.platform !== 'darwin' &&
+      !this.updateWindow
+    ) {
       app.quit();
       return;
     }
@@ -608,6 +612,11 @@ module.exports = class AtomiumApplication extends EventEmitter {
     );
 
     this.on('application:install-update', () => {
+      if (this.autoUpdateManager.usesGitHubReleases) {
+        // The update window downloads and installs it, and asks before relaunching.
+        this.autoUpdateManager.install();
+        return;
+      }
       this.quitting = true;
       this.quittingForUpdate = true;
       this.autoUpdateManager.install();
@@ -1459,6 +1468,79 @@ module.exports = class AtomiumApplication extends EventEmitter {
   }
 
   // Kill all processes associated with opened windows.
+  // Opens (or focuses) the small window that downloads and installs an update and then offers "Relaunch".
+  showUpdateWindow() {
+    if (this.updateWindow) {
+      this.updateWindow.focus();
+      return;
+    }
+    this.updateHiddenWindows = this.getAllWindows();
+    const UpdateWindow = require('./update-window');
+    this.updateWindow = new UpdateWindow({
+      updater: this.autoUpdateManager.getUpdater(),
+      relaunch: () => this.relaunchForUpdate(),
+      onClosed: () => {
+        this.updateWindow = null;
+        if (!this.relaunchingForUpdate) {
+          this.restoreEditorWindowsAfterUpdate();
+          if (this.getAllWindows().length === 0 && process.platform !== 'darwin') {
+            app.quit();
+          }
+        }
+      }
+    });
+    this.updateWindow.open();
+    for (const window of this.updateHiddenWindows) {
+      window.browserWindow.hide();
+    }
+  }
+
+  restoreEditorWindowsAfterUpdate() {
+    const windows = this.updateHiddenWindows || [];
+    this.updateHiddenWindows = null;
+    for (const window of windows) {
+      if (!window.browserWindow.isDestroyed()) window.browserWindow.show();
+    }
+  }
+
+  // Closes all windows (asking about unsaved changes, like quitting does), starts the helper that swaps the
+  // app bundle and exits. Returns false when the user cancelled because of unsaved changes.
+  async relaunchForUpdate() {
+    const updater = this.autoUpdateManager.getUpdater();
+    if (updater.manual || !updater.pending || !updater.pending.kind) return false;
+
+    const windows = this.getAllWindows();
+    // Show editor windows while they ask about unsaved files. Close none until all windows agree to unload.
+    for (const window of windows) window.browserWindow.show();
+    const unloaded = await Promise.all(windows.map(window => window.prepareToUnload()));
+    if (!unloaded.every(Boolean)) {
+      this.quitting = false;
+      return false;
+    }
+
+    await this.saveCurrentWindowOptions(true);
+    this.quitting = true;
+    await Promise.all(
+      windows.map(async window => {
+        window.close();
+        await window.closedPromise;
+      })
+    );
+
+    if (!updater.startInstall()) {
+      this.quitting = false;
+      this.restoreEditorWindowsAfterUpdate();
+      return false;
+    }
+    this.killAllProcesses();
+    await Promise.all([this.deleteSocketFile(), this.deleteSocketSecretFile()]);
+    // `app.quit()` could be held up by pending handlers (that is how a window used to close while the app kept
+    // running); the helper waits for this process to be gone, so leave right away.
+    this.relaunchingForUpdate = true;
+    app.exit(0);
+    return true;
+  }
+
   killAllProcesses() {
     for (let window of this.waitSessionsByWindow.keys()) {
       this.killProcessesForWindow(window);
