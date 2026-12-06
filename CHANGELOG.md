@@ -7,6 +7,29 @@ All notable changes to Atomium are documented here. The format is based on
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-06
+
+### Added
+- Updates from GitHub Releases (`src/main-process/github-updater.ts`): the editor checks the latest release, verifies
+  the download against `SHA256SUMS.txt` and restarts into the new version. macOS swaps the `.app` bundle, Windows runs
+  the setup, Linux opens the release page. It plugs into the existing update state machine and menu;
+  `ATOMIUM_RELEASES_API_URL` overrides the source.
+- Documentation: requirements per platform in `docs/build-instructions`, a docs index and a description of the package
+  registry API; the website has `/docs`, `/faq`, `/terms`, `/privacy` and `/about`.
+
+### Fixed
+- Pasting the clipboard into a text editor failed with a `TypeError` (Electron 45 returns a Promise from the main-process
+  clipboard); the renderer now reads it through a synchronous IPC call.
+- CI and release builds authenticate the ripgrep download (`GITHUB_TOKEN`), which avoids HTTP 403 rate limits on shared
+  runners.
+- Help links point to pages that exist: Documentation opens `https://atomium.app/docs` (it used the unreachable
+  `flight-manual.atomium.app`), Search Issues searches the Atomium repository instead of the archived Atom one, and the
+  comments in the default `keymap.cson`, `snippets.cson` and in `Config` link to the same documentation page.
+- Bundled packages updated: `atomium-welcome` 1.0.5 (logo reads "Atomium"), `atomium-about` 1.0.6 (support QR code is
+  shown again), `atomium-language-rust-bundled` 1.0.3 (Rust highlighting: `tree-sitter-rust` is pinned to the ABI the
+  editor supports and its native binding is now built, `allowScripts`), and `atomium-settings-view`, `-notifications`,
+  `-autocomplete-plus`, `-autocomplete-atomium-api` and `-styleguide` (documentation and repository links).
+
 ## [1.0.0] - 2026-12-05
 
 First release of Atomium, a community continuation of the archived Atom editor.
@@ -46,4 +69,6 @@ First release of Atomium, a community continuation of the archived Atom editor.
   and git-dependency policies, Windows `npm.cmd` spawning, ripgrep unpacking on Windows.
 - Settings → Install showed stale package versions (cache lowered from 12 h to 10 min).
 
+[Unreleased]: https://github.com/tldr-it-stepankutaj/atomium/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/tldr-it-stepankutaj/atomium/releases/tag/v1.1.0
 [1.0.0]: https://github.com/tldr-it-stepankutaj/atomium/releases/tag/v1.0.0

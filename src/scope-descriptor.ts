@@ -16,7 +16,7 @@
 //   specific position in the buffer.
 // * {Cursor::getScopeDescriptor} to get a cursor's descriptor based on position.
 //
-// See the [scopes and scope descriptor guide](http://flight-manual.atomium.app/behind-atomium/sections/scoped-settings-scopes-and-scope-descriptors/)
+// See the [scopes and scope descriptor guide](https://atomium.app/docs)
 // for more information.
 module.exports = class ScopeDescriptor {
   static fromObject(scopes) {

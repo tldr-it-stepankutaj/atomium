@@ -1,6 +1,6 @@
 // @ts-nocheck
 // This is loaded by atomium-environment.coffee. See
-// https://atomium.app/docs/api/latest/Config for more information about config
+// https://atomium.app/docs for more information about config
 // schemas.
 const configSchema = {
   core: {

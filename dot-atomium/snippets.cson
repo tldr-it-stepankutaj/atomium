@@ -17,5 +17,5 @@
 #
 # This file uses CoffeeScript Object Notation (CSON).
 # If you are unfamiliar with CSON, you can read more about it in the
-# Atomium Flight Manual:
-# http://flight-manual.atomium.app/using-atomium/sections/basic-customization/#_cson
+# documentation:
+# https://atomium.app/docs

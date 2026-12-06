@@ -22,10 +22,18 @@ Atomium is an independent project released under the MIT license. It is not affi
 Download the latest build from the [releases page](https://github.com/tldr-it-stepankutaj/atomium/releases/latest).
 Files are named `atomium-<version>-<platform>-<arch>.<ext>`; `SHA256SUMS.txt` lists their checksums.
 
-> Release builds are **not code-signed yet**. macOS Gatekeeper and Windows SmartScreen will warn on first launch
+> Release builds may be **unsigned**: Windows installers are not code-signed, and macOS builds are signed only when
+> the release workflow has a signing certificate. Gatekeeper and SmartScreen can then warn on first launch
 > (macOS: right-click the app → *Open*; Windows: *More info* → *Run anyway*).
-> Atomium does not update itself; install a newer release over the old one. Bundled packages can be updated
-> from *Settings → Updates* or with `apm upgrade`.
+
+### Updates
+
+Atomium checks the latest [GitHub release](https://github.com/tldr-it-stepankutaj/atomium/releases/latest) and offers to
+restart into the new version. The download is verified against `SHA256SUMS.txt`
+before it is installed. On macOS and Windows the update installs itself; on Linux (and where the install location is
+read-only) the release page opens so that you can use the package for your distribution. Bundled packages are updated
+separately, from *Settings → Updates* or with `apm upgrade`. `ATOMIUM_RELEASES_API_URL` points the check at another
+source.
 
 ### macOS
 
@@ -52,8 +60,9 @@ libglib2.0-bin xdg-utils libx11-xcb1 libxcb-dri3-0 libxss1 libxtst6 libxkbfile1`
 Atomium's functionality lives in packages. The bundled ones are maintained in
 [atomium-packages](https://github.com/tldr-it-stepankutaj/atomium-packages) and are named `atomium-<name>`.
 Install more with the editor (*Settings → Install*) or the `apm` command
-([apm](https://github.com/tldr-it-stepankutaj/apm)). Old community packages that rely on `engines.atom`,
-`atom-text-editor` selectors or the `atom` global are not compatible.
+([apm](https://github.com/tldr-it-stepankutaj/apm)); browse them on [atomium.app/packages](https://atomium.app/packages).
+Old community packages that rely on `engines.atom`, `atom-text-editor` selectors or the `atom` global are not
+compatible as they are: `apm port <directory>` renames these, then test the package.
 
 ## Building from source
 
@@ -66,7 +75,8 @@ script/build --create-dmg --compress-artifacts     # macOS: dmg + zip (needs `pi
 script/test --core-main                            # tests run against the built app
 ```
 
-`script/build-local.sh` is a one-shot local build. More in [CONTRIBUTING.md](CONTRIBUTING.md) and `CLAUDE.md`.
+`script/build-local.sh` is a one-shot local build. Requirements per platform are in [docs/build-instructions](docs/build-instructions/); more in
+[CONTRIBUTING.md](CONTRIBUTING.md) and `CLAUDE.md`.
 
 ## Releases
 
@@ -84,7 +94,7 @@ Pushing a tag `vX.Y.Z` builds installers for macOS, Linux and Windows
 
 ## Community and support
 
-See [SUPPORT.md](SUPPORT.md). Ask questions in
+See [SUPPORT.md](SUPPORT.md), the [FAQ](https://atomium.app/faq) and the [docs overview](https://atomium.app/docs). Ask questions in
 [GitHub Discussions](https://github.com/tldr-it-stepankutaj/atomium/discussions); report bugs as
 [issues](https://github.com/tldr-it-stepankutaj/atomium/issues); security problems follow [SECURITY.md](SECURITY.md).
 This project adheres to the Contributor Covenant [code of conduct](CODE_OF_CONDUCT.md).
