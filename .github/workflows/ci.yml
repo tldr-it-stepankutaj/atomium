@@ -79,6 +79,10 @@ jobs:
           git config --global --add url."https://x-access-token:${NODE_AUTH_TOKEN}@github.com/".insteadOf "git@github.com:"
           git config --global --add url."https://x-access-token:${NODE_AUTH_TOKEN}@github.com/".insteadOf "https://github.com/"
       - name: Build
+        env:
+          # vscode-ripgrep downloads its binary from api.github.com; unauthenticated calls from shared runners hit
+          # the rate limit (HTTP 403), so authenticate them.
+          GITHUB_TOKEN: ${{ github.token }}
         run: node script/build --ci
       - name: Core main-process tests
         if: runner.os != 'Windows'

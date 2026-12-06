@@ -82,6 +82,7 @@ jobs:
       - name: Build and package
         shell: bash
         env:
+          GITHUB_TOKEN: ${{ github.token }} # authenticated ripgrep download (avoids HTTP 403 rate limits)
           AC_USER: ${{ secrets.APPLE_ID }}
           AC_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
           AC_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
