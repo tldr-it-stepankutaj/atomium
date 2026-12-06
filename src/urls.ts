@@ -10,6 +10,10 @@ module.exports = {
   baseUrl,
   updateUrlPrefix: process.env.ATOMIUM_UPDATE_URL_PREFIX || baseUrl,
   releasesUrl: `${baseUrl}/releases`,
+  // Where the editor looks for new versions (the GitHub Releases API); override with ATOMIUM_RELEASES_API_URL.
+  releasesApiUrl:
+    process.env.ATOMIUM_RELEASES_API_URL ||
+    'https://api.github.com/repos/tldr-it-stepankutaj/atomium/releases/latest',
   termsUrl: `${baseUrl}/terms`,
   faqUrl: `${baseUrl}/faq`
 };

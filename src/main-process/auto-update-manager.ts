@@ -34,27 +34,30 @@ module.exports = class AutoUpdateManager extends EventEmitter {
   }
 
   initialize() {
-    if (process.platform === 'win32') {
-      const archSuffix = process.arch === 'ia32' ? '' : `-${process.arch}`;
-      this.feedUrl =
-        this.updateUrlPrefix +
-        `/api/updates${archSuffix}?version=${this.version}&os_version=${
-          os.release
-        }`;
-      autoUpdater = require('./auto-updater-win32');
+    if (process.env.ATOMIUM_UPDATE_URL_PREFIX) {
+      // Legacy: a Squirrel update feed was configured explicitly.
+      if (process.platform === 'win32') {
+        const archSuffix = process.arch === 'ia32' ? '' : `-${process.arch}`;
+        this.feedUrl =
+          this.updateUrlPrefix +
+          `/api/updates${archSuffix}?version=${this.version}&os_version=${
+            os.release
+          }`;
+        autoUpdater = require('./auto-updater-win32');
+      } else {
+        this.feedUrl =
+          this.updateUrlPrefix +
+          `/api/updates?version=${this.version}&os_version=${os.release}`;
+        ({ autoUpdater } = require('electron'));
+      }
     } else {
-      this.feedUrl =
-        this.updateUrlPrefix +
-        `/api/updates?version=${this.version}&os_version=${os.release}`;
-      ({ autoUpdater } = require('electron'));
-    }
-
-    // There is no public update feed yet: without an explicitly configured
-    // ATOMIUM_UPDATE_URL_PREFIX report updates as unsupported instead of
-    // failing every "Check now" with an error.
-    if (!process.env.ATOMIUM_UPDATE_URL_PREFIX) {
-      this.setState(UnsupportedState);
-      return;
+      // Default: new versions come from GitHub Releases.
+      const GitHubUpdater = require('./github-updater');
+      autoUpdater = new GitHubUpdater({
+        apiUrl: require('../urls').releasesApiUrl,
+        version: this.version
+      });
+      this.usesGitHubReleases = true;
     }
 
     autoUpdater.on('error', (event, message) => {
@@ -63,7 +66,7 @@ module.exports = class AutoUpdateManager extends EventEmitter {
       console.error(`Error Downloading Update: ${message}`);
     });
 
-    autoUpdater.setFeedURL(this.feedUrl);
+    if (!this.usesGitHubReleases) autoUpdater.setFeedURL(this.feedUrl);
 
     autoUpdater.on('checking-for-update', () => {
       this.setState(CheckingState);
@@ -104,6 +107,7 @@ module.exports = class AutoUpdateManager extends EventEmitter {
 
     if (this.config.get('core.automaticallyUpdate')) this.scheduleUpdateCheck();
 
+    if (this.usesGitHubReleases) return;
     switch (process.platform) {
       case 'win32':
         if (!autoUpdater.supportsUpdates()) {
@@ -118,7 +122,9 @@ module.exports = class AutoUpdateManager extends EventEmitter {
   emitUpdateAvailableEvent() {
     if (this.releaseVersion == null) return;
     this.emitWindowEvent('update-available', {
-      releaseVersion: this.releaseVersion
+      releaseVersion: this.releaseVersion,
+      // `manual`: Atomium cannot replace itself here, "install" opens the release page.
+      manual: Boolean(autoUpdater && autoUpdater.manual)
     });
   }
 
