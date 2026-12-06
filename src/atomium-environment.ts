@@ -1585,10 +1585,10 @@ or use Pane::saveItemAs for programmatic saving.`);
         dismissable: true,
         description: manual
           ? 'Download the new version from the releases page.'
-          : 'The update has been downloaded. Restart Atomium to install it.',
+          : 'Atomium will download it, install it and offer to relaunch.',
         buttons: [
           {
-            text: manual ? 'Open Download Page' : 'Restart and Install',
+            text: manual ? 'Open Download Page' : 'Update',
             onDidClick: () => {
               notification.dismiss();
               this.autoUpdater.restartAndInstallUpdate();

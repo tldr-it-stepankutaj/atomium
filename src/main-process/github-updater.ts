@@ -2,12 +2,15 @@
 // Updates Atomium from GitHub Releases. It has the same shape as Electron's `autoUpdater` (an EventEmitter with
 // `checkForUpdates` and `quitAndInstall`), so AutoUpdateManager, the menu and the renderer work unchanged.
 //
-//   check    GET <releasesApiUrl> (the latest published, non-prerelease release) and compare its tag with `version`
-//   download the asset for this platform (macOS: `atomium-<v>-mac-<arch>.zip`, Windows: `AtomiumSetup-<v>-<arch>.exe`),
-//            verify it against the release's SHA256SUMS.txt, and on macOS unpack it next to the current app
-//   install  macOS: a detached shell script waits for this process to quit, swaps the .app bundle and reopens it;
-//            Windows: runs the downloaded Squirrel setup. Where Atomium cannot replace itself (Linux packages, a
-//            read-only install location) the update is "manual": `quitAndInstall` opens the release page instead.
+//   check    GET <releasesApiUrl> (the latest published, non-prerelease release) and compare its tag with `version`;
+//            a newer one is announced with 'update-found' (nothing is downloaded yet)
+//   download `downloadUpdate()`, started when the user accepts: downloads the asset for this platform (macOS:
+//            `atomium-<v>-mac-<arch>.zip`, Windows: `AtomiumSetup-<v>-<arch>.exe`), verifies it against the release's
+//            SHA256SUMS.txt and on macOS unpacks it next to the current app. Emits 'progress' events meanwhile.
+//   install  `startInstall()`: macOS: a detached shell script waits for this process to exit, swaps the .app bundle
+//            and reopens it; Windows: runs the downloaded Squirrel setup. The caller then exits the app.
+//            Where Atomium cannot replace itself (Linux packages, a read-only install location) the update is
+//            "manual": `quitAndInstall` opens the release page instead.
 const { EventEmitter } = require('events');
 const crypto = require('crypto');
 const fs = require('fs');
@@ -85,18 +88,28 @@ function run(command, args) {
 }
 
 const MAC_SWAP_SCRIPT = `#!/bin/sh
-# Waits for Atomium to quit, swaps the app bundle and reopens it.
+# Waits for Atomium to exit, swaps the app bundle and reopens it.
 PID="$1"; NEW="$2"; OLD="$3"; STAGE="$4"
+LOG="\${TMPDIR:-/tmp}/atomium-update.log"
+log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"; }
+log "waiting for $PID to exit; $NEW -> $OLD"
 i=0
 while kill -0 "$PID" 2>/dev/null; do
   i=$((i + 1))
-  if [ "$i" -gt 600 ]; then rm -rf "$STAGE"; exit 1; fi
+  if [ "$i" -gt 300 ]; then
+    log "process $PID did not exit within 60 s, keeping the current version"
+    rm -rf "$STAGE"
+    open "$OLD"
+    exit 1
+  fi
   sleep 0.2
 done
 BACKUP="$STAGE/previous.app"
 if mv "$OLD" "$BACKUP" && mv "$NEW" "$OLD"; then
+  log "swapped"
   rm -rf "$STAGE"
 else
+  log "swap failed, restoring the previous version"
   if [ -d "$BACKUP" ] && [ ! -d "$OLD" ]; then mv "$BACKUP" "$OLD"; fi
   rm -rf "$STAGE"
 fi
@@ -132,6 +145,8 @@ class GitHubUpdater extends EventEmitter {
     // True when the update cannot be installed automatically and `quitAndInstall` opens `releaseUrl` instead.
     this.manual = false;
     this.releaseUrl = null;
+    this.available = null;
+    this.downloading = null;
   }
 
   setFeedURL() {}
@@ -166,20 +181,46 @@ class GitHubUpdater extends EventEmitter {
     const asset = pickAsset(release.assets, this.platform, this.arch);
     if (!asset) return this.offerManualUpdate(latest, notes);
 
-    // Already downloaded (a periodic check found the same version again).
-    if (this.pending && this.pending.version === latest) {
-      this.emit('update-downloaded', {}, notes, latest);
-      return;
-    }
+    // The download starts only when the user accepts (`downloadUpdate`).
+    this.available = { version: latest, notes, asset, release };
+    this.emit('update-found', {}, notes, latest);
+  }
 
-    this.emit('update-available');
+  // Downloads, verifies and unpacks the update found by `check`, reporting 'progress' events:
+  //   { phase: 'downloading' | 'verifying' | 'unpacking' | 'installing', received, total, version }
+  // Resolves when `startInstall` can be called. Calls made while one is running share its promise.
+  downloadUpdate() {
+    if (this.downloading) return this.downloading;
+    this.downloading = this.runDownload().finally(() => {
+      this.downloading = null;
+    });
+    return this.downloading;
+  }
+
+  async runDownload() {
+    const found = this.available;
+    if (!found) throw new Error('There is no update to install');
+    const { version, asset, release } = found;
+    if (this.pending && this.pending.version === version && this.pending.kind) return this.pending;
+
+    const progress = (phase, received = 0, total = 0) =>
+      this.emit('progress', { phase, received, total, version });
+
+    progress('downloading', 0, asset.size || 0);
     const sums = await this.getChecksums(release);
-    const file = await this.download(asset, sums);
+    const file = await this.download(asset, sums, (received, total) => progress('downloading', received, total));
+    progress('verifying');
+    if (this.platform === 'darwin') progress('unpacking');
     const prepared = await this.prepare(file);
-    if (!prepared) return this.offerManualUpdate(latest, notes);
-    this.pending = { version: latest, ...prepared };
+    if (!prepared) {
+      this.manual = true;
+      this.pending = { version };
+      throw new Error('This installation cannot update itself. Download the new version from the releases page.');
+    }
+    progress('installing');
+    this.pending = { version, ...prepared };
     this.manual = false;
-    this.emit('update-downloaded', {}, notes, latest);
+    return this.pending;
   }
 
   offerManualUpdate(version, notes) {
@@ -210,7 +251,7 @@ class GitHubUpdater extends EventEmitter {
     return parseChecksums(await response.text());
   }
 
-  async download(asset, sums) {
+  async download(asset, sums, onProgress = () => {}) {
     const expected = sums.get(asset.name);
     if (!expected) throw new Error(`SHA256SUMS.txt has no entry for ${asset.name}`);
 
@@ -225,11 +266,15 @@ class GitHubUpdater extends EventEmitter {
       throw new Error(`Downloading ${asset.name} answered HTTP ${response.status}`);
     }
 
+    const total = Number(response.headers && response.headers.get && response.headers.get('content-length')) || asset.size || 0;
+    let received = 0;
     const hash = crypto.createHash('sha256');
     const out = fs.createWriteStream(target);
     try {
       for await (const chunk of Readable.fromWeb(response.body)) {
         hash.update(chunk);
+        received += chunk.length;
+        onProgress(received, total);
         if (!out.write(chunk)) await new Promise(resolve => out.once('drain', resolve));
       }
       await new Promise((resolve, reject) => out.end(error => (error ? reject(error) : resolve())));
@@ -279,12 +324,11 @@ class GitHubUpdater extends EventEmitter {
     }
   }
 
-  quitAndInstall() {
+  // Starts the helper that replaces and reopens the app after this process exits. Returns false when there is
+  // nothing that can be installed automatically (the caller should open the release page instead).
+  startInstall() {
     const pending = this.pending;
-    if (this.manual || !pending || !pending.kind) {
-      if (this.releaseUrl) this.openExternal(this.releaseUrl);
-      return;
-    }
+    if (this.manual || !pending || !pending.kind) return false;
 
     if (pending.kind === 'darwin') {
       const script = path.join(os.tmpdir(), `atomium-update-${process.pid}.sh`);
@@ -295,6 +339,14 @@ class GitHubUpdater extends EventEmitter {
       }).unref();
     } else if (pending.kind === 'win32') {
       spawn(pending.file, [], { detached: true, stdio: 'ignore' }).unref();
+    }
+    return true;
+  }
+
+  quitAndInstall() {
+    if (!this.startInstall()) {
+      if (this.releaseUrl) this.openExternal(this.releaseUrl);
+      return;
     }
     this.quitApp();
   }

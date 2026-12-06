@@ -88,14 +88,18 @@ module.exports = class AutoUpdateManager extends EventEmitter {
       this.emit('did-begin-download');
     });
 
-    autoUpdater.on(
-      'update-downloaded',
-      (event, releaseNotes, releaseVersion) => {
-        this.releaseVersion = releaseVersion;
-        this.setState(UpdateAvailableState);
-        this.emitUpdateAvailableEvent();
-      }
-    );
+    // 'update-found': a newer release exists (GitHub updater, nothing downloaded yet).
+    // 'update-downloaded': the update is ready (Electron/Squirrel updater) or can only be installed manually.
+    for (const eventName of ['update-found', 'update-downloaded']) {
+      autoUpdater.on(
+        eventName,
+        (event, releaseNotes, releaseVersion) => {
+          this.releaseVersion = releaseVersion;
+          this.setState(UpdateAvailableState);
+          this.emitUpdateAvailableEvent();
+        }
+      );
+    }
 
     this.config.onDidChange('core.automaticallyUpdate', ({ newValue }) => {
       if (newValue) {
@@ -176,8 +180,20 @@ module.exports = class AutoUpdateManager extends EventEmitter {
     if (!this.testMode) autoUpdater.checkForUpdates();
   }
 
+  getUpdater() {
+    return autoUpdater;
+  }
+
+  // GitHub updates are downloaded and installed in the update window (progress, then "Relaunch").
+  // Where Atomium cannot replace itself, or with the legacy updaters, this quits and installs (or opens the
+  // release page).
   install() {
-    if (!this.testMode) autoUpdater.quitAndInstall();
+    if (this.testMode) return;
+    if (this.usesGitHubReleases && !autoUpdater.manual) {
+      global.atomiumApplication.showUpdateWindow();
+    } else {
+      autoUpdater.quitAndInstall();
+    }
   }
 
   onUpdateNotAvailable() {

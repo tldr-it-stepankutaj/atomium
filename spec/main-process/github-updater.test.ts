@@ -107,19 +107,55 @@ describe('GitHubUpdater', () => {
 
     function collect(u) {
       const events = [];
-      for (const name of ['checking-for-update', 'update-available', 'update-downloaded', 'update-not-available', 'error']) {
+      for (const name of ['checking-for-update', 'update-found', 'update-downloaded', 'update-not-available', 'error']) {
         u.on(name, (...args) => events.push([name, ...args]));
       }
       return events;
     }
 
-    it('downloads, verifies and offers a newer release', async () => {
-      const u = updater(release(), `${goodSum}  AtomiumSetup-1.0.1-x64.exe\n`);
+    it('announces a newer release without downloading it', async () => {
+      let downloads = 0;
+      const u = updater(release(), `${goodSum}  AtomiumSetup-1.0.1-x64.exe\n`, {
+        fetchImpl: async (url, ...rest) => {
+          if (url.endsWith('setup.exe')) downloads++;
+          return fakeFetch(release(), `${goodSum}  AtomiumSetup-1.0.1-x64.exe\n`)(url, ...rest);
+        }
+      });
       const events = collect(u);
       await u.checkForUpdates();
-      assert.deepEqual(events.map(e => e[0]), ['checking-for-update', 'update-available', 'update-downloaded']);
-      assert.equal(events[2][3], '1.0.1');
+      assert.deepEqual(events.map(e => e[0]), ['checking-for-update', 'update-found']);
+      assert.equal(events[1][3], '1.0.1');
+      assert.equal(downloads, 0);
       assert.isFalse(u.manual);
+    });
+
+    it('downloads and verifies the update when asked, reporting progress', async () => {
+      const u = updater(release(), `${goodSum}  AtomiumSetup-1.0.1-x64.exe\n`);
+      await u.checkForUpdates();
+      const phases = [];
+      u.on('progress', p => phases.push(p.phase));
+      const pending = await u.downloadUpdate();
+      assert.equal(pending.version, '1.0.1');
+      assert.equal(pending.kind, 'win32');
+      assert.equal(phases[0], 'downloading');
+      assert.include(phases, 'verifying');
+      assert.equal(phases[phases.length - 1], 'installing');
+      assert.notInclude(phases, 'unpacking'); // only macOS unpacks an archive
+      assert.isTrue(fs.existsSync(pending.file));
+    });
+
+    it('shares one download between concurrent requests', async () => {
+      const u = updater(release(), `${goodSum}  AtomiumSetup-1.0.1-x64.exe\n`);
+      await u.checkForUpdates();
+      assert.strictEqual(u.downloadUpdate(), u.downloadUpdate());
+      await u.downloadUpdate();
+    });
+
+    it('refuses to download when nothing was found', async () => {
+      const u = updater(release(), '');
+      let error;
+      try { await u.downloadUpdate(); } catch (e) { error = e; }
+      assert.match(error.message, /no update/i);
     });
 
     it('reports no update for the same version', async () => {
@@ -140,20 +176,25 @@ describe('GitHubUpdater', () => {
 
     it('rejects a download whose checksum does not match', async () => {
       const u = updater(release(), `${'0'.repeat(64)}  AtomiumSetup-1.0.1-x64.exe\n`);
-      const events = collect(u);
       await u.checkForUpdates();
-      assert.equal(events[events.length - 1][0], 'error');
-      assert.match(events[events.length - 1][2], /Checksum mismatch/);
-      assert.notInclude(events.map(e => e[0]), 'update-downloaded');
+      let error;
+      try { await u.downloadUpdate(); } catch (e) { error = e; }
+      assert.match(error.message, /Checksum mismatch/);
+      assert.isNull(u.pending);
     });
 
     it('refuses to install without a checksum file', async () => {
       const rel = release({ assets: [release().assets[0]] });
       const u = updater(rel, '');
-      const events = collect(u);
       await u.checkForUpdates();
-      assert.equal(events[events.length - 1][0], 'error');
-      assert.match(events[events.length - 1][2], /SHA256SUMS/);
+      let error;
+      try { await u.downloadUpdate(); } catch (e) { error = e; }
+      assert.match(error.message, /SHA256SUMS/);
+    });
+
+    it('does not start an install before an update was downloaded', () => {
+      const u = updater(release(), '');
+      assert.isFalse(u.startInstall());
     });
 
     it('offers a manual update where it cannot replace itself', async () => {
