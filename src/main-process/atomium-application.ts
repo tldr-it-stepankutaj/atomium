@@ -1008,6 +1008,28 @@ module.exports = class AtomiumApplication extends EventEmitter {
       )
     );
 
+    // Synchronous clipboard reads for the renderer. `clipboard.readText` may return a Promise, so await it and set
+    // `returnValue` once it settles (the renderer blocks in `sendSync` until then).
+    this.disposable.add(
+      ipcHelpers.on(ipcMain, 'read-clipboard-text', async (event, type) => {
+        try {
+          event.returnValue = (await clipboard.readText(type)) || '';
+        } catch (error) {
+          event.returnValue = '';
+        }
+      })
+    );
+
+    this.disposable.add(
+      ipcHelpers.on(ipcMain, 'read-clipboard-find-text', async event => {
+        try {
+          event.returnValue = (await clipboard.readFindText()) || '';
+        } catch (error) {
+          event.returnValue = '';
+        }
+      })
+    );
+
     this.disposable.add(
       ipcHelpers.on(ipcMain, 'write-to-stdout', (event, output) =>
         process.stdout.write(output)

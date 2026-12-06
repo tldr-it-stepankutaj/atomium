@@ -17,15 +17,32 @@
   // `clipboard` and a few other main-process modules are no longer available
   // in the renderer; keep `require('electron').clipboard` working for Atomium
   // code and packages by forwarding to @electron/remote (lazily as well).
-  for (const name of ['clipboard']) {
-    if (!Object.getOwnPropertyDescriptor(electron, name)) {
-      Object.defineProperty(electron, name, {
-        configurable: true,
-        get() {
-          return require('@electron/remote')[name];
+  // Reads are special: the main-process `clipboard.readText` returns a Promise in current Electron versions, which
+  // @electron/remote cannot unwrap, but Atomium's clipboard API is synchronous. So reads go through a synchronous
+  // IPC call that waits for the result in the main process (see `read-clipboard-text` in atomium-application).
+  let clipboardProxy = null;
+  if (!Object.getOwnPropertyDescriptor(electron, 'clipboard')) {
+    Object.defineProperty(electron, 'clipboard', {
+      configurable: true,
+      get() {
+        if (!clipboardProxy) {
+          const remoteClipboard = require('@electron/remote').clipboard;
+          clipboardProxy = new Proxy(remoteClipboard, {
+            get(target, property) {
+              if (property === 'readText') {
+                return type => electron.ipcRenderer.sendSync('read-clipboard-text', type);
+              }
+              if (property === 'readFindText') {
+                return () => electron.ipcRenderer.sendSync('read-clipboard-find-text');
+              }
+              const value = target[property];
+              return typeof value === 'function' ? value.bind(target) : value;
+            }
+          });
         }
-      });
-    }
+        return clipboardProxy;
+      }
+    });
   }
   const path = require('path');
   const Module = require('module');
