@@ -1565,9 +1565,38 @@ or use Pane::saveItemAs for programmatic saving.`);
   listenForUpdates() {
     // listen for updates available locally (that have been successfully downloaded)
     this.disposables.add(
-      this.autoUpdater.onDidCompleteDownloadingUpdate(
-        this.updateAvailable.bind(this)
-      )
+      this.autoUpdater.onDidCompleteDownloadingUpdate(details => {
+        this.updateAvailable(details);
+        this.notifyAboutUpdate(details);
+      })
+    );
+  }
+
+  // Offers to install a downloaded update (or, when Atomium cannot replace itself, to open the release page).
+  notifyAboutUpdate(details) {
+    const version = details && details.releaseVersion;
+    if (!version || this.notifiedUpdateVersion === version) return;
+    this.notifiedUpdateVersion = version;
+
+    const manual = Boolean(details.manual);
+    const notification = this.notifications.addInfo(
+      `Atomium ${version} is available`,
+      {
+        dismissable: true,
+        description: manual
+          ? 'Download the new version from the releases page.'
+          : 'The update has been downloaded. Restart Atomium to install it.',
+        buttons: [
+          {
+            text: manual ? 'Open Download Page' : 'Restart and Install',
+            onDidClick: () => {
+              notification.dismiss();
+              this.autoUpdater.restartAndInstallUpdate();
+            }
+          },
+          { text: 'Later', onDidClick: () => notification.dismiss() }
+        ]
+      }
     );
   }
 
