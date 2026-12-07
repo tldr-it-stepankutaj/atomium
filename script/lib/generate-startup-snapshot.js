@@ -14,7 +14,8 @@ module.exports = function(packagedAppPath) {
     'shell',
     'WNdb',
     'lapack',
-    'remote'
+    'remote',
+    'worker_threads'
   ]);
   const baseDirPath = path.join(CONFIG.intermediateAppPath, 'static');
   let processedFiles = 0;
@@ -52,6 +53,18 @@ module.exports = function(packagedAppPath) {
         // parse; tree-view loads it lazily when the package is activated.
         requiredModuleRelativePath.includes(
           path.join('node_modules', 'atomium-tree-view', 'node_modules', 'minimatch')
+        ) ||
+        // xterm.js 6 uses logical assignment operators that the snapshot
+        // parser (Acorn, ecmaVersion 2020) cannot parse. The terminal package
+        // requires xterm lazily when its panel is created, so leave it out of
+        // the startup snapshot and load it at runtime instead.
+        requiredModuleRelativePath.includes(
+          path.join('node_modules', '@xterm') + path.sep
+        ) ||
+        // node-pty's entry point loads a platform-specific native addon. Keep
+        // it out of the snapshot and resolve it when the terminal is used.
+        requiredModuleRelativePath.includes(
+          path.join('node_modules', 'node-pty') + path.sep
         ) ||
         // winattr >= 4 is ESM-only (unresolvable by the CommonJS resolver);
         // text-buffer requires it lazily and only on Windows.
@@ -273,11 +286,11 @@ module.exports = function(packagedAppPath) {
         requiredModuleRelativePath === path.join('..', 'src', 'startup-time.js')
       );
     }
-  }).then(({ snapshotScript }) => {
+  }).then(async ({ snapshotScript }) => {
     process.stdout.write('\n');
 
     process.stdout.write('Minifying startup script');
-    const minification = terser.minify(snapshotScript, {
+    const minification = await terser.minify(snapshotScript, {
       keep_fnames: true,
       keep_classnames: true,
       compress: { keep_fargs: true, keep_infinity: true }
