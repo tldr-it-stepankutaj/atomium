@@ -7,6 +7,14 @@ All notable changes to Atomium are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+- System-Git tools: repository status in Tree View, file and hunk staging, commit support and optional per-line blame.
+- Configurable per-language formatting and lint commands, with clickable diagnostics in the editor gutter and panel.
+- An integrated interactive terminal backed by xterm.js and node-pty.
+
+### Changed
+- Editor scrollbars follow the active UI theme colors.
+
 ## [1.1.0] - 2026-12-06
 
 ### Added

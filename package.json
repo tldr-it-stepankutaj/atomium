@@ -1,7 +1,7 @@
 {
   "name": "atomium",
   "productName": "Atomium",
-  "version": "1.0.0",
+  "version": "1.1.2",
   "description": "Atomium - a hackable text editor, continuing the Atomium project.",
   "author": {
     "name": "Stepan Kutaj",
@@ -166,14 +166,17 @@
     "text-buffer": "npm:@tldr-it-stepankutaj/atomium-text-buffer@1.0.1",
     "atomium-timecop": "npm:@tldr-it-stepankutaj/atomium-timecop@1.0.2",
     "tree-sitter": "npm:@tldr-it-stepankutaj/atomium-tree-sitter@1.0.1",
-    "atomium-tree-view": "npm:@tldr-it-stepankutaj/atomium-tree-view@1.0.2",
+    "atomium-tree-view": "npm:@tldr-it-stepankutaj/atomium-tree-view@1.0.3",
     "atomium-update-package-dependencies": "npm:@tldr-it-stepankutaj/atomium-update-package-dependencies@1.0.2",
     "vscode-ripgrep": "1.13.2",
     "atomium-welcome": "npm:@tldr-it-stepankutaj/atomium-welcome@1.0.5",
     "atomium-whitespace": "npm:@tldr-it-stepankutaj/atomium-whitespace@1.0.3",
     "winreg": "^1.2.5",
     "atomium-wrap-guide": "npm:@tldr-it-stepankutaj/atomium-wrap-guide@1.0.2",
-    "yargs": "16.1.0"
+    "yargs": "16.1.0",
+    "atomium-format": "npm:@tldr-it-stepankutaj/atomium-format@1.0.0",
+    "atomium-lint": "npm:@tldr-it-stepankutaj/atomium-lint@1.0.0",
+    "node-pty": "^1.1.0"
   },
   "packageDependencies": {
     "atomium-dark-syntax": "1.0.2",
@@ -226,7 +229,7 @@
     "atomium-symbols-view": "1.0.2",
     "atomium-tabs": "1.0.2",
     "atomium-timecop": "1.0.2",
-    "atomium-tree-view": "1.0.2",
+    "atomium-tree-view": "1.0.3",
     "atomium-update-package-dependencies": "1.0.2",
     "atomium-welcome": "1.0.5",
     "atomium-whitespace": "1.0.3",
@@ -264,7 +267,11 @@
     "atomium-language-toml": "1.0.2",
     "atomium-language-typescript": "1.0.2",
     "atomium-language-xml": "1.0.2",
-    "atomium-language-yaml": "1.0.2"
+    "atomium-language-yaml": "1.0.2",
+    "atomium-format": "1.0.0",
+    "atomium-git": "1.0.1",
+    "atomium-lint": "1.0.0",
+    "atomium-terminal": "1.0.0"
   },
   "private": true,
   "scripts": {
@@ -330,6 +337,7 @@
     "es5-ext": false,
     "esbuild": false,
     "highlight.js": false,
-    "tree-sitter-rust": true
+    "tree-sitter-rust": true,
+    "node-pty": true
   }
 }

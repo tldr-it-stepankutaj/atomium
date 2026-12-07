@@ -43,7 +43,9 @@ class WorkspaceElement extends HTMLElement {
             this.classList.add('scrollbars-visible-always');
             break;
           case 'overlay':
-            this.classList.remove('scrollbars-visible-always');
+            // UI themes scope their scrollbar colors to this class. Keep it
+            // alongside the overlay class so overlay scrollbars are themed too.
+            this.classList.add('scrollbars-visible-always');
             this.classList.add('scrollbars-visible-when-scrolling');
             break;
         }

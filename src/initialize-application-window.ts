@@ -28,7 +28,9 @@ if (global.isGeneratingSnapshot) {
   require('atomium-dev-live-reload');
   require('atomium-encoding-selector');
   require('atomium-find-and-replace');
+  require('atomium-format');
   require('atomium-fuzzy-finder');
+  require('atomium-git');
   require('atomium-git-diff');
   require('atomium-go-to-line');
   require('atomium-grammar-selector');
@@ -42,6 +44,7 @@ if (global.isGeneratingSnapshot) {
   require('atomium-language-ruby');
   require('atomium-language-rust-bundled');
   require('atomium-language-typescript');
+  require('atomium-lint');
   require('atomium-line-ending-selector');
   require('atomium-link');
   require('atomium-markdown-preview');
@@ -56,6 +59,7 @@ if (global.isGeneratingSnapshot) {
   require('atomium-symbols-view');
   require('atomium-tabs');
   require('atomium-timecop');
+  require('atomium-terminal');
   require('atomium-tree-view');
   require('atomium-update-package-dependencies');
   require('atomium-welcome');
