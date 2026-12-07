@@ -35,7 +35,14 @@ module.exports = function(packagePath, ci, stdioOptions, options = {}) {
       shell: process.platform === 'win32'
     });
 
-  const installArgs = [ci ? 'ci' : 'install', '--ignore-scripts', '--loglevel=error'];
+  // The main repository intentionally does not commit package-lock.json, so
+  // `npm ci` cannot be used for its dependencies in CI. The bundled apm does
+  // have a committed lockfile; keep using `npm ci` there for reproducibility.
+  const hasLockfile =
+    fs.existsSync(path.join(packagePath, 'package-lock.json')) ||
+    fs.existsSync(path.join(packagePath, 'npm-shrinkwrap.json'));
+  const installCommand = ci && hasLockfile ? 'ci' : 'install';
+  const installArgs = [installCommand, '--ignore-scripts', '--loglevel=error'];
   run(installArgs);
   fixBrokenPackageMains(path.join(packagePath, 'node_modules'));
 
