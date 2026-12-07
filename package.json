@@ -175,7 +175,9 @@
     "atomium-wrap-guide": "npm:@tldr-it-stepankutaj/atomium-wrap-guide@1.0.2",
     "yargs": "16.1.0",
     "atomium-format": "npm:@tldr-it-stepankutaj/atomium-format@1.0.0",
+    "atomium-git": "npm:@tldr-it-stepankutaj/atomium-git@1.0.1",
     "atomium-lint": "npm:@tldr-it-stepankutaj/atomium-lint@1.0.0",
+    "atomium-terminal": "npm:@tldr-it-stepankutaj/atomium-terminal@1.0.0",
     "node-pty": "^1.1.0"
   },
   "packageDependencies": {
