@@ -73,6 +73,7 @@ module.exports = function() {
     } else {
       bundledResourcesPath = path.join(packagedAppPath, 'resources');
     }
+    chmodSpawnHelpers(packagedAppPath);
 
     return copyNonASARResources(packagedAppPath, bundledResourcesPath).then(
       () => {
@@ -246,6 +247,15 @@ function chmodNodeFiles(packagedAppPath) {
   );
 }
 
+// The npm tarball of node-pty ships `spawn-helper` without the execute bit (or loses it when copied).
+function chmodSpawnHelpers(packagedAppPath) {
+  if (process.platform === 'win32') return;
+  console.log(`Making node-pty spawn-helper executable in ${packagedAppPath}`);
+  childProcess.execSync(
+    `find "${packagedAppPath}" -type f -name spawn-helper -exec chmod a+x {} \\;`
+  );
+}
+
 function buildAsarUnpackGlobExpression() {
   const unpack = [
     '*.node',
@@ -254,6 +264,9 @@ function buildAsarUnpackGlobExpression() {
     'ctags-linux',
     'ctags-win32.exe',
     path.join('**', 'node_modules', 'spellchecker', '**'),
+    // node-pty starts shells through a `spawn-helper` executable (no .node extension); it cannot run from inside
+    // the archive, and without it every terminal fails with "posix_spawnp failed".
+    path.join('**', 'node_modules', 'node-pty', 'prebuilds', '**'),
     path.join('**', 'node_modules', 'dugite', 'git', '**'),
     // The github package loads lib/renderer.html and lib/worker.js via file://
     // from app.asar.unpacked (see getPackageRoot() in github/lib/helpers.js),
