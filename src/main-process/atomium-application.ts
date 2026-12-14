@@ -40,17 +40,6 @@ const LocationSuffixRegExp = /(:\d+)(:\d+)?$/;
 // incompatible way.
 const APPLICATION_STATE_VERSION = '1';
 
-const getDefaultPath = () => {
-  const editor = atomium.workspace.getActiveTextEditor();
-  if (!editor || !editor.getPath()) {
-    return;
-  }
-  const paths = atomium.project.getPaths();
-  if (paths) {
-    return paths[0];
-  }
-};
-
 const getSocketSecretPath = atomiumVersion => {
   const { username } = os.userInfo();
   const atomiumHome = path.resolve(process.env.ATOMIUM_HOME);
@@ -637,27 +626,24 @@ module.exports = class AtomiumApplication extends EventEmitter {
         this.openPaths({ pathsToOpen: paths });
       });
 
-      this.on('application:open', () => {
-        this.promptForPathToOpen(
-          'all',
-          createOpenSettings({ sameWindow: true }),
-          getDefaultPath()
-        );
-      });
-      this.on('application:open-file', () => {
-        this.promptForPathToOpen(
-          'file',
-          createOpenSettings({ sameWindow: true }),
-          getDefaultPath()
-        );
-      });
-      this.on('application:open-folder', () => {
-        this.promptForPathToOpen(
-          'folder',
-          createOpenSettings({ sameWindow: true }),
-          getDefaultPath()
-        );
-      });
+      // Menu items. With a window open, the window runs the command itself: only the renderer knows the active
+      // editor and project (for the dialog's default folder). The main process has no `atomium` global. With
+      // no window open (macOS keeps the menu bar alive) the dialog opens without a default folder.
+      const openFromMenu = (type, command) => {
+        const window = this.focusedWindow();
+        if (window) {
+          window.sendCommand(command);
+        } else {
+          this.promptForPathToOpen(type, createOpenSettings({ sameWindow: true }));
+        }
+      };
+      this.on('application:open', () => openFromMenu('all', 'application:open'));
+      this.on('application:open-file', () =>
+        openFromMenu('file', 'application:open-file')
+      );
+      this.on('application:open-folder', () =>
+        openFromMenu('folder', 'application:open-folder')
+      );
 
       this.on('application:bring-all-windows-to-front', () =>
         Menu.sendActionToFirstResponder('arrangeInFront:')
